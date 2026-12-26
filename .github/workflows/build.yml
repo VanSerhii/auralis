@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
-  workflow_dispatch:
+  workflow_dispatch:  # Кнопка «Run workflow» собирает пакет и публикует выпуск текущей версии.
 permissions:
   contents: read
 jobs:
@@ -32,3 +32,27 @@ jobs:
         with:
           name: deb
           path: build/*.deb
+  release:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: deb
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: deb
+          path: out
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(dpkg-deb -f out/*.deb Version)
+          tag="v$version"
+          if gh release view "$tag" > /dev/null 2>&1; then
+            gh release upload "$tag" out/*.deb --clobber
+            gh release edit "$tag" --notes-file docs/release-notes.md
+          else
+            gh release create "$tag" out/*.deb --title "Auralis $version" --target "$GITHUB_SHA" --notes-file docs/release-notes.md --latest
+          fi
