@@ -22,4 +22,4 @@ p = sp.Popen(["paplay", "/tmp/s.wav"]); time.sleep(1); ok("одновремен�
 for q in (128, 256, 512, 1024, 2048, 8192): sh(f"pw-metadata -n settings 0 clock.force-quantum {q}"); time.sleep(1); ok(f"буфер {q}")
 sh("pw-metadata -n settings 0 clock.force-quantum 0")
 for r in (44100, 96000, 16000): sh(f"pw-metadata -n settings 0 clock.force-rate {r}"); time.sleep(1.5); ok(f"частота {r}")
-sh("pw-metadata -n settings 0 clock.force-rate 0"); f.kill(); svc.terminate(); svc.wait(); print("ИТОГ:", "всё в норме" if not bad else f"ошибок: {bad}"); sys.exit(bad > 0)
+sh("pw-metadata -n settings 0 clock.force-rate 0"); f.kill(); svc.terminate(); svc.wait(); print("ИТОГ:", "всё в норме" if not bad else f"ошибок: {bad}"); sys.exit(int(bad > 0))

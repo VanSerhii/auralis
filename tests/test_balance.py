@@ -21,4 +21,4 @@ def check(name, par):
 for out, dev in enumerate(("наушники", "колонки")):
     for k, (m, l) in SP.items(): check(f"{dev} {k}", {"sp.mode": m, "sp.lay": l, "sp.out": out}); check(f"{dev} {k} макс", {"sp.mode": m, "sp.lay": l, "sp.out": out, "sp.amt": 1, "sp.room": 1})
     for k, v in P.SCENES.items(): check(f"{dev} {k}", {"sp.mode": SP[v[3]][0], "sp.lay": SP[v[3]][1], "sp.out": out, **v[4]})
-print("ИТОГ:", "всё в норме" if not bad else f"ошибок: {bad}"); sys.exit(bad > 0)
+print("ИТОГ:", "всё в норме" if not bad else f"ошибок: {bad}"); sys.exit(int(bad > 0))

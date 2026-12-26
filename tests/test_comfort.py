@@ -36,4 +36,4 @@ def f(c,se,p,i,m,a,v): open("/tmp/paused","w").write(m); s.run(["pkill","-x","pa
 b.register_object("/org/mpris/MediaPlayer2",Gio.DBusNodeInfo.new_for_xml(X).interfaces[0],f,None,None); Gio.bus_own_name_on_connection(b,"org.mpris.MediaPlayer2.test",0,None,None); l.run()'''
 sh("rm -f /tmp/paused"); mp = sp.Popen([sys.executable, "-W", "ignore", "-c", MP]); call("sleep", min=.15); time.sleep(12); ok("плеер получил паузу, звук не выключен", os.path.exists("/tmp/paused") and st()["sleep"] is None and "no" in sh("pactl get-sink-mute auralis")); mp.kill()
 pl = sp.Popen(["paplay", "/tmp/pn.wav"]); time.sleep(1.5); ok("новая музыка звучит в полную силу", abs(rms(rec(2)) - q[0]) < 1.5); call("sleep", min=.15); time.sleep(12.5); ok("программа без паузы: включено «без звука»", "yes" in sh("pactl get-sink-mute auralis") and st()["sleep"] is None); sh("pactl set-sink-mute auralis 0"); time.sleep(1); ok("звук включили - он прежней силы", abs(rms(rec(2)) - q[0]) < 1.5); pl.kill(); svc.terminate(); svc.wait()
-print("ИТОГ:", "всё в норме" if not bad else f"ошибок: {bad}"); sys.exit(bad > 0)
+print("ИТОГ:", "всё в норме" if not bad else f"ошибок: {bad}"); sys.exit(int(bad > 0))

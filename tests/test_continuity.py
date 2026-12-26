@@ -41,4 +41,4 @@ def power():
 ok("включение и выключение обработки", rec(4, power)); time.sleep(.3)
 load = [sp.Popen(["nice", "sh", "-c", "while :; do :; done"]) for _ in range(os.cpu_count())]; time.sleep(.5); ok("процессор занят полностью", rec()); [x.kill() for x in load]
 time.sleep(10); ok("через минуту работы", rec(6)); p.kill(); time.sleep(6); p = play(); time.sleep(1.5); ok("после паузы и засыпания устройства", rec()); p.kill(); svc.terminate(); svc.wait()
-print("ИТОГ:", "всё в норме" if not bad else f"ошибок: {bad}"); sys.exit(bad > 0)
+print("ИТОГ:", "всё в норме" if not bad else f"ошибок: {bad}"); sys.exit(int(bad > 0))

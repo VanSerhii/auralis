@@ -39,4 +39,4 @@ z = np.r_[0, (np.abs(A) < 1e-9).astype(int), 0]; z2 = np.r_[0, (B == 0).astype(i
 call("mic_test"); ok("проба: запись", until(lambda: st()["mic"]["test"] == "rec", 1)); ok("проба: до", until(lambda: st()["mic"]["test"] == "before", 8)); ok("проба: после", until(lambda: st()["mic"]["test"] == "after", 9)); ok("проба: конец, записи удалены", until(lambda: st()["mic"]["test"] == "", 9) and not os.path.exists(os.environ["XDG_RUNTIME_DIR"] + "/auralis-mic"))
 sh("pactl set-default-source usb_mic"); ok("выбор микрофона в системе", until(lambda: st()["mic"]["device"] == "usb_mic" and sh("pactl get-default-source") == "auralis_mic")); act("mic-mute"); time.sleep(.4); ok("заглушить клавишей", "yes" in sh("pactl get-source-mute auralis_mic")); act("mic-mute")
 call("option", key="mic_on", value=False); time.sleep(1); ok("выключение возвращает настоящий микрофон", sh("pactl get-default-source") == "usb_mic" and "auralis_mic" not in sh("pactl list short sources")); f.kill(); svc.terminate(); svc.wait()
-print("ИТОГ:", "всё в норме" if not bad else f"ошибок: {bad}"); sys.exit(bad > 0)
+print("ИТОГ:", "всё в норме" if not bad else f"ошибок: {bad}"); sys.exit(int(bad > 0))

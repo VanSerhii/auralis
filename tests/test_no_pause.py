@@ -21,4 +21,4 @@ def step(n, f, t=3.5):
 for s in ("movie", "game", "concert", "pure", "laptop", "voice"): step("сцена " + s, lambda: call("scene", id=s))
 for s in ("51", "71", "3d", "off"): step("объём " + s, lambda: call("space", mode=s))
 step("вывод на другое устройство", lambda: call("output", name="bluez_output.headset")); step("Auralis выключен", lambda: call("option", key="enabled", value=False)); step("Auralis включён", lambda: call("option", key="enabled", value=True))
-step("служба остановлена (обновление программы)", lambda: (svc.terminate(), svc.wait())); svc = start(); time.sleep(3); step("и запущена снова", lambda: None, 1); p.kill(); svc.terminate(); svc.wait(); print("ИТОГ:", "всё в норме" if not bad else f"ошибок: {bad}"); sys.exit(bad > 0)
+step("служба остановлена (обновление программы)", lambda: (svc.terminate(), svc.wait())); svc = start(); time.sleep(3); step("и запущена снова", lambda: None, 1); p.kill(); svc.terminate(); svc.wait(); print("ИТОГ:", "всё в норме" if not bad else f"ошибок: {bad}"); sys.exit(int(bad > 0))

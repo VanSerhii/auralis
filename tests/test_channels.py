@@ -35,4 +35,4 @@ bg = sp.Popen(["sox", "-n", "-r", "48000", "-c", "2", "/tmp/bg.wav", "synth", "3
 rec(dev, lambda: call("test", ch="all"), 4.6); x = np.fromfile("/tmp/c.raw", np.float32); x = x[:len(x) // 2 * 2].reshape(-1, 2).astype(float); k = 4800; e = np.array([np.sqrt((x[i:i + k] ** 2).mean(0)) for i in range(0, len(x) - k, k)])
 solo = "".join("Л" if a > 50 * b and a > .02 else "П" if b > 50 * a and b > .02 else "о" if a > .05 and b > .05 else "·" for a, b in e); sq = "".join(c for i, c in enumerate(solo.replace("·", "")) if i == 0 or c != solo.replace("·", "")[i - 1])
 ok("обход: музыка, левый, правый, музыка", sq == "оЛПо", solo); bg.kill()
-svc.terminate(); svc.wait(5); print("ИТОГ:", "всё в норме" if not bad else f"ошибок: {bad}"); sys.exit(bad > 0)
+svc.terminate(); svc.wait(5); print("ИТОГ:", "всё в норме" if not bad else f"ошибок: {bad}"); sys.exit(int(bad > 0))

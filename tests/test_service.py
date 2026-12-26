@@ -38,4 +38,4 @@ call("option", key="enabled", value=False); time.sleep(1); ok("полное от
 exp = call("export"); call("reset"); time.sleep(.5); ok("сброс", not st()["scenes"][-1]["user"]); call("import", data=exp); time.sleep(1); ok("импорт настроек", st()["scenes"][-1]["user"])
 time.sleep(1.5); svc.terminate(); svc.wait(5); time.sleep(.5); ok("после выхода система на своём устройстве", sh("pactl get-default-sink") == B and rec(B) > .02); pl.kill()
 svc = sp.Popen([sys.executable, "-m", "auralis.service"], cwd=os.path.join(os.path.dirname(__file__), ".."), stderr=sp.DEVNULL); time.sleep(3); ok("настройки пережили перезапуск", any(x["user"] for x in st()["scenes"]))
-svc.kill(); time.sleep(1); ok("даже после сбоя звук остаётся", sh("pactl get-default-sink") in (A, B)); print("ИТОГ:", "всё в норме" if not bad else f"ошибок: {bad}"); sys.exit(bad > 0)
+svc.kill(); time.sleep(1); ok("даже после сбоя звук остаётся", sh("pactl get-default-sink") in (A, B)); print("ИТОГ:", "всё в норме" if not bad else f"ошибок: {bad}"); sys.exit(int(bad > 0))
