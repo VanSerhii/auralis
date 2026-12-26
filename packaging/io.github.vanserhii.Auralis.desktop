@@ -1,0 +1,31 @@
+[Desktop Entry]
+Type=Application
+Name=Auralis
+GenericName=Sound enhancer
+GenericName[ru]=Улучшение звука
+GenericName[uk]=Покращення звуку
+Comment=Surround sound, equalizer, volume boost and headphone correction for the whole system
+Comment[ru]=Объёмный звук, эквалайзер, усиление и коррекция наушников для всей системы
+Comment[uk]=Об’ємний звук, еквалайзер, підсилення та корекція навушників для всієї системи
+Exec=auralis
+Icon=io.github.vanserhii.Auralis
+Terminal=false
+Categories=AudioVideo;Audio;Mixer;
+Keywords=equalizer;surround;bass;boost;volume;headphones;5.1;эквалайзер;звук;громкость;бас;наушники;объёмный;
+StartupNotify=true
+StartupWMClass=io.github.vanserhii.Auralis
+DBusActivatable=false
+Actions=mini;
+
+[Desktop Action mini]
+Name=Mini window
+Name[ru]=Мини-окно
+Name[uk]=Міні-вікно
+Name[de]=Mini-Fenster
+Name[es]=Miniventana
+Name[fr]=Mini-fenêtre
+Name[it]=Mini finestra
+Name[pl]=Mini okno
+Name[pt]=Mini janela
+Name[tr]=Mini pencere
+Exec=auralis --mini

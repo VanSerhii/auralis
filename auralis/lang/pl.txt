@@ -1,0 +1,474 @@
+##0
+,
+10 pasm
+31 pasm
+{n} pasm
+10 pasm prawie zawsze wystarcza. 31 służy do dokładnego dostrajania.
+3D Surround buduje przestrzeń ze zwykłego stereo: głos zostaje w środku, a reszta rozchodzi się dookoła.
+5.1 dookoła ciebie
+5.1 i 7.1 tworzą w systemie prawdziwe urządzenie wielokanałowe. Odtwarzacze i gry wysyłają do niego osobne kanały, a każdy brzmi ze swojego miejsca.
+Auralis steruje dźwiękiem
+Night Mode zbliża do siebie ciche i głośne sceny filmu.
+R&B i soul
+Plik WAV jest uszkodzony
+„Rozmiar głowy” dopasowuje opóźnienie między uszami: kręć, aż dźwięk z przodu stanie się wyraźny i „wyjdzie” z głowy.
+„Równa głośność” powoli sprowadza różne filmy i utwory do jednego poziomu.
+Auto
+Samochód
+Autor: VanSerhii. Wolne oprogramowanie, licencja GPL-3.0
+Akustyczna
+Balans L / P
+Balans i przedwzmocnienie
+##20
+Bas
+Bez obróbki
+Bez efektów
+Duże pokrętło w „Studiu” dodaje do 12 dB: dla ucha to nieco ponad dwa razy głośniej.
+Więcej basu
+Więcej wysokich
+Duża sala
+Większość filmów w przeglądarce jest w stereo, lepiej pasuje do nich 3D Surround. 5.1 wymaga filmu lub gry z dźwiękiem wielokanałowym.
+W pliku nie ma filtrów. Potrzebny jest plik tekstowy ParametricEQ.txt
+Przywróć wartość domyślną
+Przywróć ustawienie kolumn
+Wersje programów, lista urządzeń wyjściowych i ostatnie zdarzenia. Bez nazw plików, muzyki i adresów Bluetooth. Każdy wiersz można usunąć. Program niczego nie wysyła sam: raport publikujesz ty.
+Wygląd
+Widżet GNOME
+Widżet na górnym pasku
+Pchełki
+Włącz muzykę lub film, a program pojawi się tutaj.
+Włącz muzykę. Auralis już działa między programami a twoim urządzeniem.
+Włącz
+Włącz lub wyłącz obróbkę
+##40
+Włącz korektor
+Przywraca blask i wyrazistość, których brakuje skompresowanej muzyce.
+Powietrze
+Fala
+Wszystkie sceny, krzywe, słuchawki i ustawienia
+Wybierz model
+Kliknij głośnik, aby go usłyszeć. Wybierz tryb, a głośniki ustawią się wokół ciebie.
+Wybierz scenę
+Wybrane pokrętło lub pasmo
+Wybierz WAV…
+Wysuwa mowę do przodu w filmach, wykładach i rozmowach.
+Wyłączony
+Wyłącz, aby pokazywać tylko ikonę
+Wyłącz
+Wycisz
+Wysokość tonu
+Wyżej lub niżej bez zmiany tempa. Przydatne do śpiewania.
+Harmoniczne
+Głęboki bas
+Głęboki bas. „Harmoniczne” pozwalają go usłyszeć nawet na małych głośnikach.
+##60
+Głos
+Głos z przodu
+Gotowe. Wyloguj się i zaloguj ponownie, a widżet pojawi się na pasku
+Wykres korektora: strzałki w lewo i w prawo wybierają pasmo, w górę i w dół je zmieniają
+Grafit
+Głośność
+Głośniej bez charczenia
+Głośność systemu można podnieść do 150 %: wszystko powyżej 100 % też przechodzi przez ochronę.
+Hz
+Przesuwaj kolumny myszą, kliknięcie sprawdza dźwięk. W grze wybierz wyjście 7.1.
+Przesuwaj kolumny myszą, kliknięcie sprawdza dźwięk. Filmy i odtwarzacze widzą urządzenie wielokanałowe.
+Jazz
+Głośniki laptopa
+Dla urządzenia: {n}
+Przed
+Do 150 % dla każdego. „Bez obróbki” kieruje dźwięk programu z pominięciem Auralis.
+Dodaje powietrza: od przytulnego pokoju po salę koncertową.
+Witamy w Auralis
+Długie głośne słuchanie szkodzi słuchowi. Jeśli ktoś obok musi krzyczeć, ścisz.
+Drum and bass
+##80
+Inne programy autora
+Po wyłączeniu dźwięk idzie prosto do urządzenia
+Jeśli twoje słuchawki są na liście na stronie „Słuchawki”, wybierz model. To daje najbardziej zauważalną poprawę.
+Jeśli coś jest nie tak
+Gatunki
+Żywy obraz
+Żywy bas i szczegóły
+Żywe widmo na pasku
+Wczytaj z pliku
+Wczytaj plik…
+Zachód słońca
+Zamknij okno (dźwięk nadal będzie ulepszany)
+Zastąpi bieżące ustawienia
+Zapas przed przesterem
+Zapamięta przestrzeń, korektor, efekty i wzmocnienie.
+Uruchamiaj razem z systemem
+Uruchom ponownie
+Ochrona
+Ochrona przed przesterem
+Dźwięk przetwarza własny silnik w C połączony z PipeWire. Przestrzeń jest obliczana z modelu kulistej głowy, bez cudzych nagrań. Okno rysują GTK 4 i libadwaita.
+##100
+Dziwny dźwięk: wybierz scenę „Czysty dźwięk”. Jeśli pomogło, włączaj efekty po jednym.
+Usługa dźwięku nie odpowiada
+Brzmienie prawdziwej sali lub wzmacniacza z pliku WAV z impulsem.
+Gry
+Gry: osiem kanałów
+Impuls jest pusty
+Każdy obrazek pokazuje, co efekt robi teraz z dźwiękiem.
+Jak w systemie
+Jak nagrano
+Jak dźwięk przechodzi przez Auralis
+Filmy
+Filmy: sześć kanałów
+Klawisze
+Klasyczna
+Głośniki
+Kolumny można przesuwać myszą. Kliknięcie kolumny sprawdza dźwięk.
+Pokój
+Koncert
+Korekcja jest zapamiętywana osobno dla każdego urządzenia: po podłączeniu innych słuchawek włącza się ich ustawienie, po powrocie do głośników wyłącza się.
+Teksty licencji wszystkich części programu są w pliku /usr/share/doc/auralis/copyright.
+##120
+Korekcja powstała na podstawie pomiarów tysięcy modeli.
+Krzywa pokazuje dokładnie to, co słychać: sąsiednie pasma są obliczane razem i nie zniekształcają się nawzajem.
+Wyjście dźwięku
+L
+Lampowe ciepło
+Latynoska
+Lepiej zmniejszyć to, czego jest za dużo, niż podnosić całą resztę.
+Lód
+Mały głośnik
+Mniej basu
+Menu
+Metal
+Mikser
+Modeli: {n}
+Model, np. Sony WH-1000XM4
+Moje
+Mono
+Moje ustawienia
+Moja scena
+Muzyka
+##140
+Muzyka, filmy, gry, noc: wszystko ustawi się od razu.
+Miękki
+Delikatne nasycenie jak we wzmacniaczu lampowym.
+Miękkie stereo
+Na stronie „Studio” wybierz scenę: „Muzyka”, „Filmy”, „Gry” lub inną.
+Na czym zbudowano
+Naciśnij i przytrzymaj „Było”, aby usłyszeć różnicę.
+Nazwa
+Przeznaczenie
+Znajdź swoje słuchawki
+Muzyka ludowa
+Dostrajanie
+Ustawienia
+Ustawienia wczytane
+Ustawienia i kopie
+Słuchawki
+Zaczynamy
+Zacznij od nowa
+Zacznij od małej głośności: wzmocnienie jest wyraźne, a słuch masz jeden.
+Nie zmieniaj
+##160
+Nie ma tu odpowiedzi?
+Nieco obniża wejście, gdy pasma są podniesione, aby dźwięk pozostał czysty
+Brak dźwięku: na stronie „Mikser” sprawdź, czy wybrano właściwe urządzenie.
+Brak urządzenia
+Nowa scena
+Nowe wersje
+Nowe słuchawki są wykrywane same. Możesz też wybierać w zwykłych ustawieniach Ubuntu.
+Laptop
+Tryb nocny i równa głośność
+Noc
+Wymaga pulpitu GNOME
+O programie
+Obróbka wyłączona
+Przestrzeń
+Przestrzeń i głośność dla głośników
+Przestrzeń z każdej muzyki
+Dźwięk przestrzenny
+Ten sam dźwięk w obu uszach
+Razem z innym programem poprawiającym dźwięk jest on przetwarzany dwa razy. Zostaw jeden.
+Pojawi się w grupie „Moje”.
+##180
+Orbita
+Podstawowe
+Otwieram GitHub. Pełny raport jest też w schowku
+Otwórz Auralis
+Otwórz GitHub
+Otwórz…
+Anuluj
+Raport skopiowany
+Raport utworzy się sam, a przed wysłaniem zobaczysz go w całości.
+P
+Paleta
+Przed urządzeniem stoi ogranicznik. Widzi szczyt 4 milisekundy wcześniej i łagodnie ścisza tylko jego.
+Przechodź na nowe urządzenie
+Obsługiwane: WAV 16, 24, 32 bity i float
+Podcasty i wykłady
+Podcasty, lekcje, rozmowy
+Podłączasz słuchawki i dźwięk od razu jest w nich
+Pasek „Ochrona” pokazuje, ile usuwa. Do 3 dB nie słychać; jeśli stale jest ponad 6 dB, zmniejsz wzmocnienie.
+Półtony
+Pop
+##200
+Po
+Pojawi się po wylogowaniu i ponownym zalogowaniu
+Prawy przycisk myszy usuwa
+Pogłaśniaj z głową
+Program już ulepsza dźwięk całego systemu. Okno można zamknąć, ulepszanie będzie działać dalej.
+Programy
+Droga dźwięku
+Działanie
+Działa
+Zajmujesz się dźwiękiem zawodowo? Na czas miksowania wyłącz Auralis w ustawieniach.
+Rozszerza scenę lub zbiera ją do środka.
+Rozmiar głowy
+Rozmiar sali
+Reklamy, filmy i utwory brzmią równie głośno.
+Rysuj krzywą prosto na wykresie. Podwójne kliknięcie zeruje pasmo, strzałki na klawiaturze zmieniają dokładnie.
+Równa głośność
+Płaski
+Rock
+Rubin
+Od czego zacząć
+##220
+Subwoofer
+Zresetuj
+Zresetować wszystko?
+Zresetuj…
+Jasny
+Świecą się etapy, które teraz działają. Kliknij dowolny, aby go otworzyć.
+Własna krzywa
+Splot
+Teraz nic nie gra
+Teraz: głośniki. Dźwięk lewego głośnika jest wygaszany przy prawym uchu i odwrotnie. Usiądź dokładnie pośrodku.
+Teraz: słuchawki. Każde ucho dostaje własny sygnał z opóźnieniem, jak od prawdziwych kolumn.
+Siła
+Siła korekcji
+Siła przestrzeni
+Systemowe ulepszanie dźwięku dla Ubuntu 26 i nowszych
+Zorza
+Kopiuj
+Usługa nie działa
+Słuchasz przez głośniki laptopa? Usiądź prosto naprzeciwko, efekt jest obliczony na ten punkt.
+Słucham przez
+##240
+Słychać, skąd idą
+Zmniejsza zmęczenie słuchawkami: każde ucho lekko słyszy drugi kanał. Działa, gdy przestrzeń jest wyłączona.
+Zbieram…
+Zgłoś problem
+Zapisano
+Zapisz
+Zapisz do pliku
+Zapisz jako scenę
+Zapisz krzywą
+Zapisz…
+Widmo, sceny, przestrzeń i wzmocnienie bez otwierania okna.
+Linia ciągła to poprawka Auralis, przerywana pokazuje, jak same słuchawki brzmią względem równego celu.
+Pomoc
+Stereo
+Słupki
+Strony po kolei
+Studio
+Scena dla tego urządzenia
+Sceny
+Telewizor
+##260
+Motyw
+Cicho, a wszystko słychać
+Kompensacja głośności
+Ciemny
+Ciepły
+Usuń
+Usunie twoje sceny i krzywe
+Usuń
+Usunąć scenę „{n}”?
+Przytrzymaj: było
+Ulepszanie włączone
+Ulepszanie działa też bez otwartego okna
+Uśmiech
+Poziomy
+Wzmocnienie
+Wzmocnienie głośności. Ciągnij w górę, podwójne kliknięcie zeruje
+Nie znaleziono urządzeń wyjściowych. Podłącz słuchawki lub głośniki.
+Urządzenia
+Urządzenie
+Plik ParametricEQ.txt
+##280
+Plik impulsu
+Plik jest za duży na impuls
+Fortepian
+House i techno
+Hip-hop
+Cel
+Częstotliwość
+Czysty dźwięk
+Co znajdzie się w raporcie
+Co się stało?
+Wyraźny głos
+Wyrazistość
+Kroki w grach
+Szerokość
+Szerokość stereo
+Szept słychać, a wybuchy nie budzą sąsiadów.
+Korektor
+Elektroniczna
+To nie jest plik WAV
+To nie jest plik ustawień Auralis
+##300
+Efekty
+Język
+Jasny
+bez korekcji
+wersja {v}
+kanałów wirtualnych
+pchełki
+włączone: {n}
+dokanałowe
+wyłączone
+gotowych krzywych
+{x} raza głośniej
+dB
+gra: {n}
+kHz
+modeli słuchawek
+pauza
+nauszne
+brak urządzenia wyjściowego
+obróbka wyłączona
+##320
+płasko
+cm
+śpi
+stereo
+cisza
+ulepszanie włączone
+wzmocnienie
+nie wybrano pliku
+środek
+efektów
+Autosceny
+Bliżej mikrofonu czy dalej - słychać cię tak samo.
+Najszybciej zmienisz sceny klawiszami: przypisz je w „Ustawieniach”.
+W programach z własnym tłumieniem szumów wyłącz jedno z dwóch.
+Włącz, a rozmówcy usłyszą głos, a nie pokój. Działa w przeglądarce, w programach do rozmów i wszędzie, gdzie jest mikrofon.
+Mów, trwa nagrywanie…
+Skróty klawiszowe
+Gotowe, klawisze już działają
+Jeśli słabo cię słychać.
+Jeśli głos brzmi nienaturalnie, zmniejsz tłumienie szumów do 50-60 %.
+##340
+Jeśli zmienisz dźwięk ręcznie, autoscena ustąpi i nie będzie przeszkadzać, dopóki ten program gra.
+Wycisz mikrofon
+Odtwarzanie: przed obróbką
+Odtwarzanie: po obróbce
+Klawisze scen
+Gdy milczysz, rozmówca nie słyszy pokoju.
+Gdy program zacznie grać, scena się włączy. Kilka sekund po ciszy wrócą poprzednie ustawienia.
+Mniej dudnienia, więcej zrozumiałości.
+Mikrofon
+Mikrofon włącza się tylko wtedy, gdy słucha go jakiś program. Auralis niczego nie nagrywa poza pięciosekundowym testem, który od razu usuwa.
+Mikrofon włączony
+Mikrofon wyciszony
+Mikrofon do rozmów
+Nie znaleziono mikrofonu.
+Łagodniejsze „s” i „sz”
+Na stronie „Mikrofon” włącz obróbkę. W systemie pojawi się „Auralis Mic”.
+Naciśnij „Sprawdź”, powiedz kilka zdań i porównaj nagranie przed i po.
+Naciśnij kombinację klawiszy. Backspace usuwa, Esc anuluje.
+Przypisz
+Prawdziwy mikrofon
+##360
+Obróbka mikrofonu
+Otwórz „Mikser”, znajdź grający program i wybierz dla niego scenę.
+Nie ma jeszcze reguł. Włącz muzykę w wybranym programie i wskaż scenę przyciskiem w jego wierszu.
+Proponowany zestaw
+Poprzednia scena
+Sprawdź: nagraj 5 sekund
+Program zaczyna grać i włącza się jego scena. Milknie i wracają poprzednie ustawienia.
+Programy widzą urządzenie „Auralis Mic”. Jest już wybrane w systemie; w programie do rozmów sprawdź, czy mikrofon jest ustawiony jako „domyślny”.
+Działają w każdym programie, bez otwierania okna Auralis. Te same klawisze widać w ustawieniach klawiatury Ubuntu.
+Równa głośność głosu
+Wolne.
+Osobny skrót dla każdej sceny
+Powiedz kilka zdań i porównaj: najpierw zabrzmi oryginał, potem nagranie po obróbce.
+Następna scena
+Słyszy mikrofon
+Słyszy rozmówca
+Zmień tryb przestrzeni
+Scena
+Scena, która włącza się razem z programem
+Sceny, które włączają się same
+##380
+Cisza w pauzach
+Usuwa wentylator i szum, ścisza klawiaturę i ulicę.
+Usuwa świst i ostre syczenie.
+Już zajęte: {w}. Wybierz inną kombinację.
+Wzmocnienie w górę
+Wzmocnienie w dół
+Wzmocnienie mikrofonu
+Część kombinacji jest zajęta, ustaw je samodzielnie
+Czysty głos do rozmów i nagrań
+Wyrazistość głosu
+Tłumienie szumów
+włączone
+włączył program {a}
+wyłączone
+mów
+głos
+mikrofon śpi
+Sprawdź głośniki po kolei
+Zatrzymaj sprawdzanie
+Gra: {name}
+##400
+lewy
+prawy
+subwoofer
+lewy boczny
+prawy boczny
+lewy tylny
+prawy tylny
+Wyrównaj
+Dźwięk przesunięty w lewo o {n} %
+Dźwięk przesunięty w prawo o {n} %
+Włączone mono: lewy i prawy grają tak samo.
+Efekty wizualne
+Żywy obraz, poświata i płynny ruch. Bez nich okno prawie nie obciąża komputera
+Obraz w widżecie
+Jak w programie
+Kliknięcie obrazu w widżecie też go zmienia
+Efekty wizualne widżetu
+Bez nich widżet się nie rusza i nie zużywa procesora
+Duże okno (Ctrl+M)
+Cofnij ostatnią zmianę
+##420
+Cofnij ostatnią zmianę (Ctrl+Z)
+Góra
+Cofnięto zmianę
+Wyłącz timer
+Trzymaj nad innymi oknami. Wymaga włączonego widżetu GNOME
+Oryginalny dźwięk
+Przycisk „przed” wyrównuje głośność: słychać, co zmienia obróbka, a nie o ile jest głośniej.
+Mini okno (Ctrl+M)
+Mini okno i z powrotem
+Mini okno zostaje w rogu nad innymi oknami. Otwiera się też z menu ikony programu.
+Muzyka cichnie w ostatniej minucie, a potem się wstrzymuje.
+Ustawienia zresetowane
+Dół
+Dół, środek i góra. Przycisk po prawej dobierze krańce do środka
+Cofnij
+Ponów (Ctrl+Shift+Z)
+Ponów
+Dobierz krańce do środka
+Gdy przycisk jest wciśnięty, słychać oryginał. Głośność jest ta sama, więc porównanie jest uczciwe
+Coś się przestawiło? Strzałka u góry okna lub Ctrl+Z cofa krok po kroku. Nawet pełny reset.
+##440
+Twoje sceny, krzywe i ustawienia słuchawek zostaną usunięte. Zaraz po resecie pojawi się przycisk „Cofnij”.
+Własne kolory
+Własna
+Środek
+Scena usunięta
+Wyłącznik czasowy
+Wyłącznik czasowy (zegar u góry) wycisza muzykę i ją wstrzymuje.
+Przydatne drobiazgi
+Kolor systemu
+min
+ta sama głośność, bez obróbki

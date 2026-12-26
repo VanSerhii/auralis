@@ -1,0 +1,474 @@
+##0
+,
+10 bandas
+31 bandas
+{n} bandas
+Con 10 bandas basta casi siempre. Las 31 sirven para un ajuste fino.
+3D Surround crea espacio a partir de un estéreo normal: la voz queda en el centro y el resto se extiende a tu alrededor.
+5.1 a tu alrededor
+5.1 y 7.1 crean en el sistema un dispositivo multicanal real. Los reproductores y juegos le envían canales separados y cada uno suena desde su sitio.
+Auralis controla el sonido
+Night Mode acerca las escenas suaves y fuertes de una película.
+R&B y soul
+El archivo WAV está dañado
+«Tamaño de la cabeza» ajusta el retardo entre los oídos: gira hasta que el sonido frontal sea nítido y «salga» de la cabeza.
+«Volumen uniforme» lleva poco a poco distintos vídeos y canciones al mismo nivel.
+Auto
+Coche
+Por VanSerhii. Software libre con licencia GPL-3.0
+Acústica
+Balance I / D
+Balance y preamplificación
+##20
+Graves
+Sin procesar
+Sin efectos
+El mando grande de «Estudio» añade hasta 12 dB: para el oído, algo más del doble de volumen.
+Más graves
+Más agudos
+Una gran sala
+La mayoría de los vídeos del navegador son estéreo y les va mejor 3D Surround. 5.1 necesita una película o un juego con sonido multicanal.
+No hay filtros en el archivo. Se necesita un archivo de texto ParametricEQ.txt
+Restaurar el valor inicial
+Restaurar la colocación
+Versiones de los programas, dispositivos de salida y últimos eventos. Sin nombres de archivos, música ni direcciones Bluetooth. Puedes borrar cualquier línea. No se envía nada automáticamente: el informe lo publicas tú.
+Aspecto
+Widget de GNOME
+Widget en la barra superior
+Auriculares de botón
+Reproduce música o un vídeo y el programa aparecerá aquí.
+Reproduce música. Auralis ya está entre tus programas y tu dispositivo.
+Activar
+Activar o desactivar el procesado
+##40
+Activar el ecualizador
+Devuelve el brillo y el detalle que le faltan a la música comprimida.
+Aire
+Onda
+Todas las escenas, curvas, auriculares y ajustes
+Elige un modelo
+Haga clic en un altavoz para oírlo. Elija un modo y los altavoces se colocarán a su alrededor.
+Elige una escena
+El mando o la banda seleccionados
+Elegir WAV…
+Adelanta la voz en películas, clases y llamadas.
+Desactivado
+Desactívalo para mostrar solo el icono
+Desactivar
+Silenciar
+Tono
+Más agudo o más grave a la misma velocidad. Útil para cantar encima.
+Armónicos
+Graves profundos
+Graves profundos. Los «armónicos» permiten oírlos incluso en altavoces pequeños.
+##60
+Voz
+Voz al frente
+Listo. Cierra la sesión y vuelve a entrar, y el widget aparecerá en la barra
+Gráfico del ecualizador: las flechas izquierda y derecha eligen banda, arriba y abajo la cambian
+Grafito
+Volumen
+Más volumen sin distorsión
+El volumen del sistema puede subir al 150 %: todo lo que pasa del 100 % también va por la protección.
+Hz
+Mueve los altavoces con el ratón, un clic prueba el sonido. En el juego elige la salida 7.1.
+Mueve los altavoces con el ratón, un clic prueba el sonido. Las películas y los reproductores ven un dispositivo multicanal.
+Jazz
+Altavoces del portátil
+Para el dispositivo: {n}
+Antes
+Hasta 150 % por programa. «Sin procesar» envía su sonido sin pasar por Auralis.
+Añade aire: de una habitación acogedora a una sala de conciertos.
+Te damos la bienvenida a Auralis
+Escuchar fuerte mucho tiempo daña el oído. Si a tu lado hay que gritar, baja el volumen.
+Drum and bass
+##80
+Otros programas del autor
+Si se desactiva, el sonido va directo al dispositivo
+Si tus auriculares están en la página «Auriculares», elige el modelo. Es lo que más se nota.
+Si algo va mal
+Géneros
+Imagen en vivo
+Graves vivos y detalle
+Espectro en vivo en la barra
+Cargar desde un archivo
+Cargar archivo…
+Atardecer
+Cerrar la ventana (el sonido sigue mejorado)
+Sustituye los ajustes actuales
+Margen contra saturación
+Recuerda el sonido envolvente, el ecualizador, los efectos y el refuerzo.
+Iniciar con el sistema
+Iniciar de nuevo
+Protección
+Protección contra saturación
+El sonido lo procesa un motor propio en C conectado a PipeWire. El espacio se calcula con un modelo de cabeza esférica, sin grabaciones ajenas. La ventana se dibuja con GTK 4 y libadwaita.
+##100
+Sonido raro: elige la escena «Sonido puro». Si mejora, activa los efectos de uno en uno.
+El servicio de sonido no responde
+El sonido de una sala o un amplificador reales a partir de un impulso WAV.
+Juegos
+Juegos: ocho canales
+El impulso está vacío
+Cada imagen muestra lo que el efecto hace con el sonido ahora mismo.
+Como el sistema
+Como se grabó
+Cómo pasa el sonido por Auralis
+Cine
+Cine: seis canales
+Teclas
+Clásica
+Altavoces
+Los altavoces se mueven con el ratón. Un clic en uno prueba el sonido.
+Sala
+Concierto
+La corrección se recuerda para cada dispositivo: conectas otros auriculares y se aplica su ajuste; vuelves a los altavoces y se desactiva.
+Los textos de las licencias de todas las partes del programa están en /usr/share/doc/auralis/copyright.
+##120
+La corrección se basa en mediciones de miles de modelos.
+La curva muestra justo lo que suena: las bandas vecinas se calculan juntas y no se deforman entre sí.
+Salida
+I
+Calidez de válvulas
+Latina
+Es mejor bajar lo que sobra que subir todo lo demás.
+Hielo
+Altavoz pequeño
+Menos graves
+Menú
+Metal
+Mezclador
+Modelos: {n}
+Modelo, p. ej. Sony WH-1000XM4
+Mías
+Mono
+Mis ajustes
+Mi escena
+Música
+##140
+Música, cine, juegos, noche: todo se ajusta al momento.
+Suave
+Saturación suave, como la de un amplificador de válvulas.
+Estéreo suave
+En la página «Estudio» elige una escena: «Música», «Cine», «Juegos» u otra.
+Construido con
+Mantén pulsado «Antes» para oír la diferencia.
+Nombre
+Uso
+Encuentra tus auriculares
+Folk
+Ajuste
+Ajustes
+Ajustes cargados
+Ajustes y copias
+Auriculares
+Empezar
+Empezar de cero
+Empieza con poco volumen: el refuerzo se nota y oído solo hay uno.
+No cambiar
+##160
+¿No está la respuesta?
+Baja un poco la entrada cuando hay bandas subidas, para que el sonido siga limpio
+No hay sonido: comprueba en «Mezclador» que esté elegido el dispositivo correcto.
+Sin dispositivo
+Nueva escena
+Nuevas versiones
+Los auriculares nuevos se detectan solos. También puedes elegir en los ajustes normales de Ubuntu.
+Portátil
+Modo nocturno y volumen uniforme
+Noche
+Requiere el escritorio GNOME
+Acerca de
+Procesado desactivado
+Envolvente
+Espacio y volumen para altavoces
+Espacio desde cualquier música
+Sonido envolvente
+El mismo sonido en ambos oídos
+Junto con otro programa de mejora de sonido, el audio se procesa dos veces. Deje solo uno.
+Aparecerá en el grupo «Mías».
+##180
+Órbita
+Básicas
+Abriendo GitHub. El informe completo también está en el portapapeles
+Abrir Auralis
+Abrir GitHub
+Abrir…
+Cancelar
+Informe copiado
+El informe se prepara solo y lo verás entero antes de enviarlo.
+D
+Paleta
+Ante el dispositivo hay un limitador. Ve el pico 4 milisegundos antes y baja con suavidad solo ese pico.
+Pasar al dispositivo nuevo
+Compatible: WAV de 16, 24, 32 bits y float
+Pódcast y clases
+Pódcast, lecciones, llamadas
+Conectas los auriculares y el sonido pasa a ellos
+La barra «Protección» muestra cuánto quita. Hasta 3 dB no se oye; si pasa siempre de 6 dB, baja el refuerzo.
+Semitonos
+Pop
+##200
+Después
+Aparecerá tras cerrar la sesión y volver a entrar
+Clic derecho para eliminar
+Sube con cabeza
+El programa ya mejora el sonido de todo el sistema. Puedes cerrar la ventana y seguirá funcionando.
+Programas
+Recorrido del sonido
+Funcionamiento
+Funciona
+¿Trabajas con audio de forma profesional? Desactiva Auralis en los ajustes al mezclar.
+Abre la escena o la reúne en el centro.
+Tamaño de la cabeza
+Tamaño de la sala
+Anuncios, vídeos y canciones suenan igual de fuertes.
+Dibuja la curva en el propio gráfico. Doble clic pone la banda a cero, las flechas la cambian con precisión.
+Volumen uniforme
+Plana
+Rock
+Rubí
+Primeros pasos
+##220
+Subgraves
+Restablecer
+¿Restablecer todo?
+Restablecer…
+Claro
+Se iluminan las etapas que trabajan ahora. Haz clic en una para abrirla.
+Curva propia
+Convolución
+Ahora no suena nada
+Ahora: altavoces. El altavoz izquierdo se anula en el oído derecho y al revés. Siéntate justo en el centro.
+Ahora: auriculares. Cada oído recibe su señal con retardo, como de altavoces reales.
+Intensidad
+Corrección
+Intensidad
+Mejora del sonido de todo el sistema para Ubuntu 26 y posteriores
+Aurora
+Copiar
+El servicio no está en marcha
+¿Escuchas por los altavoces del portátil? Siéntate justo enfrente: el efecto está calculado para ese punto.
+Escucho por
+##240
+Se oye de dónde vienen
+Reduce la fatiga con auriculares: cada oído oye un poco del otro canal. Funciona con el envolvente desactivado.
+Recopilando…
+Informar de un problema
+Guardado
+Guardar
+Guardar en un archivo
+Guardar como escena
+Guardar la curva
+Guardar…
+Espectro, escenas, envolvente y refuerzo sin abrir la ventana.
+La línea continua es lo que corrige Auralis; la discontinua, cómo suenan los auriculares frente a un objetivo neutro.
+Ayuda
+Estéreo
+Barras
+Páginas por orden
+Estudio
+Escena para este dispositivo
+Escenas
+Televisor
+##260
+Tema
+En silencio, pero se oye todo
+Sonoridad
+Oscuro
+Cálida
+Quitar
+Elimina tus escenas y curvas
+Eliminar
+¿Eliminar la escena «{n}»?
+Mantén: antes
+Mejora activada
+Funciona también sin la ventana abierta
+Sonrisa
+Niveles
+Refuerzo
+Refuerzo de volumen. Arrastra hacia arriba, doble clic restablece
+No hay dispositivos de salida. Conecta auriculares o altavoces.
+Dispositivos
+Dispositivo
+Archivo ParametricEQ.txt
+##280
+Archivo de impulso
+El archivo es demasiado grande para un impulso
+Piano
+House y techno
+Hip-hop
+Objetivo
+Frecuencia
+Sonido puro
+Qué contiene el informe
+¿Qué ha pasado?
+Voz clara
+Nitidez
+Pasos en juegos
+Anchura
+Anchura estéreo
+El susurro se oye y las explosiones no despiertan a los vecinos.
+Ecualizador
+Electrónica
+No es un archivo WAV
+No es un archivo de ajustes de Auralis
+##300
+Efectos
+Idioma
+Brillante
+sin corrección
+versión {v}
+canales virtuales
+de botón
+activos: {n}
+intraurales
+desactivados
+curvas listas
+{x} veces más fuerte
+dB
+suenan: {n}
+kHz
+modelos de auriculares
+en pausa
+de diadema
+sin dispositivo de salida
+procesado desactivado
+##320
+plana
+cm
+en reposo
+estéreo
+silencio
+mejora activada
+refuerzo
+sin archivo
+centro
+efectos
+Escenas automáticas
+Más cerca o más lejos del micrófono, se te oye igual.
+Lo más rápido es cambiar de escena con teclas: asígnalas en «Ajustes».
+En programas con su propia supresión de ruido, desactive una de las dos.
+Actívelo y oirán su voz, no la habitación. Funciona en el navegador, en programas de llamadas y donde haya un micrófono.
+Habla, grabando…
+Atajos de teclado
+Listo, las teclas ya funcionan
+Si se te oye mal.
+Si la voz suena poco natural, baja la supresión de ruido al 50-60 %.
+##340
+Si cambias el sonido a mano, la escena automática se aparta y no molesta mientras suene ese programa.
+Silenciar el micrófono
+Suena: antes del procesado
+Suena: después del procesado
+Teclas para las escenas
+Cuando callas, no se oye la habitación.
+Cuando el programa empieza a sonar, se activa la escena. Unos segundos después del silencio vuelven tus ajustes anteriores.
+Menos retumbe, más claridad.
+Micrófono
+El micrófono se enciende solo cuando algún programa lo escucha. Auralis no graba nada salvo la prueba de cinco segundos, que borra enseguida.
+Micrófono activado
+Micrófono silenciado
+Micrófono para llamadas
+No se encontró ningún micrófono.
+«S» y «ch» más suaves
+En la página «Micrófono» activa el procesado. En el sistema aparecerá «Auralis Mic».
+Pulsa «Probar», di un par de frases y compara el antes y el después.
+Pulsa una combinación de teclas. Retroceso la quita, Esc cancela.
+Asignar
+Micrófono real
+##360
+Procesado del micrófono
+Abre «Mezclador», busca el programa que suena y elige una escena para él.
+Aún no hay reglas. Reproduce algo en el programa que quieras y elige la escena con el botón de su fila.
+Conjunto sugerido
+Escena anterior
+Probar: grabar 5 segundos
+Un programa empieza a sonar y se activa su escena. Se calla y vuelven tus ajustes anteriores.
+Los programas ven el dispositivo «Auralis Mic». Ya está elegido en el sistema; en tu programa de llamadas comprueba que el micrófono esté en «predeterminado».
+Funcionan en cualquier programa sin abrir la ventana de Auralis. También se ven en los ajustes de teclado de Ubuntu.
+Volumen de voz uniforme
+Libre.
+Un atajo propio para cada escena
+Di un par de frases y compara: primero suena la grabación original y luego la procesada.
+Escena siguiente
+Lo que oye el micrófono
+Lo que oye la otra persona
+Cambiar el modo envolvente
+Escena
+La escena que se activa con este programa
+Escenas que se activan solas
+##380
+Silencio en las pausas
+Elimina el ventilador y el siseo, atenúa el teclado y la calle.
+Elimina silbidos y siseos ásperos.
+Ya está en uso: {w}. Elige otra combinación.
+Más refuerzo
+Menos refuerzo
+Ganancia del micrófono
+Algunas combinaciones están ocupadas, asígnalas tú
+Voz limpia para llamadas y grabaciones
+Claridad de la voz
+Supresión de ruido
+activado
+activada por {a}
+desactivado
+habla
+voz
+el micrófono duerme
+Probar altavoces uno a uno
+Detener la prueba
+Suena: {name}
+##400
+izquierdo
+derecho
+subwoofer
+lateral izquierdo
+lateral derecho
+trasero izquierdo
+trasero derecho
+Centrar
+El sonido está desplazado un {n} % a la izquierda
+El sonido está desplazado un {n} % a la derecha
+Mono activado: izquierda y derecha suenan igual.
+Efectos visuales
+Imagen viva, brillo y movimiento suave. Sin ellos la ventana apenas carga el equipo
+Imagen del widget
+Como en el programa
+Un clic en la imagen del widget también la cambia
+Efectos visuales del widget
+Sin ellos el widget no se mueve ni gasta procesador
+Ventana grande (Ctrl+M)
+Deshacer el último cambio
+##420
+Deshacer el último cambio (Ctrl+Z)
+Arriba
+Cambio deshecho
+Apagar el temporizador
+Mantener sobre las demás ventanas. Requiere el widget de GNOME activado
+Sonido original
+El botón «antes» iguala el volumen: se oye qué cambia el procesado, no cuánto más fuerte suena.
+Miniventana (Ctrl+M)
+Miniventana y vuelta
+La miniventana queda en la esquina sobre las demás ventanas. También se abre desde el menú del icono del programa.
+La música se apaga poco a poco en el último minuto y se pausa.
+Ajustes restablecidos
+Abajo
+Abajo, medio y arriba. El botón de la derecha ajusta los extremos al medio
+Deshacer
+Rehacer (Ctrl+Mayús+Z)
+Rehacer
+Ajustar los extremos al medio
+Mientras lo mantiene pulsado suena el original. El volumen es el mismo, así la comparación es justa
+¿Desajustó algo? La flecha de arriba o Ctrl+Z lo devuelve paso a paso. Incluso el restablecimiento completo.
+##440
+Se borrarán sus escenas, curvas y ajustes de auriculares. Si cambia de idea, justo después aparecerá el botón «Deshacer».
+Colores propios
+Propia
+Medio
+Escena eliminada
+Temporizador de sueño
+El temporizador de sueño (reloj arriba) baja la música poco a poco y la pausa.
+Pequeñas comodidades
+Color del sistema
+min
+mismo volumen, sin procesar

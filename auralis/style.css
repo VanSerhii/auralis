@@ -1,0 +1,42 @@
+/* Auralis: общий вид. Цвет акцента подставляет программа вместе с палитрой. */
+window.au { background: linear-gradient(170deg, mix(var(--window-bg-color), var(--accent-bg-color), .09), var(--window-bg-color) 46%, mix(var(--window-bg-color), var(--accent-bg-color), .04)); }
+window.au, window.au .content-pane, window.au .sidebar-pane { color: var(--window-fg-color); }
+window.au .sidebar-pane, window.au .content-pane, window.au toolbarview, window.au headerbar { background: transparent; box-shadow: none; }
+.au-side { background: alpha(currentColor, .035); border-right: 1px solid alpha(currentColor, .07); }
+.au-nav { background: transparent; }
+.au-nav row { border-radius: 12px; margin: 2px 0; padding: 9px 12px; min-height: 24px; transition: background 160ms; }
+.au-nav row:selected { background: alpha(var(--accent-bg-color), .22); color: var(--window-fg-color); }
+.au-nav row:selected image { color: var(--accent-color); }
+.au-card { background: alpha(currentColor, .045); border-radius: 20px; box-shadow: inset 0 0 0 1px alpha(currentColor, .07); padding: 18px; }
+.au-hero { background: linear-gradient(180deg, alpha(currentColor, .02), alpha(var(--accent-bg-color), .10)); border-radius: 26px; box-shadow: inset 0 0 0 1px alpha(currentColor, .08); }
+.au-title { font-size: 34px; font-weight: 800; letter-spacing: -.6px; }
+.au-h { font-size: 17px; font-weight: 700; }
+.au-num { font-feature-settings: "tnum"; }
+.au-soft { opacity: .68; }
+.au-scene { background: alpha(currentColor, .045); border-radius: 18px; padding: 12px 14px; box-shadow: inset 0 0 0 1px alpha(currentColor, .06); transition: background 180ms, box-shadow 180ms; }
+.au-scene:hover { background: alpha(currentColor, .085); }
+.au-scene:checked { background: alpha(var(--accent-bg-color), .20); box-shadow: inset 0 0 0 2px var(--accent-bg-color); }
+.au-scene:checked .au-disc { background: var(--accent-bg-color); color: var(--accent-fg-color); }
+.au-disc { background: alpha(currentColor, .09); border-radius: 13px; min-width: 40px; min-height: 40px; }
+.au-chip { background: alpha(currentColor, .05); border-radius: 14px; padding: 7px 10px; box-shadow: inset 0 0 0 1px alpha(currentColor, .06); }
+.au-chip:hover { background: alpha(currentColor, .1); }
+.au-chip:checked { background: alpha(var(--accent-bg-color), .20); box-shadow: inset 0 0 0 1.5px var(--accent-bg-color); }
+.au-fx.on { background: alpha(var(--accent-bg-color), .10); box-shadow: inset 0 0 0 1px alpha(var(--accent-bg-color), .45); }
+.au-pill { border-radius: 99px; padding: 6px 16px; }
+.au-dev { background: alpha(currentColor, .05); border-radius: 14px; padding: 10px 12px; }
+.au-list { background: transparent; }
+.au-list > row { border-radius: 12px; padding: 8px 12px; }
+.au-ver { background: alpha(var(--accent-bg-color), .25); border-radius: 99px; padding: 2px 12px; font-weight: 700; }
+.au-step { background: var(--accent-bg-color); color: var(--accent-fg-color); border-radius: 99px; min-width: 26px; min-height: 26px; font-weight: 800; }
+.au-sw { min-width: 30px; min-height: 30px; border-radius: 99px; padding: 0; }
+.au-off { opacity: .45; }
+scale.au-vol trough { min-height: 8px; border-radius: 9px; }
+scale.au-vol highlight { border-radius: 9px; }
+scale.au-vol marks { font-size: 10px; opacity: .5; }
+.au-pill-menu > button { border-radius: 99px; padding: 6px 14px; }
+
+.au-skew { padding: 12px 16px; background: alpha(var(--warning-bg-color), .22); }
+
+.au-mini .au-chip { padding: 7px 4px; min-width: 0; }
+.au-sleep > button { padding: 6px 10px; }
+.au-sleep.on > button { background: alpha(var(--accent-bg-color), .22); }

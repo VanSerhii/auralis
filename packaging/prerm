@@ -1,0 +1,12 @@
+#!/bin/sh
+# Перед удалением служба останавливается и возвращает звук обычному устройству.
+set -e
+if [ "$1" = remove ] && [ -d /run/systemd/system ]; then
+    for d in /run/user/[0-9]*; do
+        u=$(id -nu "$(basename "$d")" 2>/dev/null) || continue
+        [ -S "$d/bus" ] || continue
+        runuser -u "$u" -- env XDG_RUNTIME_DIR="$d" DBUS_SESSION_BUS_ADDRESS="unix:path=$d/bus" timeout 10 systemctl --user disable --now auralis.service 2>/dev/null || true
+    done
+fi
+rm -rf /usr/share/auralis/auralis/__pycache__
+exit 0

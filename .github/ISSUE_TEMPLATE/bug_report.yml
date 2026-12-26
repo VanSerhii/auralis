@@ -1,0 +1,23 @@
+name: "Проблема / Problem"
+description: "Пишите на любом языке программы / Any language of the app is fine"
+title: "Проблема: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Удобнее всего из программы: «О программе», «Сообщить о проблеме». Она соберёт отчёт, а вы прочитаете его до отправки.
+
+        The easiest way is the app itself: About, “Report a problem”. It collects a report and you read it before sending.
+  - type: textarea
+    id: description
+    attributes:
+      label: "Что случилось и чего вы ожидали? / What happened, and what did you expect?"
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: "Отчёт из программы / Report from the app"
+      description: "Или версия Auralis, колонки или наушники, программа, где слышна проблема / Or the Auralis version, speakers or headphones, and the app where you hear it"
+      render: text

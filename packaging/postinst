@@ -1,0 +1,13 @@
+#!/bin/sh
+# После обновления перезапускаем службу у вошедших пользователей, чтобы заработала новая версия.
+set -e
+if [ "$1" = configure ] && [ -d /run/systemd/system ]; then
+    for d in /run/user/[0-9]*; do
+        u=$(id -nu "$(basename "$d")" 2>/dev/null) || continue
+        [ -S "$d/bus" ] || continue
+        for c in daemon-reload "try-restart auralis.service"; do
+            runuser -u "$u" -- env XDG_RUNTIME_DIR="$d" DBUS_SESSION_BUS_ADDRESS="unix:path=$d/bus" timeout 10 systemctl --user $c 2>/dev/null || true
+        done
+    done
+fi
+exit 0

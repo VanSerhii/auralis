@@ -1,0 +1,5 @@
+#!/bin/sh
+# Auralis: команды для горячих клавиш и скриптов.
+# auralis-ctl power | scene-next | scene-prev | scene:<имя> | boost-up | boost-down | night | space | mic-mute | undo
+[ -n "$1" ] || { sed -n '2,3s/^# //p' "$0"; exit 1; }
+exec gdbus call --session --dest io.github.vanserhii.Auralis.Service --object-path /io/github/vanserhii/Auralis --method io.github.vanserhii.Auralis.Service.Action -- "$1" >/dev/null

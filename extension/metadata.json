@@ -1,0 +1,8 @@
+{
+  "uuid": "auralis@vanserhii.github.io",
+  "name": "Auralis",
+  "description": "Sound control in the top bar: live spectrum, scenes, surround, boost and effects.",
+  "shell-version": ["50", "51"],
+  "url": "https://github.com/VanSerhii/auralis",
+  "version-name": "1.3.0"
+}

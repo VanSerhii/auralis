@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=io.github.vanserhii.Auralis.Service
+Exec=/usr/libexec/auralis-service
+SystemdService=auralis.service

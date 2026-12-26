@@ -1,0 +1,25 @@
+.au-pop { width: 372px; padding: 14px 18px 12px 18px; spacing: 12px; }
+.au-title { font-size: 1.45em; font-weight: 800; }
+.au-sub { font-size: .92em; }
+.au-orb { width: 46px; height: 46px; border-radius: 23px; }
+.au-orb StIcon { icon-size: 21px; }
+.au-stage { border-radius: 18px; height: 96px; padding: 0; background-color: rgba(128,150,165,.10); transition-duration: 150ms; }
+.au-stage:hover, .au-stage:focus { background-color: rgba(128,150,165,.17); }
+.au-cell { border-radius: 14px; padding: 9px 1px; background-color: rgba(128,150,165,.13); transition-duration: 150ms; }
+.au-cell:hover, .au-cell:focus { background-color: rgba(128,150,165,.26); }
+.au-cell StIcon { icon-size: 18px; }
+.au-cell StLabel { font-size: .80em; font-weight: 600; text-align: center; }
+.au-chip { border-radius: 99px; padding: 6px 4px; }
+.au-num { font-size: .92em; font-weight: 700; min-width: 58px; text-align: right; font-feature-settings: "tnum"; }
+.au-row { spacing: 10px; }
+.au-grid { spacing: 8px; }
+.au-open { border-radius: 99px; padding: 9px; font-weight: 700; }
+.au-still .au-cell { transition-duration: 0ms; }
+.au-round { width: 34px; height: 34px; border-radius: 17px; background-color: rgba(128,150,165,.13); transition-duration: 150ms; }
+.au-round:hover, .au-round:focus { background-color: rgba(128,150,165,.28); }
+.au-round StIcon { icon-size: 16px; }
+.au-apps { spacing: 6px; border-radius: 16px; padding: 8px 10px; background-color: rgba(128,150,165,.08); }
+.au-app { border-radius: 9px; padding: 3px; }
+.au-app:hover, .au-app:focus { background-color: rgba(128,150,165,.26); }
+.au-appname { width: 82px; font-size: .92em; }
+.au-still .au-round { transition-duration: 0ms; }

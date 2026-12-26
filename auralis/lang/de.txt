@@ -1,0 +1,474 @@
+##0
+,
+10 Bänder
+31 Bänder
+{n} Bänder
+10 Bänder reichen fast immer. 31 sind für die Feinabstimmung.
+3D Surround baut aus normalem Stereo einen Raum: Die Stimme bleibt in der Mitte, alles andere breitet sich um Sie aus.
+5.1 rund um Sie
+5.1 und 7.1 legen im System ein echtes Mehrkanalgerät an. Player und Spiele senden einzelne Kanäle dorthin, und jeder klingt von seinem Platz aus.
+Auralis steuert den Ton
+Night Mode bringt leise und laute Szenen eines Films näher zusammen.
+R&B und Soul
+Die WAV-Datei ist beschädigt
+„Kopfgröße“ passt die Verzögerung zwischen den Ohren an: Drehen Sie, bis der Klang vorn deutlich wird und den Kopf verlässt.
+„Gleichmäßige Lautstärke“ bringt verschiedene Videos und Lieder langsam auf ein Niveau.
+Automatisch
+Auto
+Von VanSerhii. Freie Software unter GPL-3.0
+Akustisch
+Balance L / R
+Balance und Vorverstärkung
+##20
+Bass
+Ohne Bearbeitung
+Ohne Effekte
+Der große Regler im „Studio“ gibt bis zu 12 dB dazu: für das Ohr etwas mehr als doppelt so laut.
+Mehr Bass
+Mehr Höhen
+Ein großer Saal
+Die meisten Videos im Browser sind Stereo, dafür passt 3D Surround besser. 5.1 braucht einen Film oder ein Spiel mit Mehrkanalton.
+Keine Filter in der Datei. Nötig ist eine Textdatei ParametricEQ.txt
+Standardwert wiederherstellen
+Aufstellung zurücksetzen
+Programmversionen, Ausgabegeräte und letzte Ereignisse. Keine Dateinamen, Musik oder Bluetooth-Adressen. Jede Zeile lässt sich löschen. Nichts wird automatisch gesendet: Sie veröffentlichen den Bericht selbst.
+Aussehen
+GNOME-Widget
+Widget in der oberen Leiste
+Ohrhörer
+Spielen Sie Musik oder ein Video ab, dann erscheint das Programm hier.
+Spielen Sie Musik ab. Auralis sitzt bereits zwischen Ihren Programmen und dem Gerät.
+Einschalten
+Bearbeitung ein- oder ausschalten
+##40
+Equalizer einschalten
+Gibt komprimierter Musik Glanz und Details zurück.
+Luft
+Welle
+Alle Szenen, Kurven, Kopfhörer und Einstellungen
+Modell wählen
+Klick auf einen Lautsprecher spielt einen Testton. Modus wählen, und die Lautsprecher stellen sich um Sie auf.
+Szene wählen
+Gewählter Regler oder Band
+WAV wählen…
+Holt Sprache in Filmen, Vorträgen und Anrufen nach vorn.
+Aus
+Ausschalten, um nur das Symbol zu zeigen
+Ausschalten
+Stummschalten
+Tonhöhe
+Höher oder tiefer bei gleichem Tempo. Praktisch zum Mitsingen.
+Obertöne
+Tiefer Bass
+Tiefer Bass. „Obertöne“ machen ihn auch auf kleinen Lautsprechern hörbar.
+##60
+Stimme
+Stimme nach vorn
+Fertig. Melden Sie sich ab und wieder an, dann erscheint das Widget in der Leiste
+Equalizer-Kurve: Pfeile links und rechts wählen ein Band, hoch und runter ändern es
+Graphit
+Lautstärke
+Lauter ohne Krächzen
+Die Systemlautstärke geht bis 150 %: Alles über 100 % läuft ebenfalls durch den Schutz.
+Hz
+Lautsprecher mit der Maus ziehen, ein Klick testet den Ton. Wählen Sie im Spiel die Ausgabe 7.1.
+Lautsprecher mit der Maus ziehen, ein Klick testet den Ton. Filme und Player sehen ein Mehrkanalgerät.
+Jazz
+Laptop-Lautsprecher
+Für Gerät: {n}
+Vorher
+Bis 150 % pro Programm. „Ohne Bearbeitung“ leitet den Ton an Auralis vorbei.
+Gibt Luft: vom gemütlichen Zimmer bis zum Konzertsaal.
+Willkommen bei Auralis
+Langes lautes Hören schadet dem Gehör. Wenn man neben Ihnen schreien muss, drehen Sie leiser.
+Drum and Bass
+##80
+Weitere Programme des Autors
+Wenn aus, geht der Ton direkt an das Gerät
+Wenn Ihre Kopfhörer auf der Seite „Kopfhörer“ stehen, wählen Sie das Modell. Das bringt den deutlichsten Gewinn.
+Wenn etwas nicht stimmt
+Genres
+Live-Bild
+Lebendiger Bass und Details
+Live-Spektrum in der Leiste
+Aus Datei laden
+Datei laden…
+Sonnenuntergang
+Fenster schließen (der Ton bleibt verbessert)
+Ersetzt die aktuellen Einstellungen
+Übersteuerungsreserve
+Merkt sich Raumklang, Equalizer, Effekte und Verstärkung.
+Mit dem System starten
+Erneut starten
+Schutz
+Schutz vor Übersteuerung
+Den Ton bearbeitet eine eigene C-Engine, die an PipeWire angebunden ist. Der Raumklang wird aus einem Kugelkopfmodell berechnet, ohne fremde Aufnahmen. Das Fenster zeichnen GTK 4 und libadwaita.
+##100
+Seltsamer Klang: Wählen Sie die Szene „Reiner Klang“. Wenn es hilft, schalten Sie die Effekte einzeln wieder ein.
+Der Audiodienst antwortet nicht
+Der Klang eines echten Saals oder Verstärkers aus einer WAV-Impulsdatei.
+Spiele
+Spiele: acht Kanäle
+Der Impuls ist leer
+Jedes Bild zeigt, was der Effekt gerade mit dem Ton macht.
+Wie im System
+Wie aufgenommen
+So läuft der Ton durch Auralis
+Filme
+Filme: sechs Kanäle
+Tasten
+Klassik
+Lautsprecher
+Lautsprecher lassen sich mit der Maus ziehen. Ein Klick testet den Ton.
+Raum
+Konzert
+Die Korrektur wird für jedes Gerät einzeln gemerkt: Andere Kopfhörer angeschlossen, schon gilt deren Einstellung; zurück zu den Lautsprechern, schon ist sie aus.
+Die Lizenztexte aller Programmteile stehen in /usr/share/doc/auralis/copyright.
+##120
+Die Korrektur beruht auf Messungen Tausender Modelle.
+Die Kurve zeigt genau, was Sie hören: Benachbarte Bänder werden gemeinsam berechnet und verfälschen sich nicht.
+Ausgabe
+L
+Röhrenwärme
+Latin
+Besser das Zuviel absenken, als alles andere anzuheben.
+Eis
+Kleiner Lautsprecher
+Weniger Bass
+Menü
+Metal
+Mischer
+Modelle: {n}
+Modell, z. B. Sony WH-1000XM4
+Eigene
+Mono
+Meine Einstellung
+Meine Szene
+Musik
+##140
+Musik, Filme, Spiele, Nacht: alles sofort eingestellt.
+Weich
+Sanfte Sättigung wie bei einem Röhrenverstärker.
+Sanftes Stereo
+Wählen Sie auf der Seite „Studio“ eine Szene: „Musik“, „Filme“, „Spiele“ oder eine andere.
+Aufgebaut auf
+Halten Sie „Vorher“ gedrückt, um den Unterschied zu hören.
+Name
+Zweck
+Finden Sie Ihre Kopfhörer
+Folk
+Abstimmung
+Einstellungen
+Einstellungen geladen
+Einstellungen und Sicherung
+Kopfhörer
+Los geht’s
+Ganz neu anfangen
+Beginnen Sie leise: Die Verstärkung ist deutlich, und Sie haben nur ein Gehör.
+Nicht ändern
+##160
+Keine Antwort gefunden?
+Senkt den Eingang etwas ab, wenn Bänder angehoben sind, damit der Klang sauber bleibt
+Kein Ton: Prüfen Sie auf der Seite „Mischer“, ob das richtige Gerät gewählt ist.
+Kein Gerät
+Neue Szene
+Neue Versionen
+Neue Kopfhörer werden automatisch übernommen. Sie können auch in den normalen Ubuntu-Einstellungen wählen.
+Laptop
+Nachtmodus und gleichmäßige Lautstärke
+Nacht
+Benötigt den GNOME-Desktop
+Über
+Bearbeitung ist aus
+Raumklang
+Raum und Lautstärke für Lautsprecher
+Raum aus jeder Musik
+Raumklang
+Gleicher Ton auf beiden Ohren
+Zusammen mit einem anderen Klangverbesserer wird der Ton doppelt bearbeitet. Behalten Sie nur einen.
+Sie erscheint in der Gruppe „Eigene“.
+##180
+Orbit
+Grundlegend
+GitHub wird geöffnet. Der volle Bericht liegt auch in der Zwischenablage
+Auralis öffnen
+GitHub öffnen
+Öffnen…
+Abbrechen
+Bericht kopiert
+Der Bericht wird für Sie erstellt, und Sie sehen ihn vor dem Senden vollständig.
+R
+Palette
+Vor dem Gerät sitzt ein Limiter. Er sieht eine Spitze 4 Millisekunden im Voraus und senkt sanft nur diese ab.
+Zu neuem Gerät wechseln
+Unterstützt: WAV mit 16, 24, 32 Bit und Float
+Podcasts und Vorträge
+Podcasts, Unterricht, Anrufe
+Kopfhörer anschließen, und der Ton wechselt sofort dorthin
+Der Balken „Schutz“ zeigt, wie viel er wegnimmt. Bis 3 dB ist unhörbar; bleibt er über 6 dB, senken Sie die Verstärkung.
+Halbtöne
+Pop
+##200
+Nachher
+Erscheint nach dem Ab- und erneuten Anmelden
+Rechtsklick zum Löschen
+Mit Bedacht aufdrehen
+Das Programm verbessert bereits den Ton des ganzen Systems. Sie können das Fenster schließen, es arbeitet weiter.
+Programme
+Weg des Tons
+Verhalten
+Läuft
+Arbeiten Sie professionell mit Ton? Schalten Sie Auralis beim Mischen in den Einstellungen aus.
+Weitet die Bühne oder holt sie zur Mitte.
+Kopfgröße
+Saalgröße
+Werbung, Videos und Lieder klingen gleich laut.
+Zeichnen Sie die Kurve direkt im Diagramm. Doppelklick setzt ein Band zurück, Pfeiltasten ändern es genau.
+Gleichmäßige Lautstärke
+Neutral
+Rock
+Rubin
+Erste Schritte
+##220
+Subwoofer
+Zurücksetzen
+Alles zurücksetzen?
+Zurücksetzen…
+Hell
+Aktive Stufen leuchten. Klicken Sie auf eine, um sie zu öffnen.
+Eigene Kurve
+Faltung
+Gerade läuft nichts
+Jetzt: Lautsprecher. Der linke Lautsprecher wird am rechten Ohr ausgelöscht und umgekehrt. Setzen Sie sich genau in die Mitte.
+Jetzt: Kopfhörer. Jedes Ohr bekommt sein eigenes verzögertes Signal, wie von echten Lautsprechern.
+Stärke
+Korrekturstärke
+Raumstärke
+Systemweite Klangverbesserung für Ubuntu 26 und neuer
+Polarlicht
+Kopieren
+Dienst läuft nicht
+Hören Sie über Laptop-Lautsprecher? Setzen Sie sich gerade davor, der Effekt ist auf diesen Punkt berechnet.
+Ich höre über
+##240
+Hören, woher sie kommen
+Weniger Ermüdung mit Kopfhörern: Jedes Ohr hört ein wenig vom anderen Kanal. Wirkt, wenn der Raumklang aus ist.
+Wird gesammelt…
+Problem melden
+Gespeichert
+Speichern
+In Datei speichern
+Als Szene speichern
+Kurve speichern
+Speichern…
+Spektrum, Szenen, Raumklang und Verstärkung, ohne das Fenster zu öffnen.
+Die durchgezogene Linie zeigt die Korrektur von Auralis, die gestrichelte den Klang der Kopfhörer gegenüber einem neutralen Ziel.
+Hilfe
+Stereo
+Balken
+Seiten der Reihe nach
+Studio
+Szene für dieses Gerät
+Szenen
+Fernseher
+##260
+Thema
+Leise, und doch hört man alles
+Loudness
+Dunkel
+Warm
+Entfernen
+Löscht Ihre Szenen und Kurven
+Löschen
+Szene „{n}“ löschen?
+Halten: vorher
+Verbesserung ist an
+Funktioniert auch ohne offenes Fenster
+Lächeln
+Pegel
+Verstärkung
+Lautstärkeverstärkung. Nach oben ziehen, Doppelklick setzt zurück
+Keine Ausgabegeräte gefunden. Schließen Sie Kopfhörer oder Lautsprecher an.
+Geräte
+Gerät
+Datei ParametricEQ.txt
+##280
+Impulsdatei
+Die Datei ist zu groß für einen Impuls
+Klavier
+House und Techno
+Hip-Hop
+Ziel
+Frequenz
+Reiner Klang
+Was der Bericht enthält
+Was ist passiert?
+Klare Stimme
+Klarheit
+Schritte in Spielen
+Breite
+Stereobreite
+Flüstern bleibt hörbar, Explosionen wecken die Nachbarn nicht.
+Equalizer
+Elektronisch
+Das ist keine WAV-Datei
+Das ist keine Auralis-Einstellungsdatei
+##300
+Effekte
+Sprache
+Hell
+ohne Korrektur
+Version {v}
+virtuelle Kanäle
+Ohrhörer
+an: {n}
+In-Ear
+aus
+fertige Kurven
+{x}-mal lauter
+dB
+spielt: {n}
+kHz
+Kopfhörermodelle
+pausiert
+Over-Ear
+kein Ausgabegerät
+Bearbeitung aus
+##320
+neutral
+cm
+ruht
+Stereo
+still
+Verbesserung an
+Verstärkung
+keine Datei gewählt
+Mitte
+Effekte
+Autoszenen
+Näher am Mikrofon oder weiter weg: Man hört Sie gleich gut.
+Am schnellsten wechseln Sie Szenen mit Tasten: Legen Sie sie in den „Einstellungen“ fest.
+In Programmen mit eigener Rauschunterdrückung schalten Sie eine der beiden aus.
+Schalten Sie sie ein, dann hört man Ihre Stimme und nicht das Zimmer. Funktioniert im Browser, in Telefonie-Programmen und überall, wo es ein Mikrofon gibt.
+Sprechen Sie, Aufnahme läuft…
+Tastenkürzel
+Fertig, die Tasten funktionieren schon
+Wenn man Sie schlecht hört.
+Klingt die Stimme unnatürlich, senken Sie die Rauschunterdrückung auf 50-60 %.
+##340
+Ändern Sie den Ton von Hand, tritt die Autoszene zurück und stört nicht, solange dieses Programm spielt.
+Mikrofon stummschalten
+Wiedergabe: vor der Bearbeitung
+Wiedergabe: nach der Bearbeitung
+Tasten für Szenen
+Wenn Sie schweigen, hört man das Zimmer nicht.
+Spielt das Programm etwas ab, schaltet sich die Szene ein. Einige Sekunden nach der Stille kehrt die vorige Einstellung zurück.
+Weniger Dröhnen, mehr Verständlichkeit.
+Mikrofon
+Das Mikrofon schaltet sich nur ein, wenn ein Programm zuhört. Auralis nimmt nichts auf außer dem Fünf-Sekunden-Test und löscht ihn sofort.
+Mikrofon ein
+Mikrofon stumm
+Mikrofon für Anrufe
+Kein Mikrofon gefunden.
+Weiche „s“ und „sch“
+Schalten Sie auf der Seite „Mikrofon“ die Bearbeitung ein. Im System erscheint „Auralis Mic“.
+Drücken Sie „Testen“, sagen Sie ein paar Sätze und vergleichen Sie vorher und nachher.
+Drücken Sie eine Tastenkombination. Rücktaste entfernt sie, Esc bricht ab.
+Festlegen
+Echtes Mikrofon
+##360
+Mikrofonbearbeitung
+Öffnen Sie den „Mischer“, suchen Sie das spielende Programm und wählen Sie eine Szene dafür.
+Noch keine Regeln. Spielen Sie im gewünschten Programm etwas ab und wählen Sie die Szene mit der Taste in seiner Zeile.
+Vorgeschlagener Satz
+Vorige Szene
+Testen: 5 Sekunden aufnehmen
+Ein Programm spielt, und seine Szene geht an. Es verstummt, und die vorige Einstellung kehrt zurück.
+Programme sehen das Gerät „Auralis Mic“. Im System ist es schon gewählt; prüfen Sie im Anrufprogramm, ob das Mikrofon auf „Standard“ steht.
+Sie funktionieren in jedem Programm, ohne das Auralis-Fenster zu öffnen. Dieselben Tasten stehen in den Ubuntu-Tastatureinstellungen.
+Gleichmäßige Stimmlautstärke
+Frei.
+Eigenes Kürzel für jede Szene
+Sagen Sie ein paar Sätze und vergleichen Sie: Zuerst hören Sie das Original, dann die bearbeitete Aufnahme.
+Nächste Szene
+Das hört das Mikrofon
+Das hört der Gesprächspartner
+Raumklangmodus wechseln
+Szene
+Die Szene, die mit diesem Programm angeht
+Szenen, die von selbst angehen
+##380
+Stille in Pausen
+Entfernt Lüfter und Rauschen, dämpft Tastatur und Straße.
+Entfernt Pfeifen und scharfes Zischen.
+Schon belegt: {w}. Wählen Sie eine andere Kombination.
+Mehr Verstärkung
+Weniger Verstärkung
+Mikrofonverstärkung
+Einige Kombinationen sind belegt, legen Sie diese selbst fest
+Klare Stimme für Anrufe und Aufnahmen
+Klarheit der Stimme
+Rauschunterdrückung
+an
+eingeschaltet durch {a}
+aus
+sprechen Sie
+Stimme
+Mikrofon ruht
+Lautsprecher nacheinander testen
+Test beenden
+Spielt: {name}
+##400
+links
+rechts
+Subwoofer
+seitlich links
+seitlich rechts
+hinten links
+hinten rechts
+Zentrieren
+Der Ton ist um {n} % nach links verschoben
+Der Ton ist um {n} % nach rechts verschoben
+Mono ist an: links und rechts klingen gleich.
+Visuelle Effekte
+Lebendiges Bild, Leuchten und sanfte Bewegung. Ohne sie belastet das Fenster den Rechner kaum
+Bild im Widget
+Wie im Programm
+Ein Klick auf das Bild im Widget wechselt es ebenfalls
+Visuelle Effekte des Widgets
+Ohne sie bleibt das Widget still und braucht keine Rechenzeit
+Großes Fenster (Strg+M)
+Letzte Änderung zurücknehmen
+##420
+Letzte Änderung zurücknehmen (Strg+Z)
+Oben
+Änderung zurückgenommen
+Timer ausschalten
+Über anderen Fenstern halten. Das GNOME-Widget muss eingeschaltet sein
+Originalklang
+Der Vorher-Knopf gleicht die Lautstärke an: Sie hören, was die Bearbeitung ändert, nicht wie viel lauter es wurde.
+Mini-Fenster (Strg+M)
+Mini-Fenster und zurück
+Das Mini-Fenster bleibt in der Ecke über anderen Fenstern. Es lässt sich auch über das Menü des Programmsymbols öffnen.
+Die Musik wird in der letzten Minute leiser und pausiert dann.
+Einstellungen zurückgesetzt
+Unten
+Unten, Mitte und oben. Der Knopf rechts passt die Enden an die Mitte an
+Rückgängig
+Wiederholen (Strg+Umschalt+Z)
+Wiederholen
+Enden an die Mitte anpassen
+Solange gedrückt, hören Sie den Originalklang. Die Lautstärke bleibt gleich, der Vergleich ist also fair
+Etwas verstellt? Der Pfeil oben oder Strg+Z stellt es Schritt für Schritt wieder her. Sogar das vollständige Zurücksetzen.
+##440
+Eigene Szenen, Kurven und Kopfhörer-Einstellungen werden gelöscht. Direkt danach erscheint ein Knopf „Rückgängig“.
+Eigene Farben
+Eigene
+Mitte
+Szene gelöscht
+Schlaf-Timer
+Der Schlaf-Timer (Uhr oben) blendet die Musik aus und pausiert sie.
+Praktische Kleinigkeiten
+Systemfarbe
+Min.
+gleiche Lautstärke, ohne Bearbeitung

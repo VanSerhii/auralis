@@ -1,0 +1,474 @@
+##0
+,
+10 bant
+31 bant
+{n} bant
+10 bant neredeyse her zaman yeter. 31 bant ince ayar içindir.
+3D Surround sıradan stereodan alan oluşturur: ses ortada kalır, geri kalan her şey çevrenize yayılır.
+Dört yanınızda 5.1
+5.1 ve 7.1 sistemde gerçek bir çok kanallı aygıt oluşturur. Oynatıcılar ve oyunlar ona ayrı kanallar gönderir, her biri kendi yerinden duyulur.
+Sesi Auralis yönetsin
+Night Mode filmdeki sessiz ve gürültülü sahneleri birbirine yaklaştırır.
+R&B ve soul
+WAV dosyası bozuk
+“Baş boyutu” kulaklar arasındaki gecikmeyi ayarlar: öndeki ses netleşip kafanızdan dışarı çıkana kadar çevirin.
+“Eşit ses düzeyi” farklı videoları ve şarkıları yavaşça aynı düzeye getirir.
+Otomatik
+Araba
+Yapan: VanSerhii. GPL-3.0 lisanslı özgür yazılım
+Akustik
+Denge Sol / Sağ
+Denge ve ön yükseltme
+##20
+Bas
+İşlemesiz
+Efekt yok
+“Stüdyo”daki büyük düğme 12 dB’ye kadar ekler: kulağa iki katından biraz daha yüksek gelir.
+Daha çok bas
+Daha çok tiz
+Büyük bir salon
+Tarayıcıdaki videoların çoğu stereodur, onlara 3D Surround daha uygundur. 5.1 için çok kanallı sesi olan bir film ya da oyun gerekir.
+Dosyada filtre yok. ParametricEQ.txt metin dosyası gerekli
+Başlangıç değerine döndür
+Yerleşimi sıfırla
+Yazılım sürümleri, çıkış aygıtları ve son olaylar. Dosya adı, müzik ya da Bluetooth adresi yoktur. İstediğiniz satırı silebilirsiniz. Hiçbir şey kendiliğinden gönderilmez: raporu siz yayımlarsınız.
+Görünüm
+GNOME araç takımı
+Üst çubuk araç takımı
+Kulak içi tomurcuk
+Müzik ya da video açın, program burada görünür.
+Müzik açın. Auralis zaten programlarınızla aygıtınız arasında.
+Aç
+İşlemeyi aç veya kapat
+##40
+Ekolayzeri aç
+Sıkıştırılmış müziğin eksik parlaklığını ve ayrıntısını geri getirir.
+Hava
+Dalga
+Tüm sahneler, eğriler, kulaklıklar ve ayarlar
+Bir model seçin
+Duymak için bir hoparlöre tıklayın. Bir mod seçin, hoparlörler çevrenize dizilsin.
+Bir sahne seçin
+Seçili düğme veya bant
+WAV seç…
+Film, ders ve görüşmelerde konuşmayı öne çıkarır.
+Kapalı
+Yalnızca simgeyi göstermek için kapatın
+Kapat
+Sesi kapat
+Ses perdesi
+Aynı hızda daha tiz ya da pes. Eşlik etmek için kullanışlı.
+Harmonikler
+Derin bas
+Derin bas. “Harmonikler” onu küçük hoparlörlerde bile duyurur.
+##60
+Ses
+Vokal önde
+Tamam. Oturumu kapatıp yeniden açın, araç takımı çubukta görünecek
+Ekolayzer grafiği: sol ve sağ oklar bandı seçer, yukarı ve aşağı oklar değiştirir
+Grafit
+Ses düzeyi
+Bozulmadan daha yüksek
+Sistem sesi %150’ye kadar açılabilir: %100’ün üstü de korumadan geçer.
+Hz
+Hoparlörleri fareyle taşıyın, tıklama sesi dener. Oyunda 7.1 çıkışını seçin.
+Hoparlörleri fareyle taşıyın, tıklama sesi dener. Filmler ve oynatıcılar çok kanallı bir aygıt görür.
+Caz
+Dizüstü hoparlörleri
+Aygıt: {n}
+Önce
+Her biri %150’ye kadar. “İşlemesiz” programın sesini Auralis’ten geçirmez.
+Hava katar: sıcak bir odadan konser salonuna.
+Auralis’e hoş geldiniz
+Uzun süre yüksek ses dinlemek işitmeye zarar verir. Yanınızda bağırmak gerekiyorsa sesi kısın.
+Drum and bass
+##80
+Yazarın diğer programları
+Kapalıyken ses doğrudan aygıta gider
+Kulaklığınız “Kulaklık” sayfasındaki listedeyse modeli seçin. En belirgin farkı bu yaratır.
+Bir şey ters giderse
+Türler
+Canlı görüntü
+Canlı bas ve ayrıntı
+Çubukta canlı tayf
+Dosyadan yükle
+Dosya yükle…
+Gün batımı
+Pencereyi kapat (ses iyileştirilmeye devam eder)
+Geçerli ayarların yerine geçer
+Aşırı yük payı
+Alanı, ekolayzeri, efektleri ve güçlendirmeyi hatırlar.
+Sistemle birlikte başlat
+Yeniden başlat
+Koruma
+Aşırı yük koruması
+Sesi, PipeWire’a bağlı kendi C motorumuz işler. Alan, küresel baş modeliyle hesaplanır; başkalarının kayıtları kullanılmaz. Pencere GTK 4 ve libadwaita ile çizilir.
+##100
+Ses tuhafsa “Saf ses” sahnesini seçin. Düzelirse efektleri tek tek açın.
+Ses hizmeti yanıt vermiyor
+WAV dürtü dosyasından gerçek bir salonun ya da amfinin sesi.
+Oyunlar
+Oyunlar: sekiz kanal
+Dürtü boş
+Her resim, efektin şu anda sese ne yaptığını gösterir.
+Sistemle aynı
+Kaydedildiği gibi
+Ses Auralis’ten nasıl geçer
+Film
+Film: altı kanal
+Tuşlar
+Klasik
+Hoparlör
+Hoparlörler fareyle taşınır. Birine tıklamak sesi dener.
+Oda
+Konser
+Düzeltme her aygıt için ayrı hatırlanır: başka kulaklık takınca onun ayarı açılır, hoparlöre dönünce kapanır.
+Programın tüm parçalarının lisans metinleri /usr/share/doc/auralis/copyright dosyasındadır.
+##120
+Düzeltme binlerce modelin ölçümlerine dayanır.
+Eğri tam olarak duyduğunuzu gösterir: komşu bantlar birlikte hesaplanır ve birbirini bozmaz.
+Çıkış
+Sol
+Lamba sıcaklığı
+Latin
+Fazlasını kısmak, geri kalan her şeyi yükseltmekten iyidir.
+Buz
+Küçük hoparlör
+Daha az bas
+Menü
+Metal
+Karıştırıcı
+Model: {n}
+Model, örneğin Sony WH-1000XM4
+Benimkiler
+Mono
+Kendi ayarım
+Kendi sahnem
+Müzik
+##140
+Müzik, film, oyun, gece: hepsi bir anda ayarlanır.
+Yumuşak
+Lambalı amfi gibi yumuşak doygunluk.
+Yumuşak stereo
+“Stüdyo” sayfasında bir sahne seçin: “Müzik”, “Film”, “Oyunlar” ya da başka biri.
+Neyle yapıldı
+Farkı duymak için “Önce”yi basılı tutun.
+Ad
+Amaç
+Kulaklığınızı bulun
+Halk müziği
+Ayarlama
+Ayarlar
+Ayarlar yüklendi
+Ayarlar ve yedekler
+Kulaklık
+Başla
+Baştan başla
+Düşük sesle başlayın: güçlendirme belirgindir, kulağınız ise tektir.
+Değiştirme
+##160
+Yanıtı bulamadınız mı?
+Bantlar yükseltildiğinde ses temiz kalsın diye girişi biraz kısar
+Ses yok: “Karıştırıcı” sayfasında doğru aygıtın seçili olduğuna bakın.
+Aygıt yok
+Yeni sahne
+Yeni sürümler
+Yeni kulaklık kendiliğinden algılanır. Ubuntu’nun normal ayarlarından da seçebilirsiniz.
+Dizüstü
+Gece kipi ve eşit ses düzeyi
+Gece
+GNOME masaüstü gerekir
+Hakkında
+İşleme kapalı
+Alan
+Hoparlörler için alan ve ses gücü
+Her müzikten alan
+Uzamsal ses
+İki kulakta aynı ses
+Başka bir ses iyileştirme programıyla birlikte ses iki kez işlenir. Yalnızca birini bırakın.
+“Benimkiler” grubunda görünecek.
+##180
+Yörünge
+Temel
+GitHub açılıyor. Raporun tamamı panoda da var
+Auralis’i aç
+GitHub’ı aç
+Aç…
+İptal
+Rapor kopyalandı
+Rapor kendiliğinden hazırlanır, göndermeden önce tamamını görürsünüz.
+Sağ
+Palet
+Aygıtın önünde bir sınırlayıcı var. Tepeyi 4 milisaniye önceden görür ve yalnızca onu yumuşakça kısar.
+Yeni aygıta geç
+Desteklenen: 16, 24, 32 bit ve float WAV
+Podcast ve ders
+Podcast, ders, görüşme
+Kulaklığı takınca ses hemen ona geçer
+“Koruma” çubuğu ne kadar kıstığını gösterir. 3 dB’ye kadar duyulmaz; sürekli 6 dB’nin üstündeyse güçlendirmeyi azaltın.
+Yarım ton
+Pop
+##200
+Sonra
+Oturumu kapatıp yeniden açınca görünecek
+Silmek için sağ tıklayın
+Sesi ölçülü açın
+Program zaten tüm sistemin sesini iyileştiriyor. Pencereyi kapatabilirsiniz, çalışmayı sürdürür.
+Programlar
+Sesin yolu
+Çalışma
+Çalışıyor
+Sesle profesyonel olarak mı çalışıyorsunuz? Miks sırasında Auralis’i ayarlardan kapatın.
+Sahneyi genişletir ya da ortaya toplar.
+Baş boyutu
+Salon boyutu
+Reklamlar, videolar ve şarkılar aynı yükseklikte duyulur.
+Eğriyi doğrudan grafikte çizin. Çift tıklama bandı sıfırlar, ok tuşları hassas ayarlar.
+Eşit ses düzeyi
+Düz
+Rock
+Yakut
+Başlarken
+##220
+Subwoofer
+Sıfırla
+Her şey sıfırlansın mı?
+Sıfırla…
+Açık
+Şu anda çalışan aşamalar ışıklıdır. Açmak için birine tıklayın.
+Kendi eğrisi
+Evrişim
+Şu anda bir şey çalmıyor
+Şu an: hoparlör. Sol hoparlör sağ kulakta söndürülür, sağdaki de solda. Tam ortaya oturun.
+Şu an: kulaklık. Her kulak, gerçek hoparlörlerden geliyormuş gibi gecikmeli kendi sinyalini alır.
+Güç
+Düzeltme gücü
+Alan gücü
+Ubuntu 26 ve sonrası için sistem genelinde ses iyileştirme
+Kutup ışığı
+Kopyala
+Hizmet çalışmıyor
+Dizüstü hoparlöründen mi dinliyorsunuz? Tam karşısına oturun, efekt o noktaya göre hesaplanır.
+Dinlediğim aygıt
+##240
+Nereden geldiklerini duyun
+Kulaklık yorgunluğunu azaltır: her kulak öteki kanalı biraz duyar. Alan kapalıyken çalışır.
+Toplanıyor…
+Sorun bildir
+Kaydedildi
+Kaydet
+Dosyaya kaydet
+Sahne olarak kaydet
+Eğriyi kaydet
+Kaydet…
+Pencereyi açmadan tayf, sahneler, alan ve güçlendirme.
+Düz çizgi Auralis’in düzelttiğini, kesik çizgi kulaklığın nötr hedefe göre nasıl duyulduğunu gösterir.
+Yardım
+Stereo
+Çubuklar
+Sırayla sayfalar
+Stüdyo
+Bu aygıtın sahnesi
+Sahneler
+Televizyon
+##260
+Tema
+Sessiz ama her şey duyulur
+Loudness
+Koyu
+Sıcak
+Kaldır
+Sahnelerinizi ve eğrilerinizi siler
+Sil
+“{n}” sahnesi silinsin mi?
+Basılı tut: önce
+İyileştirme açık
+Pencere açık olmadan da çalışır
+Gülümseme
+Düzeyler
+Güçlendirme
+Ses güçlendirme. Yukarı çekin, çift tıklama sıfırlar
+Çıkış aygıtı bulunamadı. Kulaklık ya da hoparlör bağlayın.
+Aygıtlar
+Aygıt
+ParametricEQ.txt dosyası
+##280
+Dürtü dosyası
+Dosya bir dürtü için çok büyük
+Piyano
+House ve techno
+Hip-hop
+Hedef
+Frekans
+Saf ses
+Raporda neler var
+Ne oldu?
+Net ses
+Netlik
+Oyunda ayak sesleri
+Genişlik
+Stereo genişliği
+Fısıltı duyulur, patlamalar komşuları uyandırmaz.
+Ekolayzer
+Elektronik
+Bu bir WAV dosyası değil
+Bu bir Auralis ayar dosyası değil
+##300
+Efektler
+Dil
+Parlak
+düzeltme yok
+sürüm {v}
+sanal kanal
+tomurcuk
+açık: {n}
+kulak içi
+kapalı
+hazır eğri
+{x} kat daha yüksek
+dB
+çalan: {n}
+kHz
+kulaklık modeli
+duraklatıldı
+kulak üstü
+çıkış aygıtı yok
+işleme kapalı
+##320
+düz
+cm
+beklemede
+stereo
+sessiz
+iyileştirme açık
+güçlendirme
+dosya seçilmedi
+orta
+efekt
+Otomatik sahneler
+Mikrofona yakın ya da uzak olun, aynı duyulursunuz.
+Sahne değiştirmenin en hızlı yolu tuşlardır: “Ayarlar”dan atayın.
+Kendi gürültü engellemesi olan programlarda ikisinden birini kapatın.
+Açın, karşınızdakiler odayı değil sesinizi duysun. Tarayıcıda, arama programlarında ve mikrofon olan her yerde çalışır.
+Konuşun, kaydediliyor…
+Klavye kısayolları
+Tamam, tuşlar şimdiden çalışıyor
+Sesiniz zor duyuluyorsa.
+Ses doğal gelmiyorsa gürültü engellemeyi %50-60’a indirin.
+##340
+Sesi elle değiştirirseniz otomatik sahne geri çekilir ve o program çaldığı sürece karışmaz.
+Mikrofonu sustur
+Çalıyor: işlemeden önce
+Çalıyor: işlemeden sonra
+Sahne tuşları
+Siz susunca karşınızdaki odayı duymaz.
+Program çalmaya başlayınca sahne açılır. Sessizlikten birkaç saniye sonra önceki ayar geri gelir.
+Daha az uğultu, daha çok anlaşılırlık.
+Mikrofon
+Mikrofon yalnızca bir program onu dinlerken açılır. Auralis beş saniyelik deneme dışında hiçbir şey kaydetmez ve onu hemen siler.
+Mikrofon açık
+Mikrofon susturuldu
+Görüşmeler için mikrofon
+Mikrofon bulunamadı.
+Yumuşak “s” ve “ş”
+“Mikrofon” sayfasında işlemeyi açın. Sistemde “Auralis Mic” görünür.
+“Dene”ye basın, birkaç cümle söyleyin ve önceki ile sonraki kaydı karşılaştırın.
+Bir tuş birleşimine basın. Backspace kaldırır, Esc iptal eder.
+Ata
+Gerçek mikrofon
+##360
+Mikrofon işleme
+“Karıştırıcı”yı açın, çalan programı bulun ve ona bir sahne seçin.
+Henüz kural yok. İstediğiniz programda bir şey çalın ve satırındaki düğmeyle sahneyi seçin.
+Önerilen takım
+Önceki sahne
+Dene: 5 saniye kaydet
+Program çalmaya başlayınca sahnesi açılır. Susunca önceki ayar geri gelir.
+Programlar “Auralis Mic” aygıtını görür. Sistemde zaten seçili; görüşme programında mikrofonun “varsayılan” olduğuna bakın.
+Auralis penceresini açmadan her programda çalışır. Aynı tuşlar Ubuntu klavye ayarlarında da görünür.
+Eşit konuşma sesi
+Boşta.
+Her sahneye ayrı kısayol
+Birkaç cümle söyleyip karşılaştırın: önce özgün kayıt, sonra işlenmiş kayıt çalar.
+Sonraki sahne
+Mikrofonun duyduğu
+Karşınızdakinin duyduğu
+Alan kipini değiştir
+Sahne
+Bu programla birlikte açılan sahne
+Kendiliğinden açılan sahneler
+##380
+Aralarda sessizlik
+Fan ve hışırtıyı giderir, klavyeyi ve sokağı kısar.
+Islığı ve keskin tıslamayı giderir.
+Zaten kullanılıyor: {w}. Başka bir birleşim seçin.
+Güçlendirmeyi artır
+Güçlendirmeyi azalt
+Mikrofon kazancı
+Bazı birleşimler dolu, onları kendiniz atayın
+Görüşme ve kayıt için temiz ses
+Ses netliği
+Gürültü engelleme
+açık
+{a} açtı
+kapalı
+konuşun
+ses
+mikrofon uyuyor
+Hoparlörleri sırayla dene
+Denemeyi durdur
+Çalan: {name}
+##400
+sol
+sağ
+subwoofer
+sol yan
+sağ yan
+sol arka
+sağ arka
+Ortala
+Ses %{n} sola kaymış
+Ses %{n} sağa kaymış
+Mono açık: sol ve sağ aynı duyulur.
+Görsel efektler
+Canlı resim, parıltı ve akıcı hareket. Onlar olmadan pencere bilgisayarı neredeyse hiç yormaz
+Widget'taki resim
+Programdaki gibi
+Widget'taki resme tıklamak da onu değiştirir
+Widget görsel efektleri
+Onlar olmadan widget hareketsiz kalır ve işlemciyi kullanmaz
+Büyük pencere (Ctrl+M)
+Son değişikliği geri al
+##420
+Son değişikliği geri al (Ctrl+Z)
+Üst
+Değişiklik geri alındı
+Zamanlayıcıyı kapat
+Diğer pencerelerin üstünde tut. GNOME widget'ı açık olmalı
+Özgün ses
+«Önce» düğmesi ses düzeyini eşitler: sesin ne kadar yükseldiğini değil, işlemenin neyi değiştirdiğini duyarsınız.
+Mini pencere (Ctrl+M)
+Mini pencere ve geri dönüş
+Mini pencere köşede diğer pencerelerin üstünde kalır. Program simgesinin menüsünden de açılır.
+Müzik son dakikada yavaşça kısılır ve duraklar.
+Ayarlar sıfırlandı
+Alt
+Alt, orta ve üst. Sağdaki düğme uçları ortaya uydurur
+Geri al
+Yinele (Ctrl+Shift+Z)
+Yinele
+Uçları ortaya uydur
+Basılı tutarken özgün ses duyulur. Ses düzeyi aynıdır, bu yüzden karşılaştırma adildir
+Bir ayarı mı bozdunuz? Üstteki geri oku veya Ctrl+Z adım adım eski hâline döndürür. Tam sıfırlama bile geri alınır.
+##440
+Sahneleriniz, eğrileriniz ve kulaklık ayarlarınız silinecek. Fikriniz değişirse hemen ardından «Geri al» düğmesi çıkar.
+Kendi renkleriniz
+Özel
+Orta
+Sahne silindi
+Uyku zamanlayıcısı
+Uyku zamanlayıcısı (üstteki saat) müziği yavaşça kısar ve duraklatır.
+Kullanışlı küçük şeyler
+Sistem rengi
+dk
+aynı ses düzeyi, işlemesiz

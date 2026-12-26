@@ -1,0 +1,11 @@
+name: "Идея / Idea"
+description: "Пишите на любом языке программы / Any language of the app is fine"
+title: "Идея: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "Что добавить и чем это поможет? / What would you like, and how would it help?"
+    validations:
+      required: true

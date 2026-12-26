@@ -1,0 +1,474 @@
+##0
+,
+10 bandas
+31 bandas
+{n} bandas
+10 bandas bastam quase sempre. As 31 servem para o ajuste fino.
+O 3D Surround cria espaço a partir de um estéreo comum: a voz fica no centro e o resto espalha-se à sua volta.
+5.1 à sua volta
+O 5.1 e o 7.1 criam no sistema um dispositivo multicanal real. Leitores e jogos enviam-lhe canais separados e cada um soa do seu lugar.
+O Auralis controla o som
+O Night Mode aproxima as cenas calmas e altas de um filme.
+R&B e soul
+O ficheiro WAV está danificado
+«Tamanho da cabeça» ajusta o atraso entre os ouvidos: rode até o som da frente ficar nítido e «sair» da cabeça.
+«Volume uniforme» leva devagar vídeos e músicas ao mesmo nível.
+Auto
+Automóvel
+Por VanSerhii. Software livre com licença GPL-3.0
+Acústica
+Balanço E / D
+Balanço e pré-amplificação
+##20
+Graves
+Sem processamento
+Sem efeitos
+O botão grande do «Estúdio» acrescenta até 12 dB: para o ouvido, pouco mais do dobro do volume.
+Mais graves
+Mais agudos
+Uma grande sala
+A maioria dos vídeos no navegador é estéreo e o 3D Surround serve-lhes melhor. O 5.1 precisa de um filme ou jogo com som multicanal.
+Não há filtros no ficheiro. É preciso um ficheiro de texto ParametricEQ.txt
+Repor o valor inicial
+Repor a disposição
+Versões dos programas, dispositivos de saída e últimos eventos. Sem nomes de ficheiros, música ou endereços Bluetooth. Pode apagar qualquer linha. Nada é enviado automaticamente: é você que publica o relatório.
+Aspeto
+Widget do GNOME
+Widget na barra superior
+Auriculares de botão
+Ponha música ou um vídeo a tocar e o programa aparece aqui.
+Ponha música a tocar. O Auralis já está entre os seus programas e o dispositivo.
+Ligar
+Ligar ou desligar o processamento
+##40
+Ligar o equalizador
+Devolve o brilho e o detalhe que faltam à música comprimida.
+Ar
+Onda
+Todas as cenas, curvas, auscultadores e definições
+Escolha um modelo
+Clique numa coluna para a ouvir. Escolha um modo e as colunas ficam à sua volta.
+Escolha uma cena
+O botão ou a banda selecionados
+Escolher WAV…
+Traz a fala para a frente em filmes, aulas e chamadas.
+Desligado
+Desligue para mostrar só o ícone
+Desligar
+Silenciar
+Tom
+Mais agudo ou mais grave à mesma velocidade. Útil para cantar por cima.
+Harmónicos
+Graves profundos
+Graves profundos. Os «harmónicos» tornam-nos audíveis até em colunas pequenas.
+##60
+Voz
+Voz à frente
+Pronto. Termine a sessão e volte a entrar, e o widget aparece na barra
+Gráfico do equalizador: as setas esquerda e direita escolhem a banda, cima e baixo alteram-na
+Grafite
+Volume
+Mais alto sem distorção
+O volume do sistema pode ir até 150 %: tudo acima de 100 % também passa pela proteção.
+Hz
+Arraste as colunas com o rato, um clique testa o som. No jogo escolha a saída 7.1.
+Arraste as colunas com o rato, um clique testa o som. Filmes e leitores veem um dispositivo multicanal.
+Jazz
+Colunas do portátil
+Para o dispositivo: {n}
+Antes
+Até 150 % por programa. «Sem processamento» faz o som passar ao lado do Auralis.
+Dá ar: de uma sala acolhedora a uma sala de concertos.
+Bem-vindo ao Auralis
+Ouvir alto durante muito tempo prejudica a audição. Se é preciso gritar ao seu lado, baixe o som.
+Drum and bass
+##80
+Outros programas do autor
+Desligado, o som vai direto para o dispositivo
+Se os seus auscultadores estão na página «Auscultadores», escolha o modelo. É o que mais se nota.
+Se algo está mal
+Géneros
+Imagem ao vivo
+Graves vivos e detalhe
+Espetro ao vivo na barra
+Carregar de um ficheiro
+Carregar ficheiro…
+Pôr do sol
+Fechar a janela (o som continua melhorado)
+Substitui as definições atuais
+Margem contra saturação
+Memoriza o espaço, o equalizador, os efeitos e o reforço.
+Iniciar com o sistema
+Iniciar de novo
+Proteção
+Proteção contra saturação
+O som é processado por um motor próprio em C ligado ao PipeWire. O espaço é calculado com um modelo de cabeça esférica, sem gravações de terceiros. A janela é desenhada com GTK 4 e libadwaita.
+##100
+Som estranho: escolha a cena «Som puro». Se melhorar, ligue os efeitos um a um.
+O serviço de som não responde
+O som de uma sala ou amplificador reais a partir de um impulso WAV.
+Jogos
+Jogos: oito canais
+O impulso está vazio
+Cada imagem mostra o que o efeito faz ao som neste momento.
+Como no sistema
+Como foi gravado
+Como o som passa pelo Auralis
+Cinema
+Cinema: seis canais
+Teclas
+Clássica
+Colunas
+As colunas arrastam-se com o rato. Um clique numa delas testa o som.
+Sala
+Concerto
+A correção é memorizada para cada dispositivo: liga outros auscultadores e aplica-se o ajuste deles; volta às colunas e desliga-se.
+Os textos das licenças de todas as partes do programa estão em /usr/share/doc/auralis/copyright.
+##120
+A correção baseia-se em medições de milhares de modelos.
+A curva mostra exatamente o que se ouve: as bandas vizinhas são calculadas em conjunto e não se deformam.
+Saída
+E
+Calor de válvulas
+Latina
+É melhor baixar o que está a mais do que subir todo o resto.
+Gelo
+Coluna pequena
+Menos graves
+Menu
+Metal
+Misturador
+Modelos: {n}
+Modelo, p. ex. Sony WH-1000XM4
+Minhas
+Mono
+O meu ajuste
+A minha cena
+Música
+##140
+Música, cinema, jogos, noite: fica tudo ajustado de uma vez.
+Suave
+Saturação suave, como num amplificador a válvulas.
+Estéreo suave
+Na página «Estúdio» escolha uma cena: «Música», «Cinema», «Jogos» ou outra.
+Construído com
+Mantenha «Antes» premido para ouvir a diferença.
+Nome
+Finalidade
+Encontre os seus auscultadores
+Folk
+Ajuste
+Definições
+Definições carregadas
+Definições e cópias
+Auscultadores
+Começar
+Começar do zero
+Comece com volume baixo: o reforço nota-se e a audição é só uma.
+Não alterar
+##160
+Não encontrou a resposta?
+Baixa um pouco a entrada quando há bandas subidas, para o som continuar limpo
+Sem som: veja na página «Misturador» se está escolhido o dispositivo certo.
+Sem dispositivo
+Nova cena
+Novas versões
+Os auscultadores novos são detetados sozinhos. Também pode escolher nas definições normais do Ubuntu.
+Portátil
+Modo noturno e volume uniforme
+Noite
+Requer o ambiente GNOME
+Acerca
+Processamento desligado
+Espaço
+Espaço e volume para colunas
+Espaço a partir de qualquer música
+Som envolvente
+O mesmo som nos dois ouvidos
+Com outro programa de melhoria de som, o áudio é processado duas vezes. Fique só com um.
+Vai aparecer no grupo «Minhas».
+##180
+Órbita
+Básicas
+A abrir o GitHub. O relatório completo também está na área de transferência
+Abrir o Auralis
+Abrir o GitHub
+Abrir…
+Cancelar
+Relatório copiado
+O relatório prepara-se sozinho e vê-o por inteiro antes de enviar.
+D
+Paleta
+Antes do dispositivo há um limitador. Vê o pico 4 milissegundos antes e baixa com suavidade só esse pico.
+Passar para o dispositivo novo
+Suportado: WAV de 16, 24, 32 bits e float
+Podcasts e aulas
+Podcasts, aulas, chamadas
+Liga os auscultadores e o som passa logo para eles
+A barra «Proteção» mostra quanto ele retira. Até 3 dB não se ouve; se ficar sempre acima de 6 dB, baixe o reforço.
+Meios-tons
+Pop
+##200
+Depois
+Aparece depois de terminar a sessão e voltar a entrar
+Clique direito para eliminar
+Aumente com cuidado
+O programa já melhora o som de todo o sistema. Pode fechar a janela, que continua a funcionar.
+Programas
+Percurso do som
+Funcionamento
+A funcionar
+Trabalha com som profissionalmente? Desligue o Auralis nas definições quando misturar.
+Alarga a cena ou junta-a ao centro.
+Tamanho da cabeça
+Tamanho da sala
+Anúncios, vídeos e músicas tocam com o mesmo volume.
+Desenhe a curva no próprio gráfico. Duplo clique põe a banda a zero, as setas alteram com precisão.
+Volume uniforme
+Plana
+Rock
+Rubi
+Primeiros passos
+##220
+Subwoofer
+Repor
+Repor tudo?
+Repor…
+Claro
+As etapas ativas ficam iluminadas. Clique em qualquer uma para a abrir.
+Curva própria
+Convolução
+Não está nada a tocar
+Agora: colunas. A coluna esquerda é anulada no ouvido direito e vice-versa. Sente-se mesmo no meio.
+Agora: auscultadores. Cada ouvido recebe o seu sinal com atraso, como de colunas reais.
+Intensidade
+Correção
+Intensidade
+Melhoria do som de todo o sistema para Ubuntu 26 e mais recentes
+Aurora
+Copiar
+O serviço não está ativo
+Ouve pelas colunas do portátil? Sente-se mesmo em frente, o efeito é calculado para esse ponto.
+Ouço por
+##240
+Ouve-se de onde vêm
+Menos cansaço com auscultadores: cada ouvido ouve um pouco do outro canal. Funciona com o espaço desligado.
+A recolher…
+Comunicar um problema
+Guardado
+Guardar
+Guardar num ficheiro
+Guardar como cena
+Guardar a curva
+Guardar…
+Espetro, cenas, espaço e reforço sem abrir a janela.
+A linha contínua é o que o Auralis corrige; a tracejada, como soam os auscultadores face a um alvo neutro.
+Ajuda
+Estéreo
+Barras
+Páginas por ordem
+Estúdio
+Cena para este dispositivo
+Cenas
+Televisor
+##260
+Tema
+Baixinho, mas ouve-se tudo
+Loudness
+Escuro
+Quente
+Remover
+Elimina as suas cenas e curvas
+Eliminar
+Eliminar a cena «{n}»?
+Manter: antes
+Melhoria ligada
+Funciona mesmo sem a janela aberta
+Sorriso
+Níveis
+Reforço
+Reforço de volume. Arraste para cima, duplo clique repõe
+Não há dispositivos de saída. Ligue auscultadores ou colunas.
+Dispositivos
+Dispositivo
+Ficheiro ParametricEQ.txt
+##280
+Ficheiro de impulso
+O ficheiro é demasiado grande para um impulso
+Piano
+House e techno
+Hip-hop
+Alvo
+Frequência
+Som puro
+O que contém o relatório
+O que aconteceu?
+Voz clara
+Nitidez
+Passos nos jogos
+Largura
+Largura estéreo
+Os sussurros ouvem-se e as explosões não acordam os vizinhos.
+Equalizador
+Eletrónica
+Não é um ficheiro WAV
+Não é um ficheiro de definições do Auralis
+##300
+Efeitos
+Idioma
+Brilhante
+sem correção
+versão {v}
+canais virtuais
+de botão
+ligados: {n}
+intra-auriculares
+desligados
+curvas prontas
+{x} vezes mais alto
+dB
+a tocar: {n}
+kHz
+modelos de auscultadores
+em pausa
+supra-auriculares
+sem dispositivo de saída
+processamento desligado
+##320
+plana
+cm
+em repouso
+estéreo
+silêncio
+melhoria ligada
+reforço
+nenhum ficheiro
+centro
+efeitos
+Cenas automáticas
+Mais perto ou mais longe do microfone, ouvem-no da mesma forma.
+O mais rápido é mudar de cena com teclas: defina-as em «Definições».
+Em programas com supressão de ruído própria, desligue uma das duas.
+Ligue e vão ouvir a sua voz, não a sala. Funciona no navegador, em programas de chamadas e onde houver microfone.
+Fale, a gravar…
+Atalhos de teclado
+Pronto, as teclas já funcionam
+Se o ouvem mal.
+Se a voz soar pouco natural, baixe a supressão de ruído para 50-60 %.
+##340
+Se mudar o som à mão, a cena automática afasta-se e não incomoda enquanto esse programa tocar.
+Silenciar o microfone
+A tocar: antes do processamento
+A tocar: depois do processamento
+Teclas para as cenas
+Quando está calado, não se ouve a sala.
+Quando o programa começa a tocar, a cena liga-se. Alguns segundos após o silêncio, volta o ajuste anterior.
+Menos ressonância, mais clareza.
+Microfone
+O microfone só se liga quando algum programa o ouve. O Auralis não grava nada além do teste de cinco segundos, que apaga logo.
+Microfone ligado
+Microfone silenciado
+Microfone para chamadas
+Nenhum microfone encontrado.
+«S» e «ch» mais suaves
+Na página «Microfone» ligue o processamento. No sistema aparece o «Auralis Mic».
+Prima «Testar», diga umas frases e compare o antes e o depois.
+Prima uma combinação de teclas. Backspace remove, Esc cancela.
+Definir
+Microfone real
+##360
+Processamento do microfone
+Abra o «Misturador», encontre o programa que está a tocar e escolha uma cena para ele.
+Ainda não há regras. Ponha algo a tocar no programa desejado e escolha a cena no botão da sua linha.
+Conjunto sugerido
+Cena anterior
+Testar: gravar 5 segundos
+Um programa começa a tocar e liga-se a sua cena. Cala-se e volta o ajuste anterior.
+Os programas veem o dispositivo «Auralis Mic». Já está escolhido no sistema; no programa de chamadas confirme que o microfone está em «predefinido».
+Funcionam em qualquer programa sem abrir a janela do Auralis. As mesmas teclas aparecem nas definições de teclado do Ubuntu.
+Volume de voz uniforme
+Livre.
+Um atalho próprio para cada cena
+Diga umas frases e compare: primeiro toca a gravação original, depois a processada.
+Cena seguinte
+O que o microfone ouve
+O que a outra pessoa ouve
+Mudar o modo de espaço
+Cena
+A cena que se liga com este programa
+Cenas que se ligam sozinhas
+##380
+Silêncio nas pausas
+Remove a ventoinha e o chiado, atenua o teclado e a rua.
+Remove assobios e chiados ásperos.
+Já em uso: {w}. Escolha outra combinação.
+Mais reforço
+Menos reforço
+Ganho do microfone
+Algumas combinações estão ocupadas, defina-as você
+Voz limpa para chamadas e gravações
+Clareza da voz
+Supressão de ruído
+ligado
+ligada por {a}
+desligado
+fale
+voz
+o microfone dorme
+Testar colunas uma a uma
+Parar o teste
+A tocar: {name}
+##400
+esquerda
+direita
+subwoofer
+lateral esquerda
+lateral direita
+traseira esquerda
+traseira direita
+Centrar
+O som está desviado {n} % para a esquerda
+O som está desviado {n} % para a direita
+Mono ligado: esquerda e direita soam iguais.
+Efeitos visuais
+Imagem viva, brilho e movimento suave. Sem eles a janela quase não pesa no computador
+Imagem no widget
+Como no programa
+Um clique na imagem do widget também a muda
+Efeitos visuais do widget
+Sem eles o widget fica parado e não gasta processador
+Janela grande (Ctrl+M)
+Desfazer a última alteração
+##420
+Desfazer a última alteração (Ctrl+Z)
+Topo
+Alteração desfeita
+Desligar o temporizador
+Manter sobre as outras janelas. Requer o widget GNOME ligado
+Som original
+O botão «antes» iguala o volume: ouve-se o que o processamento muda, não quanto ficou mais alto.
+Mini janela (Ctrl+M)
+Mini janela e voltar
+A mini janela fica no canto sobre as outras janelas. Também abre pelo menu do ícone do programa.
+A música baixa no último minuto e fica em pausa.
+Definições repostas
+Base
+Base, meio e topo. O botão à direita ajusta as pontas ao meio
+Desfazer
+Refazer (Ctrl+Shift+Z)
+Refazer
+Ajustar as pontas ao meio
+Enquanto premido, ouve-se o som original. O volume é o mesmo, por isso a comparação é justa
+Desajustou algo? A seta no topo ou Ctrl+Z repõe passo a passo. Até a reposição completa.
+##440
+As suas cenas, curvas e definições de auscultadores serão apagadas. Logo a seguir aparece o botão «Desfazer».
+Cores próprias
+Própria
+Meio
+Cena apagada
+Temporizador de sono
+O temporizador de sono (relógio no topo) baixa a música e põe-na em pausa.
+Pequenas comodidades
+Cor do sistema
+min
+mesmo volume, sem processamento
