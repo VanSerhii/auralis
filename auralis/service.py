@@ -228,7 +228,7 @@ class Service:
         """Подписи для виджета: перевод живёт в одном месте, расширение GNOME берёт готовые строки."""
         t = {x["id"]: x["name"] if x["user"] else tr(x["name"]) for x in self.scene_list()}
         return {"scenes": t, "ui": {"on": tr("Улучшение включено"), "off": tr("Обработка выключена"), "custom": tr("Моя настройка"), "boost": tr("Усиление"), "volume": tr("Громкость"), "open": tr("Открыть Auralis"), "db": tr("дБ"),
-                                    "space": {"off": tr("Стерео"), "3d": "3D", "51": "5.1", "71": "7.1"}, "fx": {"bass": "Bass", "fid": "Fidelity", "amb": "Ambience", "night": "Night", "voice": tr("Голос")}, "sleep": tr("Таймер сна"), "min": tr("мин"), "stop": tr("Выключить"), "undo": tr("Вернуть как было"), "nosvc": tr("Служба не запущена"), "nodev": tr("Нет устройства"), "scenes": tr("Сцены")}}
+                                    "space": {"off": tr("Стерео"), "3d": "3D", "51": "5.1", "71": "7.1"}, "fx": {"bass": "Bass", "fid": "Fidelity", "amb": "Ambience", "night": "Night", "voice": tr("Голос")}, "sleep": tr("Таймер сна"), "min": tr("мин"), "stop": tr("Выключить"), "undo": tr("Вернуть как было"), "quit": tr("Закрыть полностью"), "nosvc": tr("Служба не запущена"), "nodev": tr("Нет устройства"), "scenes": tr("Сцены")}}
 
     def state(self):
         hp = self.hpmap.get(self.devkey) or {}
@@ -517,6 +517,8 @@ class Service:
         elif name == "undo":
             if self.step(True):
                 self.osd("auralis-undo-symbolic", ui("Возвращено как было"))
+        elif name == "quit":
+            self.bye()
         elif name == "mic-mute":
             src = MIC if self.opt["mic_on"] else "@DEFAULT_SOURCE@"
 
@@ -1058,10 +1060,15 @@ class Service:
         elif cmd == "diag":
             return self.diag()
         elif cmd == "quit":
-            GLib.idle_add(quit_service)
+            self.bye()
         else:
             raise ValueError(cmd)
         return {}
+
+    def bye(self):
+        """Закрыться совсем: сначала предупреждаем окно и виджет, чтобы их запросы не подняли службу заново, потом возвращаем звук устройству."""
+        self.conn.emit_signal(None, PATH, IFACE, "Changed", GLib.Variant("(s)", ('{"quit": true}',)))
+        GLib.timeout_add(250, quit_service)
 
     def autostart(self, on):
         if os.environ.get("AURALIS_TEST"):

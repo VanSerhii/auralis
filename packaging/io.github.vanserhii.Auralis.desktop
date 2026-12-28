@@ -15,7 +15,7 @@ Keywords=equalizer;surround;bass;boost;volume;headphones;5.1;эквалайзе�
 StartupNotify=true
 StartupWMClass=io.github.vanserhii.Auralis
 DBusActivatable=false
-Actions=mini;
+Actions=mini;quit;
 
 [Desktop Action mini]
 Name=Mini window
@@ -29,3 +29,16 @@ Name[pl]=Mini okno
 Name[pt]=Mini janela
 Name[tr]=Mini pencere
 Exec=auralis --mini
+
+[Desktop Action quit]
+Name=Quit completely
+Name[ru]=Закрыть полностью
+Name[uk]=Закрити повністю
+Name[de]=Ganz beenden
+Name[es]=Cerrar del todo
+Name[fr]=Quitter complètement
+Name[it]=Chiudi del tutto
+Name[pl]=Zamknij całkowicie
+Name[pt]=Fechar por completo
+Name[tr]=Tamamen kapat
+Exec=auralis-ctl quit

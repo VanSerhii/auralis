@@ -159,6 +159,7 @@ The real microphone is on only while some app is listening to it. The only thing
 - Volume, boost, surround mode, scenes and the main effects.
 - Volume of separate apps: up to four, or two on a low screen. Click an icon to mute the app.
 - Undo and sleep timer.
+- “Quit completely” button.
 - Wave, bars or orbit. Click the picture to change it.
 
 ## Mini window, undo and sleep timer
@@ -198,6 +199,7 @@ Global shortcuts are set in Settings and work without an open window. Take the s
 | Surround mode | Super+Alt+V | `auralis-ctl space` |
 | Mute the microphone | Super+Alt+M | `auralis-ctl mic-mute` |
 | Undo | Super+Alt+Z | `auralis-ctl undo` |
+| Quit completely | none | `auralis-ctl quit` |
 
 Names of the ready scenes for the command: `pure`, `music`, `movie`, `game`, `concert`, `voice`, `night`, `laptop`.
 
@@ -212,10 +214,13 @@ In the app window:
 | ↑ ↓ | Change the selected dial or band |
 | Backspace | Default value |
 | Ctrl+Q | Close the window, processing goes on |
+| Ctrl+Shift+Q | Quit completely |
 
 ## Settings
 
-- Start with the system and switch to a new device when it is connected.
+- Autostart on or off, at the very top of Settings.
+- Quit completely. Music keeps playing and goes straight to the device.
+- Switch to a new device when it is connected.
 - Turn Auralis off completely: sound goes straight to the device.
 - Save all scenes, curves, headphones and parameters to a file, and load them back.
 - Reset to the initial state.

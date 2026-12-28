@@ -98,13 +98,12 @@ Zamknij okno (dźwięk nadal będzie ulepszany)
 Zastąpi bieżące ustawienia
 Zapas przed przesterem
 Zapamięta przestrzeń, korektor, efekty i wzmocnienie.
-Uruchamiaj razem z systemem
 Uruchom ponownie
 Ochrona
 Ochrona przed przesterem
 Dźwięk przetwarza własny silnik w C połączony z PipeWire. Przestrzeń jest obliczana z modelu kulistej głowy, bez cudzych nagrań. Okno rysują GTK 4 i libadwaita.
-##100
 Dziwny dźwięk: wybierz scenę „Czysty dźwięk”. Jeśli pomogło, włączaj efekty po jednym.
+##100
 Usługa dźwięku nie odpowiada
 Brzmienie prawdziwej sali lub wzmacniacza z pliku WAV z impulsem.
 Gry
@@ -124,8 +123,8 @@ Pokój
 Koncert
 Korekcja jest zapamiętywana osobno dla każdego urządzenia: po podłączeniu innych słuchawek włącza się ich ustawienie, po powrocie do głośników wyłącza się.
 Teksty licencji wszystkich części programu są w pliku /usr/share/doc/auralis/copyright.
-##120
 Korekcja powstała na podstawie pomiarów tysięcy modeli.
+##120
 Krzywa pokazuje dokładnie to, co słychać: sąsiednie pasma są obliczane razem i nie zniekształcają się nawzajem.
 Wyjście dźwięku
 L
@@ -145,8 +144,8 @@ Mono
 Moje ustawienia
 Moja scena
 Muzyka
-##140
 Muzyka, filmy, gry, noc: wszystko ustawi się od razu.
+##140
 Miękki
 Delikatne nasycenie jak we wzmacniaczu lampowym.
 Miękkie stereo
@@ -166,8 +165,8 @@ Zaczynamy
 Zacznij od nowa
 Zacznij od małej głośności: wzmocnienie jest wyraźne, a słuch masz jeden.
 Nie zmieniaj
-##160
 Nie ma tu odpowiedzi?
+##160
 Nieco obniża wejście, gdy pasma są podniesione, aby dźwięk pozostał czysty
 Brak dźwięku: na stronie „Mikser” sprawdź, czy wybrano właściwe urządzenie.
 Brak urządzenia
@@ -187,8 +186,8 @@ Dźwięk przestrzenny
 Ten sam dźwięk w obu uszach
 Razem z innym programem poprawiającym dźwięk jest on przetwarzany dwa razy. Zostaw jeden.
 Pojawi się w grupie „Moje”.
-##180
 Orbita
+##180
 Podstawowe
 Otwieram GitHub. Pełny raport jest też w schowku
 Otwórz Auralis
@@ -208,8 +207,8 @@ Podłączasz słuchawki i dźwięk od razu jest w nich
 Pasek „Ochrona” pokazuje, ile usuwa. Do 3 dB nie słychać; jeśli stale jest ponad 6 dB, zmniejsz wzmocnienie.
 Półtony
 Pop
-##200
 Po
+##200
 Pojawi się po wylogowaniu i ponownym zalogowaniu
 Prawy przycisk myszy usuwa
 Pogłaśniaj z głową
@@ -229,8 +228,8 @@ Płaski
 Rock
 Rubin
 Od czego zacząć
-##220
 Subwoofer
+##220
 Zresetuj
 Zresetować wszystko?
 Zresetuj…
@@ -250,8 +249,8 @@ Kopiuj
 Usługa nie działa
 Słuchasz przez głośniki laptopa? Usiądź prosto naprzeciwko, efekt jest obliczony na ten punkt.
 Słucham przez
-##240
 Słychać, skąd idą
+##240
 Zmniejsza zmęczenie słuchawkami: każde ucho lekko słyszy drugi kanał. Działa, gdy przestrzeń jest wyłączona.
 Zbieram…
 Zgłoś problem
@@ -271,8 +270,8 @@ Studio
 Scena dla tego urządzenia
 Sceny
 Telewizor
-##260
 Motyw
+##260
 Cicho, a wszystko słychać
 Kompensacja głośności
 Ciemny
@@ -283,7 +282,6 @@ Usuń
 Usunąć scenę „{n}”?
 Przytrzymaj: było
 Ulepszanie włączone
-Ulepszanie działa też bez otwartego okna
 Uśmiech
 Poziomy
 Wzmocnienie
@@ -292,9 +290,9 @@ Nie znaleziono urządzeń wyjściowych. Podłącz słuchawki lub głośniki.
 Urządzenia
 Urządzenie
 Plik ParametricEQ.txt
-##280
 Plik impulsu
 Plik jest za duży na impuls
+##280
 Fortepian
 House i techno
 Hip-hop
@@ -313,9 +311,9 @@ Korektor
 Elektroniczna
 To nie jest plik WAV
 To nie jest plik ustawień Auralis
-##300
 Efekty
 Język
+##300
 Jasny
 bez korekcji
 wersja {v}
@@ -334,9 +332,9 @@ pauza
 nauszne
 brak urządzenia wyjściowego
 obróbka wyłączona
-##320
 płasko
 cm
+##320
 śpi
 stereo
 cisza
@@ -355,9 +353,9 @@ Skróty klawiszowe
 Gotowe, klawisze już działają
 Jeśli słabo cię słychać.
 Jeśli głos brzmi nienaturalnie, zmniejsz tłumienie szumów do 50-60 %.
-##340
 Jeśli zmienisz dźwięk ręcznie, autoscena ustąpi i nie będzie przeszkadzać, dopóki ten program gra.
 Wycisz mikrofon
+##340
 Odtwarzanie: przed obróbką
 Odtwarzanie: po obróbce
 Klawisze scen
@@ -376,9 +374,9 @@ Naciśnij „Sprawdź”, powiedz kilka zdań i porównaj nagranie przed i po.
 Naciśnij kombinację klawiszy. Backspace usuwa, Esc anuluje.
 Przypisz
 Prawdziwy mikrofon
-##360
 Obróbka mikrofonu
 Otwórz „Mikser”, znajdź grający program i wybierz dla niego scenę.
+##360
 Nie ma jeszcze reguł. Włącz muzykę w wybranym programie i wskaż scenę przyciskiem w jego wierszu.
 Proponowany zestaw
 Poprzednia scena
@@ -397,9 +395,9 @@ Zmień tryb przestrzeni
 Scena
 Scena, która włącza się razem z programem
 Sceny, które włączają się same
-##380
 Cisza w pauzach
 Usuwa wentylator i szum, ścisza klawiaturę i ulicę.
+##380
 Usuwa świst i ostre syczenie.
 Już zajęte: {w}. Wybierz inną kombinację.
 Wzmocnienie w górę
@@ -418,9 +416,9 @@ mikrofon śpi
 Sprawdź głośniki po kolei
 Zatrzymaj sprawdzanie
 Gra: {name}
-##400
 lewy
 prawy
+##400
 subwoofer
 lewy boczny
 prawy boczny
@@ -439,9 +437,9 @@ Efekty wizualne widżetu
 Bez nich widżet się nie rusza i nie zużywa procesora
 Duże okno (Ctrl+M)
 Cofnij ostatnią zmianę
-##420
 Cofnij ostatnią zmianę (Ctrl+Z)
 Góra
+##420
 Cofnięto zmianę
 Wyłącz timer
 Trzymaj nad innymi oknami. Wymaga włączonego widżetu GNOME
@@ -460,9 +458,9 @@ Ponów
 Dobierz krańce do środka
 Gdy przycisk jest wciśnięty, słychać oryginał. Głośność jest ta sama, więc porównanie jest uczciwe
 Coś się przestawiło? Strzałka u góry okna lub Ctrl+Z cofa krok po kroku. Nawet pełny reset.
-##440
 Twoje sceny, krzywe i ustawienia słuchawek zostaną usunięte. Zaraz po resecie pojawi się przycisk „Cofnij”.
 Własne kolory
+##440
 Własna
 Środek
 Scena usunięta
@@ -472,3 +470,16 @@ Przydatne drobiazgi
 Kolor systemu
 min
 ta sama głośność, bez obróbki
+Uruchamianie i zamykanie
+Autostart
+Auralis uruchamia się po zalogowaniu i działa bez otwartego okna
+Zamknij Auralis całkowicie
+Znikną okno i ikona w panelu, dźwięk pójdzie prosto do urządzenia. Muzyka się nie zatrzyma
+Zamknij
+Zamknij całkiem
+Autostart i pełne zamknięcie
+Krzyżyk zamyka tylko okno: dźwięk nadal jest ulepszany, a ikona zostaje w panelu.
+Aby zamknąć wszystko, naciśnij „Zamknij całkiem” w widżecie lub przycisk u góry Ustawień. Muzyka się nie zatrzyma, dźwięk pójdzie prosto do urządzenia.
+Auralis uruchomisz ponownie ikoną programu. Sceny i ustawienia zostaną zachowane.
+##460
+Autostart włącza się i wyłącza u góry Ustawień. Gdy jest wyłączony, program działa dopiero po otwarciu.

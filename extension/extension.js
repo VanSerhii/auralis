@@ -38,6 +38,13 @@ class Link {
             if (!this.s)
                 return;
             const d = JSON.parse(v.deepUnpack()[0]);
+            if (d.quit) {                        // программу закрыли полностью: больше ничего не спрашиваем
+                this.s = null;
+                this.active = false;
+                this.closed = true;
+                this._onState();
+                return;
+            }
             this._stamp(d);
             if (d.osd) {
                 this._onOsd(d.osd);
@@ -49,6 +56,7 @@ class Link {
         this._watch = Gio.bus_watch_name(Gio.BusType.SESSION, BUS, Gio.BusNameWatcherFlags.NONE,
             () => this._send('GetState', null, r => {
                 this.s = JSON.parse(r[0]);
+                this.closed = false;
                 this._stamp(this.s);
                 this.call('shell', {on: true});
                 this._onState();
@@ -143,6 +151,9 @@ class AuralisIndicator extends PanelMenu.Button {
         this.add_child(box);
         this._cells = {scene: {}, space: {}, fx: {}, sleep: {}};
         this._apps = {};
+        this._later = new Set();                 // отложенные дела: при выключении виджета их нужно отменить
+        this._grace = 0;
+        this._seen = false;                      // видел ли виджет службу хоть раз
         this._build();
         this.link = new Link(() => this._sync(), () => this._frame(), o => this._osd(o));
         const open = this.menu.open.bind(this.menu), close = this.menu.close.bind(this.menu);
@@ -155,7 +166,6 @@ class AuralisIndicator extends PanelMenu.Button {
             this._left();
             this._speed();
         });
-        this._later = new Set();
         this._watchWindows();
         this._sync();
         this._speed();
@@ -238,7 +248,13 @@ class AuralisIndicator extends PanelMenu.Button {
         this._body.add_child(fx);
         this._openBtn = new St.Button({style_class: 'au-cell au-open', x_expand: true, can_focus: true, label: 'Auralis'});
         this._openBtn.connect('clicked', () => this._launch());
-        pop.add_child(this._openBtn);
+        this._quitBtn = new St.Button({style_class: 'au-cell au-open', x_expand: true, can_focus: true, label: ''});
+        this._quitBtn.connect('clicked', () => this.link.call('quit'));
+        const foot = new St.BoxLayout({style_class: 'au-grid', x_expand: true});
+        foot.layout_manager.homogeneous = true;
+        foot.add_child(this._openBtn);
+        foot.add_child(this._quitBtn);
+        pop.add_child(foot);
     }
 
     _round(icon, cb) {
@@ -419,10 +435,18 @@ class AuralisIndicator extends PanelMenu.Button {
             this._undo.visible = this._clock.visible = this._chips.visible = false;
             this._orb.style = 'background-color: rgba(128,150,165,.25);';
             this._mini.visible = false;
+            this._icon.visible = true;
             this._icon.opacity = 120;
-            this._stage.queue_repaint();
+            this._speed(0);
+            this._gone();
             return;
         }
+        this._later.delete(this._grace);
+        if (this._grace)
+            GLib.source_remove(this._grace);
+        this._grace = 0;
+        this.visible = true;
+        this._seen = true;
         const ui = s.labels.ui, on = s.params.power > .5 && s.options.enabled, [a, b] = [this._pal[0], this._pal[1]].map(c => `rgb(${c.map(x => Math.round(x * 255)).join(',')})`);
         this._icon.opacity = on ? 255 : 120;
         this._title.text = on ? s.labels.scenes[s.scene] ?? ui.custom : ui.off;
@@ -439,6 +463,7 @@ class AuralisIndicator extends PanelMenu.Button {
         }
         this._pin();
         this._openBtn.label = ui.open;
+        this._quitBtn.label = ui.quit;
         this._orb.style = on ? `${fx ? `background-gradient-direction: vertical; background-gradient-start: ${b}; background-gradient-end: ${a};` : `background-color: ${b};`} color: #06222b;` : 'background-color: rgba(128,150,165,.25);';
         this._vol.style = this._boost.style = `-barlevel-active-background-color: ${b};`;
         this._vol.put(s.volume.v / 150);
@@ -486,12 +511,33 @@ class AuralisIndicator extends PanelMenu.Button {
             this._stage.queue_repaint();
         if (this._open && this.link?.sleepAt)
             this._left();
-        const fast = !this._fx() ? 0 : this._open ? 33 : this.link?.active && s?.options.panel_spectrum ? 50 : 1000;
+        const fast = !s || !this._fx() ? 0 : this._open ? 33 : this.link?.active && s?.options.panel_spectrum ? 50 : 1000;
         if (fast !== this._rate)
             this._speed(fast);
     }
 
-    _speed(ms = !this._fx() ? 0 : this._open ? 33 : 1000) {
+    /** Службы нет. Закрыли сами - значок исчезает сразу, иначе ждём: при обновлении она вернётся через секунду. */
+    _gone() {
+        const hide = () => {
+            this.menu.close(BoxPointer.PopupAnimation.NONE);
+            this.visible = false;
+        };
+        if (this.link?.closed || !this._seen) {
+            hide();
+            return;
+        }
+        if (this._grace)
+            return;
+        this._grace = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 5000, () => {
+            this._later.delete(this._grace);
+            this._grace = 0;
+            hide();
+            return GLib.SOURCE_REMOVE;
+        });
+        this._later.add(this._grace);
+    }
+
+    _speed(ms = !this.link?.s || !this._fx() ? 0 : this._open ? 33 : 1000) {
         this._rate = ms;
         if (this._timer)
             GLib.source_remove(this._timer);

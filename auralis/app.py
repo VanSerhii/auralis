@@ -227,6 +227,7 @@ class App(Adw.Application):
         self.set_accels_for_action("app.quit", ["<Control>q", "<Control>w"])
         self.start_service()
         self.cl = Client()
+        self.cl.connect("quit", lambda *_: self.quit())            # службу закрыли полностью: окну без неё делать нечего
 
     def start_service(self):
         """Обычно службу поднимает systemd или D-Bus. Если их нет (запуск из папки с исходниками) - запускаем сами."""

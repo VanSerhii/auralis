@@ -98,13 +98,12 @@ Fechar a janela (o som continua melhorado)
 Substitui as definições atuais
 Margem contra saturação
 Memoriza o espaço, o equalizador, os efeitos e o reforço.
-Iniciar com o sistema
 Iniciar de novo
 Proteção
 Proteção contra saturação
 O som é processado por um motor próprio em C ligado ao PipeWire. O espaço é calculado com um modelo de cabeça esférica, sem gravações de terceiros. A janela é desenhada com GTK 4 e libadwaita.
-##100
 Som estranho: escolha a cena «Som puro». Se melhorar, ligue os efeitos um a um.
+##100
 O serviço de som não responde
 O som de uma sala ou amplificador reais a partir de um impulso WAV.
 Jogos
@@ -124,8 +123,8 @@ Sala
 Concerto
 A correção é memorizada para cada dispositivo: liga outros auscultadores e aplica-se o ajuste deles; volta às colunas e desliga-se.
 Os textos das licenças de todas as partes do programa estão em /usr/share/doc/auralis/copyright.
-##120
 A correção baseia-se em medições de milhares de modelos.
+##120
 A curva mostra exatamente o que se ouve: as bandas vizinhas são calculadas em conjunto e não se deformam.
 Saída
 E
@@ -145,8 +144,8 @@ Mono
 O meu ajuste
 A minha cena
 Música
-##140
 Música, cinema, jogos, noite: fica tudo ajustado de uma vez.
+##140
 Suave
 Saturação suave, como num amplificador a válvulas.
 Estéreo suave
@@ -166,8 +165,8 @@ Começar
 Começar do zero
 Comece com volume baixo: o reforço nota-se e a audição é só uma.
 Não alterar
-##160
 Não encontrou a resposta?
+##160
 Baixa um pouco a entrada quando há bandas subidas, para o som continuar limpo
 Sem som: veja na página «Misturador» se está escolhido o dispositivo certo.
 Sem dispositivo
@@ -187,8 +186,8 @@ Som envolvente
 O mesmo som nos dois ouvidos
 Com outro programa de melhoria de som, o áudio é processado duas vezes. Fique só com um.
 Vai aparecer no grupo «Minhas».
-##180
 Órbita
+##180
 Básicas
 A abrir o GitHub. O relatório completo também está na área de transferência
 Abrir o Auralis
@@ -208,8 +207,8 @@ Liga os auscultadores e o som passa logo para eles
 A barra «Proteção» mostra quanto ele retira. Até 3 dB não se ouve; se ficar sempre acima de 6 dB, baixe o reforço.
 Meios-tons
 Pop
-##200
 Depois
+##200
 Aparece depois de terminar a sessão e voltar a entrar
 Clique direito para eliminar
 Aumente com cuidado
@@ -229,8 +228,8 @@ Plana
 Rock
 Rubi
 Primeiros passos
-##220
 Subwoofer
+##220
 Repor
 Repor tudo?
 Repor…
@@ -250,8 +249,8 @@ Copiar
 O serviço não está ativo
 Ouve pelas colunas do portátil? Sente-se mesmo em frente, o efeito é calculado para esse ponto.
 Ouço por
-##240
 Ouve-se de onde vêm
+##240
 Menos cansaço com auscultadores: cada ouvido ouve um pouco do outro canal. Funciona com o espaço desligado.
 A recolher…
 Comunicar um problema
@@ -271,8 +270,8 @@ Estúdio
 Cena para este dispositivo
 Cenas
 Televisor
-##260
 Tema
+##260
 Baixinho, mas ouve-se tudo
 Loudness
 Escuro
@@ -283,7 +282,6 @@ Eliminar
 Eliminar a cena «{n}»?
 Manter: antes
 Melhoria ligada
-Funciona mesmo sem a janela aberta
 Sorriso
 Níveis
 Reforço
@@ -292,9 +290,9 @@ Não há dispositivos de saída. Ligue auscultadores ou colunas.
 Dispositivos
 Dispositivo
 Ficheiro ParametricEQ.txt
-##280
 Ficheiro de impulso
 O ficheiro é demasiado grande para um impulso
+##280
 Piano
 House e techno
 Hip-hop
@@ -313,9 +311,9 @@ Equalizador
 Eletrónica
 Não é um ficheiro WAV
 Não é um ficheiro de definições do Auralis
-##300
 Efeitos
 Idioma
+##300
 Brilhante
 sem correção
 versão {v}
@@ -334,9 +332,9 @@ em pausa
 supra-auriculares
 sem dispositivo de saída
 processamento desligado
-##320
 plana
 cm
+##320
 em repouso
 estéreo
 silêncio
@@ -355,9 +353,9 @@ Atalhos de teclado
 Pronto, as teclas já funcionam
 Se o ouvem mal.
 Se a voz soar pouco natural, baixe a supressão de ruído para 50-60 %.
-##340
 Se mudar o som à mão, a cena automática afasta-se e não incomoda enquanto esse programa tocar.
 Silenciar o microfone
+##340
 A tocar: antes do processamento
 A tocar: depois do processamento
 Teclas para as cenas
@@ -376,9 +374,9 @@ Prima «Testar», diga umas frases e compare o antes e o depois.
 Prima uma combinação de teclas. Backspace remove, Esc cancela.
 Definir
 Microfone real
-##360
 Processamento do microfone
 Abra o «Misturador», encontre o programa que está a tocar e escolha uma cena para ele.
+##360
 Ainda não há regras. Ponha algo a tocar no programa desejado e escolha a cena no botão da sua linha.
 Conjunto sugerido
 Cena anterior
@@ -397,9 +395,9 @@ Mudar o modo de espaço
 Cena
 A cena que se liga com este programa
 Cenas que se ligam sozinhas
-##380
 Silêncio nas pausas
 Remove a ventoinha e o chiado, atenua o teclado e a rua.
+##380
 Remove assobios e chiados ásperos.
 Já em uso: {w}. Escolha outra combinação.
 Mais reforço
@@ -418,9 +416,9 @@ o microfone dorme
 Testar colunas uma a uma
 Parar o teste
 A tocar: {name}
-##400
 esquerda
 direita
+##400
 subwoofer
 lateral esquerda
 lateral direita
@@ -439,9 +437,9 @@ Efeitos visuais do widget
 Sem eles o widget fica parado e não gasta processador
 Janela grande (Ctrl+M)
 Desfazer a última alteração
-##420
 Desfazer a última alteração (Ctrl+Z)
 Topo
+##420
 Alteração desfeita
 Desligar o temporizador
 Manter sobre as outras janelas. Requer o widget GNOME ligado
@@ -460,9 +458,9 @@ Refazer
 Ajustar as pontas ao meio
 Enquanto premido, ouve-se o som original. O volume é o mesmo, por isso a comparação é justa
 Desajustou algo? A seta no topo ou Ctrl+Z repõe passo a passo. Até a reposição completa.
-##440
 As suas cenas, curvas e definições de auscultadores serão apagadas. Logo a seguir aparece o botão «Desfazer».
 Cores próprias
+##440
 Própria
 Meio
 Cena apagada
@@ -472,3 +470,16 @@ Pequenas comodidades
 Cor do sistema
 min
 mesmo volume, sem processamento
+Início e encerramento
+Início automático
+O Auralis arranca ao iniciar sessão e funciona sem janela aberta
+Fechar o Auralis por completo
+A janela e o ícone do painel desaparecem, o som vai direto para o dispositivo. A música não para
+Fechar
+Fechar tudo
+Início automático e encerramento completo
+A cruz fecha só a janela: o som continua melhorado e o ícone fica no painel.
+Para fechar tudo, prima «Fechar tudo» no widget ou o botão no topo das Definições. A música não para e vai direta para o dispositivo.
+Volte a abrir o Auralis pelo ícone do programa. As cenas e definições mantêm-se.
+##460
+O início automático liga-se e desliga-se no topo das Definições. Se estiver desligado, o programa só funciona depois de o abrir.

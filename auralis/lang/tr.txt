@@ -98,13 +98,12 @@ Pencereyi kapat (ses iyileştirilmeye devam eder)
 Geçerli ayarların yerine geçer
 Aşırı yük payı
 Alanı, ekolayzeri, efektleri ve güçlendirmeyi hatırlar.
-Sistemle birlikte başlat
 Yeniden başlat
 Koruma
 Aşırı yük koruması
 Sesi, PipeWire’a bağlı kendi C motorumuz işler. Alan, küresel baş modeliyle hesaplanır; başkalarının kayıtları kullanılmaz. Pencere GTK 4 ve libadwaita ile çizilir.
-##100
 Ses tuhafsa “Saf ses” sahnesini seçin. Düzelirse efektleri tek tek açın.
+##100
 Ses hizmeti yanıt vermiyor
 WAV dürtü dosyasından gerçek bir salonun ya da amfinin sesi.
 Oyunlar
@@ -124,8 +123,8 @@ Oda
 Konser
 Düzeltme her aygıt için ayrı hatırlanır: başka kulaklık takınca onun ayarı açılır, hoparlöre dönünce kapanır.
 Programın tüm parçalarının lisans metinleri /usr/share/doc/auralis/copyright dosyasındadır.
-##120
 Düzeltme binlerce modelin ölçümlerine dayanır.
+##120
 Eğri tam olarak duyduğunuzu gösterir: komşu bantlar birlikte hesaplanır ve birbirini bozmaz.
 Çıkış
 Sol
@@ -145,8 +144,8 @@ Mono
 Kendi ayarım
 Kendi sahnem
 Müzik
-##140
 Müzik, film, oyun, gece: hepsi bir anda ayarlanır.
+##140
 Yumuşak
 Lambalı amfi gibi yumuşak doygunluk.
 Yumuşak stereo
@@ -166,8 +165,8 @@ Başla
 Baştan başla
 Düşük sesle başlayın: güçlendirme belirgindir, kulağınız ise tektir.
 Değiştirme
-##160
 Yanıtı bulamadınız mı?
+##160
 Bantlar yükseltildiğinde ses temiz kalsın diye girişi biraz kısar
 Ses yok: “Karıştırıcı” sayfasında doğru aygıtın seçili olduğuna bakın.
 Aygıt yok
@@ -187,8 +186,8 @@ Uzamsal ses
 İki kulakta aynı ses
 Başka bir ses iyileştirme programıyla birlikte ses iki kez işlenir. Yalnızca birini bırakın.
 “Benimkiler” grubunda görünecek.
-##180
 Yörünge
+##180
 Temel
 GitHub açılıyor. Raporun tamamı panoda da var
 Auralis’i aç
@@ -208,8 +207,8 @@ Kulaklığı takınca ses hemen ona geçer
 “Koruma” çubuğu ne kadar kıstığını gösterir. 3 dB’ye kadar duyulmaz; sürekli 6 dB’nin üstündeyse güçlendirmeyi azaltın.
 Yarım ton
 Pop
-##200
 Sonra
+##200
 Oturumu kapatıp yeniden açınca görünecek
 Silmek için sağ tıklayın
 Sesi ölçülü açın
@@ -229,8 +228,8 @@ Düz
 Rock
 Yakut
 Başlarken
-##220
 Subwoofer
+##220
 Sıfırla
 Her şey sıfırlansın mı?
 Sıfırla…
@@ -250,8 +249,8 @@ Kopyala
 Hizmet çalışmıyor
 Dizüstü hoparlöründen mi dinliyorsunuz? Tam karşısına oturun, efekt o noktaya göre hesaplanır.
 Dinlediğim aygıt
-##240
 Nereden geldiklerini duyun
+##240
 Kulaklık yorgunluğunu azaltır: her kulak öteki kanalı biraz duyar. Alan kapalıyken çalışır.
 Toplanıyor…
 Sorun bildir
@@ -271,8 +270,8 @@ Stüdyo
 Bu aygıtın sahnesi
 Sahneler
 Televizyon
-##260
 Tema
+##260
 Sessiz ama her şey duyulur
 Loudness
 Koyu
@@ -283,7 +282,6 @@ Sil
 “{n}” sahnesi silinsin mi?
 Basılı tut: önce
 İyileştirme açık
-Pencere açık olmadan da çalışır
 Gülümseme
 Düzeyler
 Güçlendirme
@@ -292,9 +290,9 @@ Ses güçlendirme. Yukarı çekin, çift tıklama sıfırlar
 Aygıtlar
 Aygıt
 ParametricEQ.txt dosyası
-##280
 Dürtü dosyası
 Dosya bir dürtü için çok büyük
+##280
 Piyano
 House ve techno
 Hip-hop
@@ -313,9 +311,9 @@ Ekolayzer
 Elektronik
 Bu bir WAV dosyası değil
 Bu bir Auralis ayar dosyası değil
-##300
 Efektler
 Dil
+##300
 Parlak
 düzeltme yok
 sürüm {v}
@@ -334,9 +332,9 @@ duraklatıldı
 kulak üstü
 çıkış aygıtı yok
 işleme kapalı
-##320
 düz
 cm
+##320
 beklemede
 stereo
 sessiz
@@ -355,9 +353,9 @@ Klavye kısayolları
 Tamam, tuşlar şimdiden çalışıyor
 Sesiniz zor duyuluyorsa.
 Ses doğal gelmiyorsa gürültü engellemeyi %50-60’a indirin.
-##340
 Sesi elle değiştirirseniz otomatik sahne geri çekilir ve o program çaldığı sürece karışmaz.
 Mikrofonu sustur
+##340
 Çalıyor: işlemeden önce
 Çalıyor: işlemeden sonra
 Sahne tuşları
@@ -376,9 +374,9 @@ Yumuşak “s” ve “ş”
 Bir tuş birleşimine basın. Backspace kaldırır, Esc iptal eder.
 Ata
 Gerçek mikrofon
-##360
 Mikrofon işleme
 “Karıştırıcı”yı açın, çalan programı bulun ve ona bir sahne seçin.
+##360
 Henüz kural yok. İstediğiniz programda bir şey çalın ve satırındaki düğmeyle sahneyi seçin.
 Önerilen takım
 Önceki sahne
@@ -397,9 +395,9 @@ Alan kipini değiştir
 Sahne
 Bu programla birlikte açılan sahne
 Kendiliğinden açılan sahneler
-##380
 Aralarda sessizlik
 Fan ve hışırtıyı giderir, klavyeyi ve sokağı kısar.
+##380
 Islığı ve keskin tıslamayı giderir.
 Zaten kullanılıyor: {w}. Başka bir birleşim seçin.
 Güçlendirmeyi artır
@@ -418,9 +416,9 @@ mikrofon uyuyor
 Hoparlörleri sırayla dene
 Denemeyi durdur
 Çalan: {name}
-##400
 sol
 sağ
+##400
 subwoofer
 sol yan
 sağ yan
@@ -439,9 +437,9 @@ Widget görsel efektleri
 Onlar olmadan widget hareketsiz kalır ve işlemciyi kullanmaz
 Büyük pencere (Ctrl+M)
 Son değişikliği geri al
-##420
 Son değişikliği geri al (Ctrl+Z)
 Üst
+##420
 Değişiklik geri alındı
 Zamanlayıcıyı kapat
 Diğer pencerelerin üstünde tut. GNOME widget'ı açık olmalı
@@ -460,9 +458,9 @@ Yinele
 Uçları ortaya uydur
 Basılı tutarken özgün ses duyulur. Ses düzeyi aynıdır, bu yüzden karşılaştırma adildir
 Bir ayarı mı bozdunuz? Üstteki geri oku veya Ctrl+Z adım adım eski hâline döndürür. Tam sıfırlama bile geri alınır.
-##440
 Sahneleriniz, eğrileriniz ve kulaklık ayarlarınız silinecek. Fikriniz değişirse hemen ardından «Geri al» düğmesi çıkar.
 Kendi renkleriniz
+##440
 Özel
 Orta
 Sahne silindi
@@ -472,3 +470,16 @@ Kullanışlı küçük şeyler
 Sistem rengi
 dk
 aynı ses düzeyi, işlemesiz
+Başlatma ve kapatma
+Otomatik başlatma
+Auralis oturum açıldığında başlar ve pencere açık olmadan çalışır
+Auralis'i tamamen kapat
+Pencere ve paneldeki simge kaybolur, ses doğrudan aygıta gider. Müzik durmaz
+Kapat
+Tamamen kapat
+Otomatik başlatma ve tamamen kapatma
+Çarpı yalnızca pencereyi kapatır: ses iyileştirilmeye devam eder, simge panelde kalır.
+Her şeyi kapatmak için widget'taki «Tamamen kapat» düğmesine veya Ayarlar'ın üstündeki düğmeye basın. Müzik durmaz, ses doğrudan aygıta gider.
+Auralis'i program simgesiyle yeniden başlatabilirsiniz. Sahneler ve ayarlar korunur.
+##460
+Otomatik başlatma Ayarlar'ın üstünden açılıp kapatılır. Kapalıyken program ancak siz açtıktan sonra çalışır.

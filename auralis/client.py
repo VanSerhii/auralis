@@ -15,7 +15,7 @@ BANDS = 96
 
 class Client(GObject.Object):
     __gsignals__ = {"changed": (GObject.SignalFlags.RUN_FIRST, None, (object,)), "failed": (GObject.SignalFlags.RUN_FIRST, None, (str,)),
-                    "online": (GObject.SignalFlags.RUN_FIRST, None, (bool,))}
+                    "online": (GObject.SignalFlags.RUN_FIRST, None, (bool,)), "quit": (GObject.SignalFlags.RUN_FIRST, None, ())}
 
     def __init__(self):
         super().__init__()
@@ -57,6 +57,10 @@ class Client(GObject.Object):
         if not self.online:
             return
         d = json.loads(args.unpack()[0])
+        if d.get("quit"):
+            self.online = False
+            self.emit("quit")
+            return
         if "params" in d:
             now = time.monotonic()
             for k, (v, t) in list(self._hold.items()):

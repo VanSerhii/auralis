@@ -98,13 +98,12 @@ Fermer la fenêtre (le son reste amélioré)
 Remplace les réglages actuels
 Marge anti-saturation
 Mémorise l’espace, l’égaliseur, les effets et l’amplification.
-Démarrer avec le système
 Redémarrer
 Protection
 Protection contre la saturation
 Le son est traité par un moteur maison en C relié à PipeWire. L’espace est calculé d’après un modèle de tête sphérique, sans enregistrements tiers. La fenêtre est dessinée avec GTK 4 et libadwaita.
-##100
 Son étrange : choisissez la scène « Son pur ». Si c’est mieux, réactivez les effets un par un.
+##100
 Le service audio ne répond pas
 Le son d’une vraie salle ou d’un ampli à partir d’une impulsion WAV.
 Jeux
@@ -124,8 +123,8 @@ Pièce
 Concert
 La correction est mémorisée pour chaque périphérique : branchez un autre casque et son réglage s’applique, revenez aux haut-parleurs et elle se coupe.
 Les textes des licences de toutes les parties du programme se trouvent dans /usr/share/doc/auralis/copyright.
-##120
 La correction repose sur les mesures de milliers de modèles.
+##120
 La courbe montre exactement ce qui s’entend : les bandes voisines sont calculées ensemble et ne se déforment pas.
 Sortie
 G
@@ -145,8 +144,8 @@ Mono
 Mon réglage
 Ma scène
 Musique
-##140
 Musique, cinéma, jeux, nuit : tout se règle d’un coup.
+##140
 Doux
 Saturation douce, comme un ampli à lampes.
 Stéréo douce
@@ -166,8 +165,8 @@ Commencer
 Repartir de zéro
 Commencez à faible volume : l’amplification est nette et vous n’avez qu’une ouïe.
 Ne pas changer
-##160
 Pas de réponse ici ?
+##160
 Baisse un peu l’entrée quand des bandes sont relevées, pour que le son reste propre
 Pas de son : vérifiez sur la page « Mixeur » que le bon périphérique est choisi.
 Aucun périphérique
@@ -187,8 +186,8 @@ Son spatial
 Le même son dans les deux oreilles
 Avec un autre programme d’amélioration du son, le son est traité deux fois. N’en gardez qu’un.
 Elle apparaîtra dans le groupe « Les miennes ».
-##180
 Orbite
+##180
 De base
 Ouverture de GitHub. Le rapport complet est aussi dans le presse-papiers
 Ouvrir Auralis
@@ -208,8 +207,8 @@ Branchez un casque et le son y passe aussitôt
 La barre « Protection » montre ce qu’il retire. Jusqu’à 3 dB, rien ne s’entend ; si elle reste au-dessus de 6 dB, baissez l’amplification.
 Demi-tons
 Pop
-##200
 Après
+##200
 Apparaîtra après fermeture et réouverture de la session
 Clic droit pour supprimer
 Montez avec modération
@@ -229,8 +228,8 @@ Neutre
 Rock
 Rubis
 Premiers pas
-##220
 Caisson
+##220
 Réinitialiser
 Tout réinitialiser ?
 Réinitialiser…
@@ -250,8 +249,8 @@ Copier
 Le service n’est pas lancé
 Vous écoutez sur les haut-parleurs du portable ? Placez-vous bien en face, l’effet est calculé pour ce point.
 J’écoute sur
-##240
 Entendez d’où ils viennent
+##240
 Moins de fatigue au casque : chaque oreille entend un peu l’autre canal. Fonctionne quand l’espace est désactivé.
 Collecte…
 Signaler un problème
@@ -271,8 +270,8 @@ Studio
 Scène pour ce périphérique
 Scènes
 Téléviseur
-##260
 Thème
+##260
 Doucement, mais on entend tout
 Loudness
 Sombre
@@ -283,7 +282,6 @@ Supprimer
 Supprimer la scène « {n} » ?
 Maintenir : avant
 Amélioration activée
-Fonctionne même fenêtre fermée
 Sourire
 Niveaux
 Amplification
@@ -292,9 +290,9 @@ Aucun périphérique de sortie. Branchez un casque ou des enceintes.
 Périphériques
 Périphérique
 Fichier ParametricEQ.txt
-##280
 Fichier d’impulsion
 Le fichier est trop gros pour une impulsion
+##280
 Piano
 House et techno
 Hip-hop
@@ -313,9 +311,9 @@ Les murmures s’entendent, les explosions ne réveillent pas les voisins.
 Électronique
 Ce n’est pas un fichier WAV
 Ce n’est pas un fichier de réglages Auralis
-##300
 Effets
 Langue
+##300
 Brillant
 sans correction
 version {v}
@@ -334,9 +332,9 @@ en pause
 circum-auraux
 aucun périphérique de sortie
 traitement désactivé
-##320
 neutre
 cm
+##320
 au repos
 stéréo
 silence
@@ -355,9 +353,9 @@ Raccourcis clavier
 C’est fait, les touches fonctionnent déjà
 Si l’on vous entend mal.
 Si la voix manque de naturel, baissez la réduction de bruit à 50-60 %.
-##340
 Si vous modifiez le son à la main, la scène automatique s’efface et ne gêne plus tant que ce programme joue.
 Couper le micro
+##340
 Lecture : avant traitement
 Lecture : après traitement
 Touches des scènes
@@ -376,9 +374,9 @@ Appuyez sur « Tester », dites quelques phrases et comparez avant et après.
 Appuyez sur une combinaison de touches. Retour arrière l’enlève, Échap annule.
 Définir
 Micro réel
-##360
 Traitement du micro
 Ouvrez « Mixeur », trouvez le programme qui joue et choisissez-lui une scène.
+##360
 Pas encore de règles. Lancez un son dans le programme voulu et choisissez la scène avec le bouton de sa ligne.
 Jeu proposé
 Scène précédente
@@ -397,9 +395,9 @@ Changer le mode d’espace
 Scène
 La scène qui s’active avec ce programme
 Des scènes qui s’activent seules
-##380
 Silence dans les pauses
 Supprime le ventilateur et le souffle, atténue le clavier et la rue.
+##380
 Supprime sifflements et chuintements.
 Déjà utilisé : {w}. Choisissez une autre combinaison.
 Plus d’amplification
@@ -418,9 +416,9 @@ le micro dort
 Tester les enceintes une par une
 Arrêter le test
 En lecture : {name}
-##400
 gauche
 droite
+##400
 caisson de basses
 latérale gauche
 latérale droite
@@ -439,9 +437,9 @@ Effets visuels du widget
 Sans eux, le widget reste immobile et n'utilise pas le processeur
 Grande fenêtre (Ctrl+M)
 Annuler le dernier changement
-##420
 Annuler le dernier changement (Ctrl+Z)
 Haut
+##420
 Changement annulé
 Désactiver la minuterie
 Garder au-dessus des autres fenêtres. Le widget GNOME doit être activé
@@ -460,9 +458,9 @@ Rétablir
 Accorder les extrémités au milieu
 Tant que le bouton est enfoncé, vous entendez le son d'origine. Le volume est le même, la comparaison est donc juste
 Un réglage déréglé ? La flèche en haut ou Ctrl+Z le rétablit, étape par étape. Même une réinitialisation complète.
-##440
 Vos scènes, courbes et réglages de casque seront supprimés. Un bouton « Annuler » apparaît juste après.
 Vos couleurs
+##440
 Personnalisée
 Milieu
 Scène supprimée
@@ -472,3 +470,16 @@ Petits plus pratiques
 Couleur du système
 min
 même volume, sans traitement
+Démarrage et fermeture
+Démarrage automatique
+Auralis démarre à l'ouverture de session et fonctionne sans fenêtre ouverte
+Quitter Auralis complètement
+La fenêtre et l'icône du panneau disparaissent, le son va directement au périphérique. La musique continue
+Quitter
+Tout quitter
+Démarrage automatique et fermeture complète
+La croix ferme seulement la fenêtre : le son reste amélioré et l'icône reste dans le panneau.
+Pour tout fermer, appuyez sur « Tout quitter » dans le widget ou sur le bouton en haut des Réglages. La musique continue et va directement au périphérique.
+Relancez Auralis avec son icône. Les scènes et les réglages sont conservés.
+##460
+Le démarrage automatique s'active et se désactive en haut des Réglages. S'il est désactivé, l'application ne fonctionne qu'après son ouverture.

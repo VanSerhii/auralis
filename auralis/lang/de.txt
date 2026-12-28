@@ -98,13 +98,12 @@ Fenster schließen (der Ton bleibt verbessert)
 Ersetzt die aktuellen Einstellungen
 Übersteuerungsreserve
 Merkt sich Raumklang, Equalizer, Effekte und Verstärkung.
-Mit dem System starten
 Erneut starten
 Schutz
 Schutz vor Übersteuerung
 Den Ton bearbeitet eine eigene C-Engine, die an PipeWire angebunden ist. Der Raumklang wird aus einem Kugelkopfmodell berechnet, ohne fremde Aufnahmen. Das Fenster zeichnen GTK 4 und libadwaita.
-##100
 Seltsamer Klang: Wählen Sie die Szene „Reiner Klang“. Wenn es hilft, schalten Sie die Effekte einzeln wieder ein.
+##100
 Der Audiodienst antwortet nicht
 Der Klang eines echten Saals oder Verstärkers aus einer WAV-Impulsdatei.
 Spiele
@@ -124,8 +123,8 @@ Raum
 Konzert
 Die Korrektur wird für jedes Gerät einzeln gemerkt: Andere Kopfhörer angeschlossen, schon gilt deren Einstellung; zurück zu den Lautsprechern, schon ist sie aus.
 Die Lizenztexte aller Programmteile stehen in /usr/share/doc/auralis/copyright.
-##120
 Die Korrektur beruht auf Messungen Tausender Modelle.
+##120
 Die Kurve zeigt genau, was Sie hören: Benachbarte Bänder werden gemeinsam berechnet und verfälschen sich nicht.
 Ausgabe
 L
@@ -145,8 +144,8 @@ Mono
 Meine Einstellung
 Meine Szene
 Musik
-##140
 Musik, Filme, Spiele, Nacht: alles sofort eingestellt.
+##140
 Weich
 Sanfte Sättigung wie bei einem Röhrenverstärker.
 Sanftes Stereo
@@ -166,8 +165,8 @@ Los geht’s
 Ganz neu anfangen
 Beginnen Sie leise: Die Verstärkung ist deutlich, und Sie haben nur ein Gehör.
 Nicht ändern
-##160
 Keine Antwort gefunden?
+##160
 Senkt den Eingang etwas ab, wenn Bänder angehoben sind, damit der Klang sauber bleibt
 Kein Ton: Prüfen Sie auf der Seite „Mischer“, ob das richtige Gerät gewählt ist.
 Kein Gerät
@@ -187,8 +186,8 @@ Raumklang
 Gleicher Ton auf beiden Ohren
 Zusammen mit einem anderen Klangverbesserer wird der Ton doppelt bearbeitet. Behalten Sie nur einen.
 Sie erscheint in der Gruppe „Eigene“.
-##180
 Orbit
+##180
 Grundlegend
 GitHub wird geöffnet. Der volle Bericht liegt auch in der Zwischenablage
 Auralis öffnen
@@ -208,8 +207,8 @@ Kopfhörer anschließen, und der Ton wechselt sofort dorthin
 Der Balken „Schutz“ zeigt, wie viel er wegnimmt. Bis 3 dB ist unhörbar; bleibt er über 6 dB, senken Sie die Verstärkung.
 Halbtöne
 Pop
-##200
 Nachher
+##200
 Erscheint nach dem Ab- und erneuten Anmelden
 Rechtsklick zum Löschen
 Mit Bedacht aufdrehen
@@ -229,8 +228,8 @@ Neutral
 Rock
 Rubin
 Erste Schritte
-##220
 Subwoofer
+##220
 Zurücksetzen
 Alles zurücksetzen?
 Zurücksetzen…
@@ -250,8 +249,8 @@ Kopieren
 Dienst läuft nicht
 Hören Sie über Laptop-Lautsprecher? Setzen Sie sich gerade davor, der Effekt ist auf diesen Punkt berechnet.
 Ich höre über
-##240
 Hören, woher sie kommen
+##240
 Weniger Ermüdung mit Kopfhörern: Jedes Ohr hört ein wenig vom anderen Kanal. Wirkt, wenn der Raumklang aus ist.
 Wird gesammelt…
 Problem melden
@@ -271,8 +270,8 @@ Studio
 Szene für dieses Gerät
 Szenen
 Fernseher
-##260
 Thema
+##260
 Leise, und doch hört man alles
 Loudness
 Dunkel
@@ -283,7 +282,6 @@ Löschen
 Szene „{n}“ löschen?
 Halten: vorher
 Verbesserung ist an
-Funktioniert auch ohne offenes Fenster
 Lächeln
 Pegel
 Verstärkung
@@ -292,9 +290,9 @@ Keine Ausgabegeräte gefunden. Schließen Sie Kopfhörer oder Lautsprecher an.
 Geräte
 Gerät
 Datei ParametricEQ.txt
-##280
 Impulsdatei
 Die Datei ist zu groß für einen Impuls
+##280
 Klavier
 House und Techno
 Hip-Hop
@@ -313,9 +311,9 @@ Equalizer
 Elektronisch
 Das ist keine WAV-Datei
 Das ist keine Auralis-Einstellungsdatei
-##300
 Effekte
 Sprache
+##300
 Hell
 ohne Korrektur
 Version {v}
@@ -334,9 +332,9 @@ pausiert
 Over-Ear
 kein Ausgabegerät
 Bearbeitung aus
-##320
 neutral
 cm
+##320
 ruht
 Stereo
 still
@@ -355,9 +353,9 @@ Tastenkürzel
 Fertig, die Tasten funktionieren schon
 Wenn man Sie schlecht hört.
 Klingt die Stimme unnatürlich, senken Sie die Rauschunterdrückung auf 50-60 %.
-##340
 Ändern Sie den Ton von Hand, tritt die Autoszene zurück und stört nicht, solange dieses Programm spielt.
 Mikrofon stummschalten
+##340
 Wiedergabe: vor der Bearbeitung
 Wiedergabe: nach der Bearbeitung
 Tasten für Szenen
@@ -376,9 +374,9 @@ Drücken Sie „Testen“, sagen Sie ein paar Sätze und vergleichen Sie vorher 
 Drücken Sie eine Tastenkombination. Rücktaste entfernt sie, Esc bricht ab.
 Festlegen
 Echtes Mikrofon
-##360
 Mikrofonbearbeitung
 Öffnen Sie den „Mischer“, suchen Sie das spielende Programm und wählen Sie eine Szene dafür.
+##360
 Noch keine Regeln. Spielen Sie im gewünschten Programm etwas ab und wählen Sie die Szene mit der Taste in seiner Zeile.
 Vorgeschlagener Satz
 Vorige Szene
@@ -397,9 +395,9 @@ Raumklangmodus wechseln
 Szene
 Die Szene, die mit diesem Programm angeht
 Szenen, die von selbst angehen
-##380
 Stille in Pausen
 Entfernt Lüfter und Rauschen, dämpft Tastatur und Straße.
+##380
 Entfernt Pfeifen und scharfes Zischen.
 Schon belegt: {w}. Wählen Sie eine andere Kombination.
 Mehr Verstärkung
@@ -418,9 +416,9 @@ Mikrofon ruht
 Lautsprecher nacheinander testen
 Test beenden
 Spielt: {name}
-##400
 links
 rechts
+##400
 Subwoofer
 seitlich links
 seitlich rechts
@@ -439,9 +437,9 @@ Visuelle Effekte des Widgets
 Ohne sie bleibt das Widget still und braucht keine Rechenzeit
 Großes Fenster (Strg+M)
 Letzte Änderung zurücknehmen
-##420
 Letzte Änderung zurücknehmen (Strg+Z)
 Oben
+##420
 Änderung zurückgenommen
 Timer ausschalten
 Über anderen Fenstern halten. Das GNOME-Widget muss eingeschaltet sein
@@ -460,9 +458,9 @@ Wiederholen
 Enden an die Mitte anpassen
 Solange gedrückt, hören Sie den Originalklang. Die Lautstärke bleibt gleich, der Vergleich ist also fair
 Etwas verstellt? Der Pfeil oben oder Strg+Z stellt es Schritt für Schritt wieder her. Sogar das vollständige Zurücksetzen.
-##440
 Eigene Szenen, Kurven und Kopfhörer-Einstellungen werden gelöscht. Direkt danach erscheint ein Knopf „Rückgängig“.
 Eigene Farben
+##440
 Eigene
 Mitte
 Szene gelöscht
@@ -472,3 +470,16 @@ Praktische Kleinigkeiten
 Systemfarbe
 Min.
 gleiche Lautstärke, ohne Bearbeitung
+Start und Beenden
+Autostart
+Auralis startet bei der Anmeldung und arbeitet ohne offenes Fenster
+Auralis ganz beenden
+Fenster und Symbol in der Leiste verschwinden, der Ton geht direkt an das Gerät. Die Musik läuft weiter
+Beenden
+Ganz beenden
+Autostart und vollständiges Beenden
+Das Kreuz schließt nur das Fenster: Der Klang bleibt verbessert, das Symbol bleibt in der Leiste.
+Um alles zu schließen, drücken Sie „Ganz beenden“ im Widget oder den Knopf oben in den Einstellungen. Die Musik läuft weiter, der Ton geht direkt an das Gerät.
+Mit dem Programmsymbol starten Sie Auralis wieder. Szenen und Einstellungen bleiben erhalten.
+##460
+Den Autostart schalten Sie oben in den Einstellungen ein und aus. Ist er aus, arbeitet das Programm erst, wenn Sie es öffnen.

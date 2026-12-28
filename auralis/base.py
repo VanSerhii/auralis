@@ -23,6 +23,7 @@ class Live:
         self.connect("close-request", lambda *_: self.leave() or False)
         self.shortcut("<Control>p", lambda: cl.set("power", 0 if cl.p("power") > .5 else 1))
         self.shortcut("<Control>m", lambda: app.show(not app.mini))
+        self.shortcut("<Control><Shift>q", lambda: cl.call("quit"))
         for k, c in (("<Control>z", "undo"), ("<Control><Shift>z", "redo")):
             self.shortcut(k, lambda c=c: cl.call(c), text=False)
 

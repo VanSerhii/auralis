@@ -98,13 +98,12 @@ Chiudi la finestra (l’audio resta migliorato)
 Sostituisce le impostazioni attuali
 Margine anti-distorsione
 Ricorda spazio, equalizzatore, effetti e potenziamento.
-Avvia con il sistema
 Riavvia
 Protezione
 Protezione dalla distorsione
 L’audio è elaborato da un motore proprio in C collegato a PipeWire. Lo spazio è calcolato con un modello di testa sferica, senza registrazioni altrui. La finestra è disegnata con GTK 4 e libadwaita.
-##100
 Suono strano: scegli la scena «Suono puro». Se va meglio, riattiva gli effetti uno alla volta.
+##100
 Il servizio audio non risponde
 Il suono di una vera sala o di un amplificatore da un impulso WAV.
 Giochi
@@ -124,8 +123,8 @@ Stanza
 Concerto
 La correzione si ricorda per ogni dispositivo: colleghi altre cuffie e si applica la loro impostazione, torni agli altoparlanti e si disattiva.
 I testi delle licenze di tutte le parti del programma sono in /usr/share/doc/auralis/copyright.
-##120
 La correzione si basa su misure di migliaia di modelli.
+##120
 La curva mostra esattamente ciò che si sente: le bande vicine sono calcolate insieme e non si alterano a vicenda.
 Uscita
 S
@@ -145,8 +144,8 @@ Mono
 La mia impostazione
 La mia scena
 Musica
-##140
 Musica, film, giochi, notte: tutto si regola subito.
+##140
 Morbida
 Saturazione dolce, come un amplificatore a valvole.
 Stereo morbido
@@ -166,8 +165,8 @@ Inizia
 Ricomincia da zero
 Inizia a volume basso: il potenziamento si sente e l’udito è uno solo.
 Non cambiare
-##160
 Non trovi la risposta?
+##160
 Abbassa un po’ l’ingresso quando le bande sono alzate, così il suono resta pulito
 Nessun suono: controlla nella pagina «Mixer» che sia scelto il dispositivo giusto.
 Nessun dispositivo
@@ -187,8 +186,8 @@ Audio spaziale
 Lo stesso suono in entrambe le orecchie
 Insieme a un altro programma che migliora il suono, l’audio viene elaborato due volte. Tienine uno solo.
 Comparirà nel gruppo «Mie».
-##180
 Orbita
+##180
 Di base
 Apro GitHub. La segnalazione completa è anche negli appunti
 Apri Auralis
@@ -208,8 +207,8 @@ Colleghi le cuffie e il suono passa subito a loro
 La barra «Protezione» mostra quanto toglie. Fino a 3 dB non si sente; se resta sopra i 6 dB, riduci il potenziamento.
 Semitoni
 Pop
-##200
 Dopo
+##200
 Comparirà dopo l’uscita e un nuovo accesso
 Clic destro per eliminare
 Alza con giudizio
@@ -229,8 +228,8 @@ Piatta
 Rock
 Rubino
 Per iniziare
-##220
 Subwoofer
+##220
 Ripristina
 Ripristinare tutto?
 Ripristina…
@@ -250,8 +249,8 @@ Copia
 Il servizio non è attivo
 Ascolti dagli altoparlanti del portatile? Siediti proprio di fronte, l’effetto è calcolato per quel punto.
 Ascolto con
-##240
 Si sente da dove arrivano
+##240
 Meno fatica con le cuffie: ogni orecchio sente un po’ l’altro canale. Funziona con lo spazio disattivato.
 Raccolgo…
 Segnala un problema
@@ -271,8 +270,8 @@ Studio
 Scena per questo dispositivo
 Scene
 Televisore
-##260
 Tema
+##260
 Piano, ma si sente tutto
 Loudness
 Scuro
@@ -283,7 +282,6 @@ Elimina
 Eliminare la scena «{n}»?
 Tieni premuto: prima
 Miglioramento attivo
-Funziona anche senza finestra aperta
 Sorriso
 Livelli
 Potenziamento
@@ -292,9 +290,9 @@ Nessun dispositivo di uscita. Collega cuffie o altoparlanti.
 Dispositivi
 Dispositivo
 File ParametricEQ.txt
-##280
 File di impulso
 Il file è troppo grande per un impulso
+##280
 Pianoforte
 House e techno
 Hip-hop
@@ -313,9 +311,9 @@ Equalizzatore
 Elettronica
 Non è un file WAV
 Non è un file di impostazioni di Auralis
-##300
 Effetti
 Lingua
+##300
 Brillante
 nessuna correzione
 versione {v}
@@ -334,9 +332,9 @@ in pausa
 circumaurali
 nessun dispositivo di uscita
 elaborazione disattivata
-##320
 piatta
 cm
+##320
 a riposo
 stereo
 silenzio
@@ -355,9 +353,9 @@ Scorciatoie da tastiera
 Fatto, i tasti funzionano già
 Se ti si sente male.
 Se la voce suona innaturale, riduci la soppressione del rumore al 50-60 %.
-##340
 Se cambi l’audio a mano, la scena automatica si fa da parte e non disturba finché quel programma suona.
 Silenzia il microfono
+##340
 In ascolto: prima dell’elaborazione
 In ascolto: dopo l’elaborazione
 Tasti per le scene
@@ -376,9 +374,9 @@ Premi «Prova», di’ qualche frase e confronta prima e dopo.
 Premi una combinazione di tasti. Backspace la rimuove, Esc annulla.
 Assegna
 Microfono reale
-##360
 Elaborazione del microfono
 Apri il «Mixer», trova il programma che suona e scegli una scena.
+##360
 Ancora nessuna regola. Riproduci qualcosa nel programma che vuoi e scegli la scena con il pulsante nella sua riga.
 Set consigliato
 Scena precedente
@@ -397,9 +395,9 @@ Cambia la modalità spaziale
 Scena
 La scena che si attiva con questo programma
 Scene che si attivano da sole
-##380
 Silenzio nelle pause
 Elimina ventola e fruscio, attenua tastiera e strada.
+##380
 Elimina fischi e sibili aspri.
 Già in uso: {w}. Scegli un’altra combinazione.
 Più potenziamento
@@ -418,9 +416,9 @@ il microfono dorme
 Prova gli altoparlanti uno a uno
 Ferma la prova
 Suona: {name}
-##400
 sinistro
 destro
+##400
 subwoofer
 laterale sinistro
 laterale destro
@@ -439,9 +437,9 @@ Effetti visivi del widget
 Senza, il widget resta fermo e non usa il processore
 Finestra grande (Ctrl+M)
 Annulla l'ultima modifica
-##420
 Annulla l'ultima modifica (Ctrl+Z)
 Alto
+##420
 Modifica annullata
 Disattiva il timer
 Tieni sopra le altre finestre. Serve il widget GNOME attivo
@@ -460,9 +458,9 @@ Ripeti
 Abbina gli estremi al centro
 Finché è premuto si sente il suono originale. Il volume è lo stesso, quindi il confronto è equo
 Hai sbagliato qualcosa? La freccia in alto o Ctrl+Z ripristina passo per passo. Anche il ripristino completo.
-##440
 Scene, curve e impostazioni delle cuffie saranno eliminate. Subito dopo comparirà il pulsante «Annulla».
 Colori personali
+##440
 Personale
 Centro
 Scena eliminata
@@ -472,3 +470,16 @@ Piccole comodità
 Colore di sistema
 min
 stesso volume, senza elaborazione
+Avvio e chiusura
+Avvio automatico
+Auralis si avvia all'accesso e funziona senza finestra aperta
+Chiudi Auralis del tutto
+Finestra e icona nel pannello scompaiono, il suono va diretto al dispositivo. La musica non si ferma
+Chiudi
+Chiudi del tutto
+Avvio automatico e chiusura completa
+La crocetta chiude solo la finestra: il suono resta migliorato e l'icona resta nel pannello.
+Per chiudere tutto premi «Chiudi del tutto» nel widget o il pulsante in cima alle Impostazioni. La musica non si ferma e va diretta al dispositivo.
+Riavvia Auralis dall'icona del programma. Scene e impostazioni restano salvate.
+##460
+L'avvio automatico si attiva e disattiva in cima alle Impostazioni. Se è spento, il programma funziona solo dopo che lo apri.
