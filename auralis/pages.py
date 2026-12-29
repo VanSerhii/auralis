@@ -717,10 +717,28 @@ class Mic(Page):
         self.lev.connect("notify::active", lambda w, _p: self._lock or cl.set("mic.level", w.get_active()))
         g.append(box(H, 14, self.lev, box(V, 5, lbl(tr("Ровная громкость голоса"), "heading", wrap=True), lbl(tr("Ближе вы к микрофону или дальше - слышно одинаково."), "au-soft", "caption", wrap=True, width_chars=18, max_width_chars=26), hexpand=True, valign=Gtk.Align.CENTER), css=["au-card"]))
         self.box.append(g)
+        self.ec = Gtk.Switch(valign=Gtk.Align.CENTER)
+        self.ec.update_property([Gtk.AccessibleProperty.LABEL], [tr("Подавление эха")])
+        self.ec.connect("notify::active", lambda w, _p: self._lock or cl.set("mic.echo", w.get_active()))
+        self.ecl = lbl("", "accent", "caption-heading", "numeric", valign=Gtk.Align.CENTER, visible=False)
+        self.box.append(box(H, 14, box(V, 3, lbl(tr("Подавление эха"), "heading", wrap=True), lbl(tr("Собеседник не слышит сам себя, когда вы говорите через динамики. Можно говорить одновременно: ваш голос остаётся."), "au-soft", "caption", wrap=True), hexpand=True, valign=Gtk.Align.CENTER), self.ecl, self.ec, css=["au-card"]))
+        self.edb, self.ect = 0, 0
+        self.connect("map", lambda *_: self.ect or setattr(self, "ect", GLib.timeout_add(500, self.echo_now)))
+        self.connect("unmap", lambda *_: self.ect and (GLib.source_remove(self.ect), setattr(self, "ect", 0)))
         self.devs = box(V, 8)
         self.box.append(head(tr("Настоящий микрофон")))
         self.box.append(self.devs)
         self.box.append(lbl(tr("Микрофон включается, только когда его слушает какая-то программа. Auralis ничего не записывает, кроме пяти секунд проверки, и сразу удаляет их."), "au-soft", wrap=True))
+
+    def echo_now(self):
+        """Насколько тише стало эхо: видно, только пока микрофон слушают и из колонок идёт звук."""
+        cl = self.cl
+        v = cl.m["mic_echo"] if cl.opt("mic_on") and cl.p("mic.echo") > .5 and cl.m["mic_on"] else 0
+        self.edb = max(v, self.edb * .8)
+        self.ecl.set_visible(self.edb > 5)
+        if self.edb > 5:
+            self.ecl.set_label(tr("Эхо тише на {n} дБ").format(n=round(self.edb)))
+        return True
 
     def sync(self, keys):
         s, on = self.cl.s, self.cl.opt("mic_on")
@@ -728,6 +746,7 @@ class Mic(Page):
             def f():
                 self.on.set_active(on)
                 self.lev.set_active(self.cl.p("mic.level") > .5)
+                self.ec.set_active(self.cl.p("mic.echo") > .5)
             self.locked(f)
             for k, (d, a) in self.d.items():
                 if d.v != self.cl.p(k):
@@ -735,6 +754,7 @@ class Mic(Page):
                 d.set_sensitive(on)
                 a.set((self.cl.p(k) + 12) / 36 if k == "mic.gain" else self.cl.p(k), on and (k == "mic.gain" or self.cl.p(k) > .01))
             self.lev.set_sensitive(on)
+            self.ec.set_sensitive(on)
             self.sub.set_label(tr("Программы видят устройство «Auralis Mic». Оно уже выбрано в системе; в программе для звонков проверьте, что микрофон стоит «по умолчанию».") if on else tr("Включите, и собеседники будут слышать голос, а не комнату. Работает в браузере, в программах для звонков и везде, где есть микрофон."))
         if keys & {"mic", "options"}:
             t = s["mic"]["test"]
@@ -799,6 +819,7 @@ class Settings(Page):
         pics = [("wave", tr("Волна")), ("bars", tr("Столбики")), ("orbit", tr("Орбита"))]
         combo(g, "visual", tr("Живая картина"), pics)
         sw(g, "effects", tr("Визуальные эффекты"), tr("Живая картина, свечение и плавные движения. Без них окно почти не нагружает компьютер"))
+        sw(g, "saver", tr("Экономия от батареи"), "")
         combo(g, "lang", tr("Язык"), [("auto", tr("Как в системе"))] + list(NAMES.items()))
         g = group(tr("Работа"))
         sw(g, "enabled", tr("Auralis управляет звуком"), tr("Если выключить, звук идёт на устройство напрямую"))
@@ -1005,6 +1026,10 @@ class Settings(Page):
                 cur = s["bind"].get(s["device"]["key"], "")
                 r.set_selected(r.ids.index(cur) if cur in r.ids else 0)
                 r.set_subtitle(s["device"]["name"])
+            if keys & {"save", "options"}:
+                sv = s.get("save") or {}
+                self.sw["saver"].set_visible(sv.get("has", False))
+                self.sw["saver"].set_subtitle(tr("Сейчас ноутбук работает от батареи: живая картина, свечение и движение отключены, в окне и в виджете") if sv.get("on") else tr("Без зарядки живая картина, свечение и движение отключаются сами, в окне и в виджете. На звук это не влияет"))
             if "options" in keys:
                 for k, w in self.sw.items():
                     w.set_active(bool(s["options"][k]))
@@ -1041,6 +1066,8 @@ HELP = [
     ("Удобные мелочи", None, None, ["Сбили настройку? Стрелка назад вверху окна или Ctrl+Z вернёт как было, шаг за шагом. Отменяется даже полный сброс.", "Кнопка «Было» уравнивает громкость: слышно, что меняет обработка, а не насколько стало громче.", "Таймер сна (часы вверху) плавно убавит музыку и поставит её на паузу.", "Мини-окно остаётся в углу поверх других окон. Оно же открывается из меню значка программы."]),
     ("Автозапуск и полное закрытие", None, None, ["Крестик закрывает только окно: звук продолжает улучшаться, значок остаётся в панели.", "Чтобы закрыть всё, нажмите «Закрыть полностью» в виджете или кнопку вверху «Настроек». Музыка не остановится, звук пойдёт на устройство напрямую.", "Снова запустить Auralis можно значком программы. Сцены и настройки сохранятся.", "Автозапуск включается и выключается вверху «Настроек». Если он выключен, программа работает только после того, как вы её откроете."]),
     ("Микрофон для звонков", "conv", .7, ["На странице «Микрофон» включите обработку. В системе появится «Auralis Mic».", "Нажмите «Проверить», скажите пару фраз и сравните запись до и после.", "Если голос звучит неестественно, убавьте шумоподавление до 50-60 %.", "В программах со своим шумоподавлением выключите одно из двух."]),
+    ("Подавление эха", None, None, ["Нужно, когда вы говорите через динамики. Включено сразу, вместе с обработкой микрофона.", "Первые несколько секунд программа изучает комнату, потом эхо пропадает. Если передвинуть ноутбук, она подстроится заново.", "Убирается звук, который идёт через Auralis. Звук программ с пометкой «Без обработки» остаётся в микрофоне.", "Если в программе для звонков есть своё подавление эха и голос пропадает, выключите одно из двух."]),
+    ("Экономия от батареи", None, None, ["Без зарядки живая картина, свечение и движение отключаются сами, в окне и в виджете. Подключите зарядку, и они вернутся.", "На звук это не влияет.", "Выключить можно в «Настройках», раздел «Вид». На компьютере без батареи этого пункта нет."]),
     ("Если что-то не так", "voice", .6, ["Нет звука: на странице «Микшер» проверьте, выбрано ли нужное устройство.", "Звук странный: выберите сцену «Чистый звук». Если стало хорошо, включайте эффекты по одному.", "Вместе с другой программой улучшения звука он обрабатывается дважды. Оставьте одну.", "Работаете со звуком профессионально? Для сведения выключайте Auralis в настройках."]),
 ]
 

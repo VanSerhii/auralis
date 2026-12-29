@@ -146,6 +146,7 @@ Turn processing on and a microphone called “Auralis Mic” appears in the syst
 
 - Noise suppression: fans, hiss, keyboard, street.
 - Silence in pauses: nobody hears the room while you are quiet.
+- Echo cancellation: the other person does not hear themselves when you talk over speakers. It covers sound that goes through Auralis.
 - Voice clarity, softer “s” and “sh”, gain, even voice level.
 - Test: a 5-second recording, then playback before and after processing.
 
@@ -181,6 +182,7 @@ The real microphone is on only while some app is listening to it. The only thing
 ![Live pictures: wave, bars, orbit](docs/visuals-en.webp)
 
 - Visual effects can be turned off separately in the app and in the widget. Without them there is no motion or glow, and they use almost no processor time.
+- Battery saving: without the charger visual effects turn off by themselves and come back when it is plugged in. Shown only on computers with a battery.
 - 10 languages: English, German, Spanish, French, Italian, Polish, Portuguese, Russian, Turkish, Ukrainian.
 
 ## Keys and commands
@@ -233,7 +235,7 @@ The app never sends anything to the internet by itself. A problem report opens i
 
 - **No sound.** Check on the Mixer page that the right device is selected.
 - **Sound is strange.** Turn on the Pure sound scene. If it is fine now, turn effects on one by one.
-- **The voice in the microphone is unnatural.** Lower noise suppression to 50–60 %. If your calling app has its own noise suppression, turn one of the two off.
+- **The voice in the microphone is unnatural.** Lower noise suppression to 50–60 %. If your calling app has its own noise suppression or echo cancellation, turn one of the two off.
 - **You need untouched sound**, for mixing for example. Turn Auralis off in Settings.
 
 Did not help? [Report the problem](https://github.com/VanSerhii/auralis/issues), preferably with “Report a problem” in the app.

@@ -483,3 +483,16 @@ Para cerrarlo todo, pulse «Cerrar del todo» en el widget o el botón al princi
 Vuelva a iniciar Auralis con el icono del programa. Las escenas y los ajustes se conservan.
 ##460
 El inicio automático se activa y desactiva al principio de Ajustes. Si está apagado, el programa funciona solo después de abrirlo.
+Cancelación de eco
+La otra persona no se oye a sí misma cuando usted habla por los altavoces. Pueden hablar a la vez: su voz se conserva.
+Eco reducido {n} dB
+Ahorro de batería
+El portátil funciona ahora con batería: la imagen viva, el brillo y el movimiento están apagados en la ventana y el widget
+Sin el cargador, la imagen viva, el brillo y el movimiento se apagan solos en la ventana y el widget. El sonido no cambia
+Hace falta cuando habla por los altavoces. Está activada desde el principio, junto con el procesamiento del micrófono.
+Los primeros segundos el programa aprende la sala y luego el eco desaparece. Si mueve el portátil, se adapta de nuevo.
+Se elimina el sonido que pasa por Auralis. El de los programas marcados sin procesar queda en el micrófono.
+Si el programa de llamadas tiene su propia cancelación de eco y la voz se corta, apague una de las dos.
+Sin el cargador, la imagen viva, el brillo y el movimiento se apagan solos en la ventana y el widget. Conéctelo y volverán.
+El sonido no cambia.
+Se puede apagar en Ajustes, en el apartado de aspecto. En un equipo sin batería esta opción no aparece.

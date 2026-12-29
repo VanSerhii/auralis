@@ -77,7 +77,7 @@ class Mini(Live, Adw.ApplicationWindow):
 
     def sync(self, keys):
         cl, s = self.cl, self.cl.s
-        self.stale = self.stale or bool(keys & {"options", "colors"}) and self.app.appearance(s)
+        self.stale = self.stale or bool(keys & {"options", "colors", "save"}) and self.app.appearance(s)
         if self.stale:
             return
         if keys & {"scenes", "labels"}:

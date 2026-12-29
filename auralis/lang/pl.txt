@@ -483,3 +483,16 @@ Aby zamknąć wszystko, naciśnij „Zamknij całkiem” w widżecie lub przycis
 Auralis uruchomisz ponownie ikoną programu. Sceny i ustawienia zostaną zachowane.
 ##460
 Autostart włącza się i wyłącza u góry Ustawień. Gdy jest wyłączony, program działa dopiero po otwarciu.
+Tłumienie echa
+Rozmówca nie słyszy samego siebie, gdy rozmawiasz przez głośniki. Możecie mówić jednocześnie: twój głos zostaje.
+Echo cichsze o {n} dB
+Oszczędzanie baterii
+Laptop działa teraz na baterii: żywy obraz, poświata i ruch są wyłączone w oknie i w widżecie
+Bez ładowarki żywy obraz, poświata i ruch wyłączają się same w oknie i w widżecie. Na dźwięk to nie wpływa
+Potrzebne, gdy rozmawiasz przez głośniki. Włączone od razu razem z obróbką mikrofonu.
+Przez pierwsze sekundy program poznaje pokój, potem echo znika. Po przestawieniu laptopa dostroi się ponownie.
+Usuwany jest dźwięk, który idzie przez Auralis. Dźwięk programów bez obróbki zostaje w mikrofonie.
+Jeśli program do rozmów ma własne tłumienie echa i głos zanika, wyłącz jedno z nich.
+Bez ładowarki żywy obraz, poświata i ruch wyłączają się same w oknie i w widżecie. Podłącz ją, a wrócą.
+Na dźwięk to nie wpływa.
+Można to wyłączyć w Ustawieniach, w części o wyglądzie. Na komputerze bez baterii tej pozycji nie ma.

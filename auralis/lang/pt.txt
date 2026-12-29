@@ -483,3 +483,16 @@ Para fechar tudo, prima «Fechar tudo» no widget ou o botão no topo das Defini
 Volte a abrir o Auralis pelo ícone do programa. As cenas e definições mantêm-se.
 ##460
 O início automático liga-se e desliga-se no topo das Definições. Se estiver desligado, o programa só funciona depois de o abrir.
+Cancelamento de eco
+A outra pessoa não se ouve a si própria quando fala pelos altifalantes. Podem falar ao mesmo tempo: a sua voz mantém-se.
+Eco reduzido em {n} dB
+Poupança de bateria
+O portátil está a usar a bateria: a imagem viva, o brilho e o movimento estão desligados na janela e no widget
+Sem o carregador, a imagem viva, o brilho e o movimento desligam-se sozinhos na janela e no widget. O som não muda
+É preciso quando fala pelos altifalantes. Está ligado de início, com o processamento do microfone.
+Nos primeiros segundos o programa aprende a sala e depois o eco desaparece. Se mover o portátil, volta a adaptar-se.
+É retirado o som que passa pelo Auralis. O dos programas sem processamento fica no microfone.
+Se o programa de chamadas já tem cancelamento de eco e a voz falha, desligue um dos dois.
+Sem o carregador, a imagem viva, o brilho e o movimento desligam-se sozinhos na janela e no widget. Ligue-o e voltam.
+O som não muda.
+Pode desligar nas Definições, na parte do aspeto. Num computador sem bateria esta opção não aparece.

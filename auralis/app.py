@@ -131,7 +131,7 @@ class Window(Live, Adw.ApplicationWindow):
 
     def sync(self, keys):
         s = self.cl.s
-        self.stale = self.stale or bool(keys & {"options", "colors"}) and self.app.appearance(s)
+        self.stale = self.stale or bool(keys & {"options", "colors", "save"}) and self.app.appearance(s)
         if self.stale:
             return
         for k in self.pages:
@@ -262,7 +262,7 @@ class App(Adw.Application):
     def appearance(self, s):
         """Применить вид из настроек. True - окно пересоздано (сменился язык)."""
         o = s["options"]
-        if o.get("effects", True) != D.PAL["fx"]:
+        if (o.get("effects", True) and not (s.get("save") or {}).get("on")) != D.PAL["fx"]:
             D.set_effects(not D.PAL["fx"])
             st = Gtk.Settings.get_default()
             if D.PAL["fx"]:

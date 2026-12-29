@@ -483,3 +483,16 @@ Her şeyi kapatmak için widget'taki «Tamamen kapat» düğmesine veya Ayarlar'
 Auralis'i program simgesiyle yeniden başlatabilirsiniz. Sahneler ve ayarlar korunur.
 ##460
 Otomatik başlatma Ayarlar'ın üstünden açılıp kapatılır. Kapalıyken program ancak siz açtıktan sonra çalışır.
+Yankı giderme
+Hoparlörden konuşurken karşınızdaki kendi sesini duymaz. Aynı anda konuşabilirsiniz: sesiniz korunur.
+Yankı {n} dB azaldı
+Pil tasarrufu
+Dizüstü şu anda pille çalışıyor: canlı görüntü, parıltı ve hareket pencerede ve widget'ta kapalı
+Şarj takılı değilken canlı görüntü, parıltı ve hareket pencerede ve widget'ta kendiliğinden kapanır. Sesi etkilemez
+Hoparlörden konuşurken gerekir. Mikrofon işlemeyle birlikte baştan açıktır.
+İlk birkaç saniye program odayı tanır, sonra yankı kaybolur. Dizüstünü oynatırsanız yeniden uyum sağlar.
+Auralis'ten geçen ses giderilir. İşlenmeyen programların sesi mikrofonda kalır.
+Arama programının kendi yankı gidermesi varsa ve sesiniz kesiliyorsa ikisinden birini kapatın.
+Şarj takılı değilken canlı görüntü, parıltı ve hareket pencerede ve widget'ta kendiliğinden kapanır. Şarjı takınca geri gelir.
+Sesi etkilemez.
+Ayarlar'da görünüm bölümünden kapatabilirsiniz. Pili olmayan bilgisayarda bu seçenek görünmez.

@@ -93,6 +93,10 @@ class Client(GObject.Object):
     def opt(self, k):
         return self.s.get("options", {}).get(k)
 
+    def fx(self, k="effects"):
+        """Показывать ли эффекты сейчас: их выключает человек или экономия от батареи."""
+        return bool(self.s.get("options", {}).get(k, True)) and not (self.s.get("save") or {}).get("on")
+
     # ───────── команды ─────────
     def set(self, k, v):
         self.setm({k: v})
@@ -139,7 +143,7 @@ class Client(GObject.Object):
         """Вызывается на каждый кадр экрана: запрашивает свежий спектр и плавно ведёт к нему столбики."""
         dt = min(.1, max(.001, now - self.t))
         self.t = now
-        if self.online and not self._busy and now - self._last > (.12 if not self.opt("effects") else .028 if self.quiet < 3 or self.micview and self.m["mic_on"] else .2):
+        if self.online and not self._busy and now - self._last > (.12 if not self.fx() else .028 if self.quiet < 3 or self.micview and self.m["mic_on"] else .2):
             self._busy, self._last = True, now
             self.bus.call(BUS, PATH, IFACE, "GetFrame", GLib.Variant("(u)", (BANDS,)), None, 0, 1000, None, self._frame)
         top = lib.au_follow(self.raw, self.bands, self.peaks, BANDS, dt)

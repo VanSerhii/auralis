@@ -395,7 +395,8 @@ class AuralisIndicator extends PanelMenu.Button {
 
     // ───── состояние ─────
     _fx() {
-        return this.link?.s?.options.panel_effects ?? true;
+        const s = this.link?.s;
+        return (s?.options.panel_effects ?? true) && !s?.save?.on;
     }
 
     /** Невысокий экран: меню должно поместиться целиком. */

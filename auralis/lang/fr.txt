@@ -483,3 +483,16 @@ Pour tout fermer, appuyez sur « Tout quitter » dans le widget ou sur le bouton
 Relancez Auralis avec son icône. Les scènes et les réglages sont conservés.
 ##460
 Le démarrage automatique s'active et se désactive en haut des Réglages. S'il est désactivé, l'application ne fonctionne qu'après son ouverture.
+Suppression de l'écho
+Votre interlocuteur ne s'entend pas lui-même quand vous parlez sur haut-parleurs. Vous pouvez parler en même temps : votre voix reste.
+Écho réduit de {n} dB
+Économie de batterie
+L'ordinateur est sur batterie : l'image animée, la lueur et le mouvement sont coupés dans la fenêtre et le widget
+Sans chargeur, l'image animée, la lueur et le mouvement se coupent d'eux-mêmes dans la fenêtre et le widget. Le son ne change pas
+Utile quand vous parlez sur haut-parleurs. Activée d'emblée avec le traitement du micro.
+Pendant les premières secondes, l'application apprend la pièce, puis l'écho disparaît. Si vous déplacez l'ordinateur, elle se réadapte.
+Seul le son qui passe par Auralis est retiré. Celui des applications sans traitement reste dans le micro.
+Si votre application d'appel supprime déjà l'écho et que la voix se coupe, désactivez l'une des deux.
+Sans chargeur, l'image animée, la lueur et le mouvement se coupent d'eux-mêmes dans la fenêtre et le widget. Branchez-le et ils reviennent.
+Le son ne change pas.
+Vous pouvez la désactiver dans les Réglages, rubrique d'apparence. Sans batterie, cette option n'apparaît pas.

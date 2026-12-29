@@ -34,7 +34,7 @@ XML = f"""<node><interface name="{IFACE}">
 CONF = os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"), "auralis")
 OPTS = {"enabled": True, "output": "", "autoswitch": True, "autostart": True, "lang": "auto", "palette": "aurora", "theme": "dark", "visual": "wave", "effects": True, "panel_visual": "same", "panel_effects": True,
         "spout": "auto", "welcome": False, "panel_spectrum": True, "direct": [], "visual_fps": 60, "appscenes": {}, "mic_on": False, "mic_input": "",
-        "colors": ["#1c9bff", "#2ee6a6", "#d9ff7a"], "mini": False, "mini_top": True}
+        "colors": ["#1c9bff", "#2ee6a6", "#d9ff7a"], "mini": False, "mini_top": True, "saver": True}
 # режим: (sp.mode, sp.lay, каналов в проверке колонок). Само устройство всегда восьмиканальное: если пересоздавать его при смене
 # режима, WirePlumber ставит музыку на паузу.
 SPACES = {"off": (0, 0, 2), "3d": (1, 0, 2), "51": (2, 0, 6), "71": (2, 1, 8)}
@@ -137,8 +137,10 @@ class Service:
         self.cmp, self.cmp_t = False, 0                                 # звучит исходный звук на равной громкости
         self.sl, self.sl_t, self.sl_fade = None, 0, False               # таймер сна
         self.accent = None
+        self.bat, self.ups = (False, False), []                          # есть ли батарея и работает ли компьютер от неё
         self.load()
         self.watch_accent()
+        self.watch_battery()
         set_lang(self.opt["lang"])
         for k, v in self.par.items():
             self.eng.set(k, v)
@@ -204,7 +206,7 @@ class Service:
         self._dirty.update(what)
         if not self._emit_t:
             self._emit_t = GLib.timeout_add(25, self.emit)
-        if not self._save_t and any(w not in ("devices", "apps", "volume", "mic", "auto", "testch", "undo", "compare", "sleep") for w in what):
+        if not self._save_t and any(w not in ("devices", "apps", "volume", "mic", "auto", "testch", "undo", "compare", "sleep", "save") for w in what):
             self._save_t = GLib.timeout_add(1200, self.save)
 
     def emit(self):
@@ -238,7 +240,7 @@ class Service:
                 "bind": self.bind, "device": {"key": self.devkey, "name": self.dev_name(), "kind": self.kind()}, "version": VERSION, "engine": self.eng.state(), "auto": {"app": self.auto["app"], "scene": self.auto["scene"]} if self.auto else None,
                 "mic": {"device": self.min, "sources": self.sources, "active": self.eng.mic_state() == 2, "test": self.mictest}, "testch": self.testch, "labels": self.labels(),
                 "colors": palettes.resolve(self.opt["palette"], self.opt["colors"], self.accent.get_string("accent-color") if self.accent else "blue"),
-                "undo": [len(self.undos), len(self.redos)], "compare": self.cmp, "sleep": {"left": max(0, round(self.sl["end"] - boot())), "min": self.sl["min"]} if self.sl else None}
+                "undo": [len(self.undos), len(self.redos)], "compare": self.cmp, "save": {"has": self.bat[0], "on": self.bat[0] and self.bat[1] and self.opt["saver"]}, "sleep": {"left": max(0, round(self.sl["end"] - boot())), "min": self.sl["min"]} if self.sl else None}
 
     def watch_accent(self):
         src = Gio.SettingsSchemaSource.get_default()
@@ -247,6 +249,30 @@ class Service:
             self.accent = Gio.Settings.new("org.gnome.desktop.interface")
             self.accent.connect("changed::accent-color", lambda *_: self.opt["palette"] == "system" and self.touch("colors"))
             self.accent.get_string("accent-color")
+
+    def watch_battery(self):
+        """Питание компьютера. Без системной службы питания или без батареи экономии просто нет."""
+        ps = [None, None]
+
+        def look(*_):
+            v = [p and p.get_cached_property(k) for p, k in zip(ps, ("OnBattery", "Type"))]
+            here = ps[1] and ps[1].get_cached_property("IsPresent")
+            new = (bool(v[1] and v[1].unpack() == 2 and here and here.unpack()), bool(v[0] and v[0].unpack()))
+            if new != self.bat:
+                self.bat = new
+                self.touch("save")
+
+        def ready(_s, res, i):
+            try:
+                ps[i] = Gio.DBusProxy.new_for_bus_finish(res)
+            except GLib.Error:
+                return
+            ps[i].connect("g-properties-changed", look)
+            ps[i].connect("notify::g-name-owner", look)
+            self.ups.append(ps[i])
+            look()
+        for i, (p, n) in enumerate((("", ""), ("/devices/DisplayDevice", ".Device"))):
+            Gio.DBusProxy.new_for_bus(Gio.BusType.SYSTEM, Gio.DBusProxyFlags.NONE, None, "org.freedesktop.UPower", "/org/freedesktop/UPower" + p, "org.freedesktop.UPower" + n, None, ready, i)
 
     # ───────── отмена ─────────
     def moment(self, full=False):

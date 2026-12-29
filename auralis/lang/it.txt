@@ -483,3 +483,16 @@ Per chiudere tutto premi «Chiudi del tutto» nel widget o il pulsante in cima a
 Riavvia Auralis dall'icona del programma. Scene e impostazioni restano salvate.
 ##460
 L'avvio automatico si attiva e disattiva in cima alle Impostazioni. Se è spento, il programma funziona solo dopo che lo apri.
+Cancellazione dell'eco
+L'interlocutore non sente se stesso quando parlate dagli altoparlanti. Potete parlare insieme: la vostra voce resta.
+Eco ridotto di {n} dB
+Risparmio batteria
+Il portatile è a batteria: immagine viva, bagliore e movimento sono spenti nella finestra e nel widget
+Senza caricatore immagine viva, bagliore e movimento si spengono da soli nella finestra e nel widget. Il suono non cambia
+Serve quando parlate dagli altoparlanti. È attiva da subito insieme all'elaborazione del microfono.
+Nei primi secondi il programma impara la stanza, poi l'eco sparisce. Se spostate il portatile, si adatta di nuovo.
+Viene tolto il suono che passa da Auralis. Quello dei programmi senza elaborazione resta nel microfono.
+Se il programma di chiamata ha già la cancellazione dell'eco e la voce si interrompe, spegnetene una.
+Senza caricatore immagine viva, bagliore e movimento si spengono da soli nella finestra e nel widget. Collegatelo e tornano.
+Il suono non cambia.
+Si può spegnere nelle Impostazioni, nella parte sull'aspetto. Sui computer senza batteria la voce non c'è.

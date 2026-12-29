@@ -483,3 +483,16 @@ Um alles zu schließen, drücken Sie „Ganz beenden“ im Widget oder den Knopf
 Mit dem Programmsymbol starten Sie Auralis wieder. Szenen und Einstellungen bleiben erhalten.
 ##460
 Den Autostart schalten Sie oben in den Einstellungen ein und aus. Ist er aus, arbeitet das Programm erst, wenn Sie es öffnen.
+Echounterdrückung
+Ihr Gegenüber hört sich nicht selbst, wenn Sie über Lautsprecher sprechen. Sie können gleichzeitig reden: Ihre Stimme bleibt.
+Echo um {n} dB leiser
+Akku schonen
+Der Laptop läuft gerade im Akkubetrieb: Livebild, Leuchten und Bewegung sind im Fenster und im Widget aus
+Ohne Netzteil schalten sich Livebild, Leuchten und Bewegung im Fenster und im Widget von selbst aus. Der Klang bleibt gleich
+Nötig, wenn Sie über Lautsprecher sprechen. Zusammen mit der Mikrofonbearbeitung von Anfang an eingeschaltet.
+In den ersten Sekunden lernt das Programm den Raum kennen, dann verschwindet das Echo. Wenn Sie den Laptop bewegen, passt es sich neu an.
+Entfernt wird der Ton, der durch Auralis läuft. Programme ohne Bearbeitung bleiben im Mikrofon hörbar.
+Hat Ihr Anrufprogramm eine eigene Echounterdrückung und die Stimme setzt aus, schalten Sie eine von beiden aus.
+Ohne Netzteil schalten sich Livebild, Leuchten und Bewegung im Fenster und im Widget von selbst aus. Mit Netzteil kommen sie zurück.
+Der Klang bleibt gleich.
+Ausschalten können Sie das in den Einstellungen beim Aussehen. Auf Computern ohne Akku gibt es diesen Punkt nicht.
