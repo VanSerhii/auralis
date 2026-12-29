@@ -144,8 +144,7 @@ Music keeps playing when you switch scenes.
 
 Turn processing on and a microphone called “Auralis Mic” appears in the system. It works in the browser and in calling and recording apps.
 
-- Noise suppression: fans, hiss, keyboard, street.
-- Silence in pauses: nobody hears the room while you are quiet.
+- Noise suppression: fans, hiss, keyboard, street. Nobody hears the room while you are quiet. One knob controls all of it.
 - Echo cancellation: the other person does not hear themselves when you talk over speakers. It covers sound that goes through Auralis.
 - Voice clarity, softer “s” and “sh”, gain, even voice level.
 - Test: a 5-second recording, then playback before and after processing.

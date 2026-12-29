@@ -344,22 +344,19 @@ sin archivo
 centro
 efectos
 Escenas automáticas
-Más cerca o más lejos del micrófono, se te oye igual.
 Lo más rápido es cambiar de escena con teclas: asígnalas en «Ajustes».
 En programas con su propia supresión de ruido, desactive una de las dos.
 Actívelo y oirán su voz, no la habitación. Funciona en el navegador, en programas de llamadas y donde haya un micrófono.
 Habla, grabando…
 Atajos de teclado
 Listo, las teclas ya funcionan
-Si se te oye mal.
 Si la voz suena poco natural, baja la supresión de ruido al 50-60 %.
 Si cambias el sonido a mano, la escena automática se aparta y no molesta mientras suene ese programa.
 Silenciar el micrófono
-##340
 Suena: antes del procesado
 Suena: después del procesado
+##340
 Teclas para las escenas
-Cuando callas, no se oye la habitación.
 Cuando el programa empieza a sonar, se activa la escena. Unos segundos después del silencio vuelven tus ajustes anteriores.
 Menos retumbe, más claridad.
 Micrófono
@@ -376,10 +373,10 @@ Asignar
 Micrófono real
 Procesado del micrófono
 Abre «Mezclador», busca el programa que suena y elige una escena para él.
-##360
 Aún no hay reglas. Reproduce algo en el programa que quieras y elige la escena con el botón de su fila.
 Conjunto sugerido
 Escena anterior
+##360
 Probar: grabar 5 segundos
 Un programa empieza a sonar y se activa su escena. Se calla y vuelven tus ajustes anteriores.
 Los programas ven el dispositivo «Auralis Mic». Ya está elegido en el sistema; en tu programa de llamadas comprueba que el micrófono esté en «predeterminado».
@@ -395,14 +392,12 @@ Cambiar el modo envolvente
 Escena
 La escena que se activa con este programa
 Escenas que se activan solas
-Silencio en las pausas
-Elimina el ventilador y el siseo, atenúa el teclado y la calle.
-##380
 Elimina silbidos y siseos ásperos.
 Ya está en uso: {w}. Elige otra combinación.
 Más refuerzo
 Menos refuerzo
 Ganancia del micrófono
+##380
 Algunas combinaciones están ocupadas, asígnalas tú
 Voz limpia para llamadas y grabaciones
 Claridad de la voz
@@ -418,12 +413,12 @@ Detener la prueba
 Suena: {name}
 izquierdo
 derecho
-##400
 subwoofer
 lateral izquierdo
 lateral derecho
 trasero izquierdo
 trasero derecho
+##400
 Centrar
 El sonido está desplazado un {n} % a la izquierda
 El sonido está desplazado un {n} % a la derecha
@@ -439,12 +434,12 @@ Ventana grande (Ctrl+M)
 Deshacer el último cambio
 Deshacer el último cambio (Ctrl+Z)
 Arriba
-##420
 Cambio deshecho
 Apagar el temporizador
 Mantener sobre las demás ventanas. Requiere el widget de GNOME activado
 Sonido original
 El botón «antes» iguala el volumen: se oye qué cambia el procesado, no cuánto más fuerte suena.
+##420
 Miniventana (Ctrl+M)
 Miniventana y vuelta
 La miniventana queda en la esquina sobre las demás ventanas. También se abre desde el menú del icono del programa.
@@ -460,12 +455,12 @@ Mientras lo mantiene pulsado suena el original. El volumen es el mismo, así la 
 ¿Desajustó algo? La flecha de arriba o Ctrl+Z lo devuelve paso a paso. Incluso el restablecimiento completo.
 Se borrarán sus escenas, curvas y ajustes de auriculares. Si cambia de idea, justo después aparecerá el botón «Deshacer».
 Colores propios
-##440
 Propia
 Medio
 Escena eliminada
 Temporizador de sueño
 El temporizador de sueño (reloj arriba) baja la música poco a poco y la pausa.
+##440
 Pequeñas comodidades
 Color del sistema
 min
@@ -481,13 +476,12 @@ Inicio automático y cierre completo
 La cruz cierra solo la ventana: el sonido sigue mejorado y el icono queda en el panel.
 Para cerrarlo todo, pulse «Cerrar del todo» en el widget o el botón al principio de Ajustes. La música no se detiene y va directa al dispositivo.
 Vuelva a iniciar Auralis con el icono del programa. Las escenas y los ajustes se conservan.
-##460
 El inicio automático se activa y desactiva al principio de Ajustes. Si está apagado, el programa funciona solo después de abrirlo.
 Cancelación de eco
-La otra persona no se oye a sí misma cuando usted habla por los altavoces. Pueden hablar a la vez: su voz se conserva.
 Eco reducido {n} dB
 Ahorro de batería
 El portátil funciona ahora con batería: la imagen viva, el brillo y el movimiento están apagados en la ventana y el widget
+##460
 Sin el cargador, la imagen viva, el brillo y el movimiento se apagan solos en la ventana y el widget. El sonido no cambia
 Hace falta cuando habla por los altavoces. Está activada desde el principio, junto con el procesamiento del micrófono.
 Los primeros segundos el programa aprende la sala y luego el eco desaparece. Si mueve el portátil, se adapta de nuevo.
@@ -496,3 +490,12 @@ Si el programa de llamadas tiene su propia cancelación de eco y la voz se corta
 Sin el cargador, la imagen viva, el brillo y el movimiento se apagan solos en la ventana y el widget. Conéctelo y volverán.
 El sonido no cambia.
 Se puede apagar en Ajustes, en el apartado de aspecto. En un equipo sin batería esta opción no aparece.
+Qué quitar
+Su voz
+Volumen de la voz
+Quita el ventilador, el siseo y el teclado. Cuando usted calla, la otra persona no oye la habitación.
+La otra persona no se oye a sí misma cuando usted habla por los altavoces.
+Sube o baja siempre lo mismo.
+Se ajusta sola si está más cerca o más lejos del micrófono.
+Con el procesamiento apagado, nada de lo de abajo funciona. Sus ajustes se conservan.
+Para hablar por los altavoces active la cancelación de eco; con auriculares no hace falta.

@@ -88,7 +88,7 @@ static void frame(Mic *m) {
   memcpy(m->dry, x, sizeof x); w = sqrtf(w / FR);
   /* между словами - тише; начало слова не съедается: открываемся быстро, закрываемся через треть секунды */
   if (vad > .45f) m->hold = .35f; else m->hold -= FR / SR;
-  float gt = m->hold > 0 ? 1 : 1 - .97f * G(MIC_GATE), g0 = m->gate; m->gate += (gt - m->gate) * (gt > m->gate ? .7f : .12f);
+  float gt = m->hold > 0 ? 1 : 1 - .456f * G(MIC_NR), g0 = m->gate; m->gate += (gt - m->gate) * (gt > m->gate ? .7f : .12f);
   /* ровная громкость: подстраивается только по речи */
   float lt = m->lev; if (G(MIC_LEV) > .5f) { if (vad > .6f && w > 1e-4f) lt = clampf(.11f / w, .25f, 14); if (m->den.near < .95f && lt > m->lev) lt = m->lev; } else lt = 1;
   float l0 = m->lev; m->lev += (lt - m->lev) * (lt < m->lev ? .06f : .012f); float mg = db2lin(G(MIC_GAIN)), soft = G(MIC_SOFT);

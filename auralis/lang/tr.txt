@@ -344,22 +344,19 @@ dosya seçilmedi
 orta
 efekt
 Otomatik sahneler
-Mikrofona yakın ya da uzak olun, aynı duyulursunuz.
 Sahne değiştirmenin en hızlı yolu tuşlardır: “Ayarlar”dan atayın.
 Kendi gürültü engellemesi olan programlarda ikisinden birini kapatın.
 Açın, karşınızdakiler odayı değil sesinizi duysun. Tarayıcıda, arama programlarında ve mikrofon olan her yerde çalışır.
 Konuşun, kaydediliyor…
 Klavye kısayolları
 Tamam, tuşlar şimdiden çalışıyor
-Sesiniz zor duyuluyorsa.
 Ses doğal gelmiyorsa gürültü engellemeyi %50-60’a indirin.
 Sesi elle değiştirirseniz otomatik sahne geri çekilir ve o program çaldığı sürece karışmaz.
 Mikrofonu sustur
-##340
 Çalıyor: işlemeden önce
 Çalıyor: işlemeden sonra
+##340
 Sahne tuşları
-Siz susunca karşınızdaki odayı duymaz.
 Program çalmaya başlayınca sahne açılır. Sessizlikten birkaç saniye sonra önceki ayar geri gelir.
 Daha az uğultu, daha çok anlaşılırlık.
 Mikrofon
@@ -376,10 +373,10 @@ Ata
 Gerçek mikrofon
 Mikrofon işleme
 “Karıştırıcı”yı açın, çalan programı bulun ve ona bir sahne seçin.
-##360
 Henüz kural yok. İstediğiniz programda bir şey çalın ve satırındaki düğmeyle sahneyi seçin.
 Önerilen takım
 Önceki sahne
+##360
 Dene: 5 saniye kaydet
 Program çalmaya başlayınca sahnesi açılır. Susunca önceki ayar geri gelir.
 Programlar “Auralis Mic” aygıtını görür. Sistemde zaten seçili; görüşme programında mikrofonun “varsayılan” olduğuna bakın.
@@ -395,14 +392,12 @@ Alan kipini değiştir
 Sahne
 Bu programla birlikte açılan sahne
 Kendiliğinden açılan sahneler
-Aralarda sessizlik
-Fan ve hışırtıyı giderir, klavyeyi ve sokağı kısar.
-##380
 Islığı ve keskin tıslamayı giderir.
 Zaten kullanılıyor: {w}. Başka bir birleşim seçin.
 Güçlendirmeyi artır
 Güçlendirmeyi azalt
 Mikrofon kazancı
+##380
 Bazı birleşimler dolu, onları kendiniz atayın
 Görüşme ve kayıt için temiz ses
 Ses netliği
@@ -418,12 +413,12 @@ Denemeyi durdur
 Çalan: {name}
 sol
 sağ
-##400
 subwoofer
 sol yan
 sağ yan
 sol arka
 sağ arka
+##400
 Ortala
 Ses %{n} sola kaymış
 Ses %{n} sağa kaymış
@@ -439,12 +434,12 @@ Büyük pencere (Ctrl+M)
 Son değişikliği geri al
 Son değişikliği geri al (Ctrl+Z)
 Üst
-##420
 Değişiklik geri alındı
 Zamanlayıcıyı kapat
 Diğer pencerelerin üstünde tut. GNOME widget'ı açık olmalı
 Özgün ses
 «Önce» düğmesi ses düzeyini eşitler: sesin ne kadar yükseldiğini değil, işlemenin neyi değiştirdiğini duyarsınız.
+##420
 Mini pencere (Ctrl+M)
 Mini pencere ve geri dönüş
 Mini pencere köşede diğer pencerelerin üstünde kalır. Program simgesinin menüsünden de açılır.
@@ -460,12 +455,12 @@ Basılı tutarken özgün ses duyulur. Ses düzeyi aynıdır, bu yüzden karşı
 Bir ayarı mı bozdunuz? Üstteki geri oku veya Ctrl+Z adım adım eski hâline döndürür. Tam sıfırlama bile geri alınır.
 Sahneleriniz, eğrileriniz ve kulaklık ayarlarınız silinecek. Fikriniz değişirse hemen ardından «Geri al» düğmesi çıkar.
 Kendi renkleriniz
-##440
 Özel
 Orta
 Sahne silindi
 Uyku zamanlayıcısı
 Uyku zamanlayıcısı (üstteki saat) müziği yavaşça kısar ve duraklatır.
+##440
 Kullanışlı küçük şeyler
 Sistem rengi
 dk
@@ -481,13 +476,12 @@ Otomatik başlatma ve tamamen kapatma
 Çarpı yalnızca pencereyi kapatır: ses iyileştirilmeye devam eder, simge panelde kalır.
 Her şeyi kapatmak için widget'taki «Tamamen kapat» düğmesine veya Ayarlar'ın üstündeki düğmeye basın. Müzik durmaz, ses doğrudan aygıta gider.
 Auralis'i program simgesiyle yeniden başlatabilirsiniz. Sahneler ve ayarlar korunur.
-##460
 Otomatik başlatma Ayarlar'ın üstünden açılıp kapatılır. Kapalıyken program ancak siz açtıktan sonra çalışır.
 Yankı giderme
-Hoparlörden konuşurken karşınızdaki kendi sesini duymaz. Aynı anda konuşabilirsiniz: sesiniz korunur.
 Yankı {n} dB azaldı
 Pil tasarrufu
 Dizüstü şu anda pille çalışıyor: canlı görüntü, parıltı ve hareket pencerede ve widget'ta kapalı
+##460
 Şarj takılı değilken canlı görüntü, parıltı ve hareket pencerede ve widget'ta kendiliğinden kapanır. Sesi etkilemez
 Hoparlörden konuşurken gerekir. Mikrofon işlemeyle birlikte baştan açıktır.
 İlk birkaç saniye program odayı tanır, sonra yankı kaybolur. Dizüstünü oynatırsanız yeniden uyum sağlar.
@@ -496,3 +490,12 @@ Arama programının kendi yankı gidermesi varsa ve sesiniz kesiliyorsa ikisinde
 Şarj takılı değilken canlı görüntü, parıltı ve hareket pencerede ve widget'ta kendiliğinden kapanır. Şarjı takınca geri gelir.
 Sesi etkilemez.
 Ayarlar'da görünüm bölümünden kapatabilirsiniz. Pili olmayan bilgisayarda bu seçenek görünmez.
+Giderilecekler
+Sesiniz
+Ses düzeyi
+Fanı, tıslamayı ve klavyeyi giderir. Siz susarken karşınızdaki odayı duymaz.
+Hoparlörden konuşurken karşınızdaki kendi sesini duymaz.
+Her zaman aynı miktarda artırır veya azaltır.
+Mikrofona yaklaştıkça veya uzaklaştıkça kendiliğinden ayarlanır.
+İşleme kapalıyken aşağıdakilerin hiçbiri çalışmaz. Ayarlarınız saklanır.
+Hoparlörden konuşmak için yankı gidermeyi açın; kulaklıkta gerekmez.

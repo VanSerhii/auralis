@@ -344,22 +344,19 @@ aucun fichier
 centre
 effets
 Scènes automatiques
-Près ou loin du micro, on vous entend aussi bien.
 Le plus rapide pour changer de scène, ce sont les touches : définissez-les dans « Réglages ».
 Dans les programmes qui ont leur propre réduction de bruit, désactivez l’une des deux.
 Activez-le et l’on entendra votre voix, pas la pièce. Fonctionne dans le navigateur, les programmes d’appel et partout où il y a un micro.
 Parlez, enregistrement…
 Raccourcis clavier
 C’est fait, les touches fonctionnent déjà
-Si l’on vous entend mal.
 Si la voix manque de naturel, baissez la réduction de bruit à 50-60 %.
 Si vous modifiez le son à la main, la scène automatique s’efface et ne gêne plus tant que ce programme joue.
 Couper le micro
-##340
 Lecture : avant traitement
 Lecture : après traitement
+##340
 Touches des scènes
-Quand vous vous taisez, on n’entend pas la pièce.
 Quand le programme joue, la scène s’active. Quelques secondes après le silence, vos réglages précédents reviennent.
 Moins de grondement, plus d’intelligibilité.
 Micro
@@ -376,10 +373,10 @@ Définir
 Micro réel
 Traitement du micro
 Ouvrez « Mixeur », trouvez le programme qui joue et choisissez-lui une scène.
-##360
 Pas encore de règles. Lancez un son dans le programme voulu et choisissez la scène avec le bouton de sa ligne.
 Jeu proposé
 Scène précédente
+##360
 Tester : enregistrer 5 secondes
 Un programme se met à jouer et sa scène s’active. Il se tait et vos réglages précédents reviennent.
 Les programmes voient un périphérique « Auralis Mic ». Il est déjà choisi dans le système ; dans votre programme d’appel, vérifiez que le micro est « par défaut ».
@@ -395,14 +392,12 @@ Changer le mode d’espace
 Scène
 La scène qui s’active avec ce programme
 Des scènes qui s’activent seules
-Silence dans les pauses
-Supprime le ventilateur et le souffle, atténue le clavier et la rue.
-##380
 Supprime sifflements et chuintements.
 Déjà utilisé : {w}. Choisissez une autre combinaison.
 Plus d’amplification
 Moins d’amplification
 Gain du micro
+##380
 Certaines combinaisons sont prises, définissez-les vous-même
 Une voix nette pour les appels et les enregistrements
 Clarté de la voix
@@ -418,12 +413,12 @@ Arrêter le test
 En lecture : {name}
 gauche
 droite
-##400
 caisson de basses
 latérale gauche
 latérale droite
 arrière gauche
 arrière droite
+##400
 Recentrer
 Le son est décalé de {n} % vers la gauche
 Le son est décalé de {n} % vers la droite
@@ -439,12 +434,12 @@ Grande fenêtre (Ctrl+M)
 Annuler le dernier changement
 Annuler le dernier changement (Ctrl+Z)
 Haut
-##420
 Changement annulé
 Désactiver la minuterie
 Garder au-dessus des autres fenêtres. Le widget GNOME doit être activé
 Son d'origine
 Le bouton « avant » égalise le volume : on entend ce que change le traitement, pas de combien le son est plus fort.
+##420
 Mini-fenêtre (Ctrl+M)
 Mini-fenêtre et retour
 La mini-fenêtre reste dans le coin au-dessus des autres fenêtres. Elle s'ouvre aussi depuis le menu de l'icône.
@@ -460,12 +455,12 @@ Tant que le bouton est enfoncé, vous entendez le son d'origine. Le volume est l
 Un réglage déréglé ? La flèche en haut ou Ctrl+Z le rétablit, étape par étape. Même une réinitialisation complète.
 Vos scènes, courbes et réglages de casque seront supprimés. Un bouton « Annuler » apparaît juste après.
 Vos couleurs
-##440
 Personnalisée
 Milieu
 Scène supprimée
 Minuterie de sommeil
 La minuterie de sommeil (horloge en haut) baisse la musique en douceur et la met en pause.
+##440
 Petits plus pratiques
 Couleur du système
 min
@@ -481,13 +476,12 @@ Démarrage automatique et fermeture complète
 La croix ferme seulement la fenêtre : le son reste amélioré et l'icône reste dans le panneau.
 Pour tout fermer, appuyez sur « Tout quitter » dans le widget ou sur le bouton en haut des Réglages. La musique continue et va directement au périphérique.
 Relancez Auralis avec son icône. Les scènes et les réglages sont conservés.
-##460
 Le démarrage automatique s'active et se désactive en haut des Réglages. S'il est désactivé, l'application ne fonctionne qu'après son ouverture.
 Suppression de l'écho
-Votre interlocuteur ne s'entend pas lui-même quand vous parlez sur haut-parleurs. Vous pouvez parler en même temps : votre voix reste.
 Écho réduit de {n} dB
 Économie de batterie
 L'ordinateur est sur batterie : l'image animée, la lueur et le mouvement sont coupés dans la fenêtre et le widget
+##460
 Sans chargeur, l'image animée, la lueur et le mouvement se coupent d'eux-mêmes dans la fenêtre et le widget. Le son ne change pas
 Utile quand vous parlez sur haut-parleurs. Activée d'emblée avec le traitement du micro.
 Pendant les premières secondes, l'application apprend la pièce, puis l'écho disparaît. Si vous déplacez l'ordinateur, elle se réadapte.
@@ -496,3 +490,12 @@ Si votre application d'appel supprime déjà l'écho et que la voix se coupe, d�
 Sans chargeur, l'image animée, la lueur et le mouvement se coupent d'eux-mêmes dans la fenêtre et le widget. Branchez-le et ils reviennent.
 Le son ne change pas.
 Vous pouvez la désactiver dans les Réglages, rubrique d'apparence. Sans batterie, cette option n'apparaît pas.
+À supprimer
+Votre voix
+Volume de la voix
+Retire le ventilateur, le souffle et le clavier. Quand vous vous taisez, votre interlocuteur n'entend pas la pièce.
+Votre interlocuteur ne s'entend pas lui-même quand vous parlez sur haut-parleurs.
+Augmente ou baisse toujours d'autant.
+S'adapte seule quand vous êtes plus près ou plus loin du micro.
+Tant que le traitement est coupé, rien de ce qui suit n'agit. Vos réglages sont conservés.
+Pour parler sur haut-parleurs, activez la suppression de l'écho ; au casque, elle est inutile.

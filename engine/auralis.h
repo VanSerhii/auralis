@@ -33,7 +33,7 @@ typedef struct { const char *name; float min, max, def; } AuParam;
   X(PITCH_ON,"pitch.on",0,1,0) X(PITCH_ST,"pitch.semi",-12,12,0) \
   X(CONV_ON,"conv.on",0,1,0) X(CONV_MIX,"conv.mix",0,1,1) \
   X(CEIL,"limiter.ceiling",-6,-0.1f,-1) \
-  X(MIC_NR,"mic.nr",0,1,0.85f) X(MIC_GATE,"mic.gate",0,1,0.4f) X(MIC_CLAR,"mic.clar",0,1,0.4f) X(MIC_SOFT,"mic.soft",0,1,0.4f) X(MIC_LEV,"mic.level",0,1,1) X(MIC_GAIN,"mic.gain",-12,24,0) X(MIC_ECHO,"mic.echo",0,1,1)
+  X(MIC_NR,"mic.nr",0,1,0.85f) X(MIC_CLAR,"mic.clar",0,1,0.4f) X(MIC_SOFT,"mic.soft",0,1,0.4f) X(MIC_LEV,"mic.level",0,1,1) X(MIC_GAIN,"mic.gain",-12,24,0) X(MIC_ECHO,"mic.echo",0,1,1)
 
 enum {
 #define X(id,n,a,b,c) P_##id,

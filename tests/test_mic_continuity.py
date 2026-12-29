@@ -9,7 +9,7 @@ m = lambda n, sig, *a: Gio.bus_get_sync(Gio.BusType.SESSION).call_sync(BUS, PATH
 RATE = os.environ.get("MICRATE", "48000"); sh(f"pactl load-module module-null-sink media.class=Audio/Source/Virtual sink_name=alsa_input.mic channel_map=mono rate={RATE}"); sh("pactl set-default-source alsa_input.mic")
 sh("sox -n -r 48000 -c 1 /tmp/t.wav synth 300 sine 440 vol 0.3; sox -n -r 48000 -c 2 /tmp/s.wav synth 300 sine 330 vol 0.1")
 svc = sp.Popen([sys.executable, "-W", "ignore", "-m", "auralis.service"], cwd=ROOT, stderr=open("/tmp/mc.log", "w")); time.sleep(3)
-m("Set", "(a{sd})", {"mic.nr": 0.0, "mic.gate": 0.0, "mic.clar": 0.0, "mic.soft": 0.0, "mic.level": 0.0}); call("option", key="mic_on", value=True); time.sleep(2)
+m("Set", "(a{sd})", {"mic.nr": 0.0, "mic.clar": 0.0, "mic.soft": 0.0, "mic.level": 0.0}); call("option", key="mic_on", value=True); time.sleep(2)
 f = sp.Popen(["pw-cat", "-p", "/tmp/t.wav"]); time.sleep(1); sh("for d in alsa_output.speakers bluez_output.headset auralis; do for c in FL FR FC LFE RL RR SL SR; do pw-link -d pw-cat:output_$c $d:playback_$c; done; done; for c in FL FC MONO; do pw-link pw-cat:output_$c alsa_input.mic:input_MONO; done")
 def rec(src, t=5, lat=50):
     sp.run(f"timeout {t} parec --latency-msec={lat} -d {src} --format=float32le --channels=1 --rate=48000 > /tmp/{src}.raw", shell=True); x = np.fromfile(f"/tmp/{src}.raw", np.float32).astype(float)[36000:]

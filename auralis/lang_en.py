@@ -110,21 +110,21 @@ EN = {
     "моделей наушников": "headphone models", "на паузе": "paused", "накладные": "over-ear", "нет устройства вывода": "no output device", "обработка выключена": "processing off", "ровно": "flat", "см": "cm", "спит": "idle", "стерео": "stereo", "тихо": "quiet", "улучшение включено": "enhancement on", "усиление": "boost", "файл не выбран": "no file", "центр": "centre", "эффектов": "effects",
     # 1.1.0
     'Автосцены': 'Auto scenes',
-    'Ближе вы к микрофону или дальше - слышно одинаково.': 'Close to the microphone or further away, you sound the same.',
+    
     'Быстрее всего менять сцены клавишами: назначьте их в «Настройках».': 'Keys are the fastest way to change scenes: set them in Settings.',
     'В программах со своим шумоподавлением выключите одно из двух.': 'In apps with their own noise suppression, turn one of the two off.',
     'Включите, и собеседники будут слышать голос, а не комнату. Работает в браузере, в программах для звонков и везде, где есть микрофон.': 'Turn it on and people will hear your voice, not your room. Works in the browser, in call apps and anything that uses a microphone.',
     'Говорите, идёт запись…': 'Speak, recording…',
     'Горячие клавиши': 'Keyboard shortcuts',
     'Готово, клавиши уже работают': 'Done, the shortcuts already work',
-    'Если вас плохо слышно.': 'If people can hardly hear you.',
+    
     'Если голос звучит неестественно, убавьте шумоподавление до 50-60 %.': 'If your voice sounds unnatural, lower noise suppression to 50-60 %.',
     'Если поменять звук руками, автосцена уступит и не будет мешать, пока эта программа играет.': 'If you change the sound by hand, the auto scene steps back and stays out of the way while that app plays.',
     'Заглушить микрофон': 'Mute the microphone',
     'Звучит: до обработки': 'Playing: before',
     'Звучит: после обработки': 'Playing: after',
     'Клавиши для сцен': 'Scene shortcuts',
-    'Когда вы молчите, собеседник не слышит комнату.': 'When you are silent, others do not hear the room.',
+    
     'Когда программа заиграет, сцена включится. Через несколько секунд после тишины вернётся прежняя настройка.': 'When the app starts playing, the scene turns on. A few seconds after it goes quiet, your previous settings return.',
     'Меньше гула, больше разборчивости.': 'Less boom, more intelligibility.',
     'Микрофон': 'Microphone',
@@ -159,8 +159,8 @@ EN = {
     'Сцена': 'Scene',
     'Сцена, которая включается вместе с программой': 'The scene that turns on with this app',
     'Сцены, которые включаются сами': 'Scenes that turn on by themselves',
-    'Тишина в паузах': 'Silence in pauses',
-    'Убирает вентилятор и шипение, приглушает клавиатуру и улицу.': 'Removes fan noise and hiss, softens keyboard and street sounds.',
+    
+    
     'Убирает свист и резкое шипение.': 'Removes whistling and harsh hiss.',
     'Уже занято: {w}. Выберите другое сочетание.': 'Already used: {w}. Choose another combination.',
     'Усиление больше': 'Boost up',
@@ -243,7 +243,7 @@ EN = {
     'Снова запустить Auralis можно значком программы. Сцены и настройки сохранятся.': 'Start Auralis again with its app icon. Scenes and settings are kept.',
     'Автозапуск включается и выключается вверху «Настроек». Если он выключен, программа работает только после того, как вы её откроете.': 'Autostart is switched on and off at the top of Settings. When it is off, the app works only after you open it.',
     'Подавление эха': 'Echo cancellation',
-    'Собеседник не слышит сам себя, когда вы говорите через динамики. Можно говорить одновременно: ваш голос остаётся.': 'The other person does not hear themselves when you talk over speakers. You can both speak at once: your voice stays.',
+    
     'Эхо тише на {n} дБ': 'Echo reduced by {n} dB',
     'Экономия от батареи': 'Battery saving',
     'Сейчас ноутбук работает от батареи: живая картина, свечение и движение отключены, в окне и в виджете': 'The laptop is on battery now: the live picture, glow and motion are off in the window and the widget',
@@ -255,4 +255,13 @@ EN = {
     'Без зарядки живая картина, свечение и движение отключаются сами, в окне и в виджете. Подключите зарядку, и они вернутся.': 'Without the charger the live picture, glow and motion turn off by themselves in the window and the widget. Plug it in and they come back.',
     'На звук это не влияет.': 'Sound is not affected.',
     'Выключить можно в «Настройках», раздел «Вид». На компьютере без батареи этого пункта нет.': 'You can turn it off in Settings, under Appearance. A computer without a battery does not show this item.',
+    'Что убрать': 'What to remove',
+    'Ваш голос': 'Your voice',
+    'Громкость голоса': 'Voice volume',
+    'Убирает вентилятор, шипение и клавиатуру. Когда вы молчите, собеседник не слышит комнату.': 'Removes fan noise, hiss and typing. While you are quiet, the other person does not hear the room.',
+    'Собеседник не слышит сам себя, когда вы говорите через динамики.': 'The other person does not hear themselves when you talk over speakers.',
+    'Прибавляет или убавляет всегда одинаково.': 'Always raises or lowers by the same amount.',
+    'Сама подстраивается, если вы ближе к микрофону или дальше.': 'Adjusts by itself as you move closer to the microphone or away from it.',
+    'Пока обработка выключена, всё ниже не работает. Ваши настройки сохранены.': 'While processing is off, nothing below is active. Your settings are kept.',
+    'Для разговора через динамики включите «Подавление эха», в наушниках оно не нужно.': 'Turn on echo cancellation to talk over speakers; with headphones it is not needed.',
 }

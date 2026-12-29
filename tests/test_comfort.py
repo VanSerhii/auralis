@@ -27,7 +27,7 @@ call("option", key="palette", value="system"); a = st()["colors"]; sh("gsettings
 print("Сравнение"); call("scene", id="pure"); setp(boost=6); sh("sox -n -r 48000 -c 2 /tmp/pn.wav synth 120 pinknoise vol 0.25"); pl = sp.Popen(["paplay", "/tmp/pn.wav"]); time.sleep(6); w = rec(2.5); call("compare", on=True); time.sleep(.4); d = rec(2.5); s = st(); call("compare", on=False); setp(power=0); time.sleep(.4); o = rec(2.5); setp(power=1)
 ok("громкость одинаковая", abs(rms(w) - rms(d)) < .7 and s["compare"], f"стало {rms(w):.1f}, было {rms(d):.1f}, без выравнивания {rms(o):.1f} дБ"); call("compare", on=True); setp(power=0); ok("выключение прерывает сравнение", not st()["compare"]); setp(power=1)
 print("Таймер сна"); call("sleep", min=30); ok("запущен", 1795 < st()["sleep"]["left"] <= 1800); call("sleep", min=0); ok("выключен", st()["sleep"] is None)
-call("sleep", min=.2); x = rec(11); q = [rms(x[int(k * 48000):int(k * 48000) + 12000]) for k in (1, 10.3)]; ok("звук стихает", q[1] < q[0] - 3); call("sleep", min=0); time.sleep(1.2); ok("передумали во время затихания: звук вернулся", abs(rms(rec(1.5)) - q[0]) < 1, [round(v, 1) for v in q])
+ref = rms(rec(4)); call("sleep", min=.2); x = rec(11); q = [rms(x[int(k * 48000):int(k * 48000) + 12000]) for k in (1, 10.3)]; ok("звук стихает", q[1] < q[0] - 3); call("sleep", min=0); time.sleep(1.2); now = rms(rec(4)); ok("передумали во время затихания: звук вернулся", abs(now - ref) < 1, f"было {ref:.1f}, стало {now:.1f} дБ")
 MP = '''import subprocess as s,os,signal
 from gi.repository import Gio,GLib
 X="<node><interface name='org.mpris.MediaPlayer2.Player'><method name='Pause'/></interface></node>"

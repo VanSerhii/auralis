@@ -12,7 +12,7 @@ db = lambda v: 20 * np.log10(v + 1e-9); rms = lambda v: np.sqrt(np.mean(v ** 2))
 w = "/tmp/speech.wav"; text = "Hello, this is a test of the microphone. The quick brown fox jumps over the lazy dog. How are you today my friend?"
 sp.run(["espeak-ng", "-s", "150", "-w", w, text], check=True); raw = sp.run(["sox", w, "-r", str(SR), "-c", "1", "-t", "f32", "-", "pad", "4", "2"], capture_output=True).stdout
 s = np.frombuffer(raw, np.float32).astype(float); s *= .08 / rms(s[np.abs(s) > .01]); rng = np.random.default_rng(1); n = rng.standard_normal(len(s)); n = np.convolve(n, np.ones(6) / 6, "same"); n *= .012 / rms(n); t = np.arange(len(s)) / SR; n += .006 * np.sin(2 * np.pi * 50 * t) + .004 * np.sin(2 * np.pi * 150 * t)
-off = dict(nr=0, gate=0, clar=0, soft=0, level=0); D = 480 * 3 + 192; act = np.convolve(np.abs(s), np.ones(4800) / 4800, "same") > .02; q = slice(int(SR * 2.5), int(SR * 3.8))
+off = dict(nr=0, clar=0, soft=0, level=0); D = 480 * 3 + 192; act = np.convolve(np.abs(s), np.ones(4800) / 4800, "same") > .02; q = slice(int(SR * 2.5), int(SR * 3.8))
 y = run(s, **off); ref = s[:-D]; e = rms(y[D:] - ref) / rms(ref); H = np.abs(np.fft.rfft(y[D:])), np.abs(np.fft.rfft(ref)); f = np.fft.rfftfreq(len(ref), 1 / SR); band = (f > 300) & (f < 6000)
 ok("без обработки голос не меняется", abs(db(np.sqrt((H[0][band] ** 2).sum() / (H[1][band] ** 2).sum()))) < .3, f"{db(np.sqrt((H[0][band]**2).sum()/(H[1][band]**2).sum())):+.2f} дБ")
 b = run(s + n, **off); c = run(s + n, **{**off, "nr": 1}); d = run(s + n)

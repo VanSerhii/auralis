@@ -344,22 +344,19 @@ keine Datei gewählt
 Mitte
 Effekte
 Autoszenen
-Näher am Mikrofon oder weiter weg: Man hört Sie gleich gut.
 Am schnellsten wechseln Sie Szenen mit Tasten: Legen Sie sie in den „Einstellungen“ fest.
 In Programmen mit eigener Rauschunterdrückung schalten Sie eine der beiden aus.
 Schalten Sie sie ein, dann hört man Ihre Stimme und nicht das Zimmer. Funktioniert im Browser, in Telefonie-Programmen und überall, wo es ein Mikrofon gibt.
 Sprechen Sie, Aufnahme läuft…
 Tastenkürzel
 Fertig, die Tasten funktionieren schon
-Wenn man Sie schlecht hört.
 Klingt die Stimme unnatürlich, senken Sie die Rauschunterdrückung auf 50-60 %.
 Ändern Sie den Ton von Hand, tritt die Autoszene zurück und stört nicht, solange dieses Programm spielt.
 Mikrofon stummschalten
-##340
 Wiedergabe: vor der Bearbeitung
 Wiedergabe: nach der Bearbeitung
+##340
 Tasten für Szenen
-Wenn Sie schweigen, hört man das Zimmer nicht.
 Spielt das Programm etwas ab, schaltet sich die Szene ein. Einige Sekunden nach der Stille kehrt die vorige Einstellung zurück.
 Weniger Dröhnen, mehr Verständlichkeit.
 Mikrofon
@@ -376,10 +373,10 @@ Festlegen
 Echtes Mikrofon
 Mikrofonbearbeitung
 Öffnen Sie den „Mischer“, suchen Sie das spielende Programm und wählen Sie eine Szene dafür.
-##360
 Noch keine Regeln. Spielen Sie im gewünschten Programm etwas ab und wählen Sie die Szene mit der Taste in seiner Zeile.
 Vorgeschlagener Satz
 Vorige Szene
+##360
 Testen: 5 Sekunden aufnehmen
 Ein Programm spielt, und seine Szene geht an. Es verstummt, und die vorige Einstellung kehrt zurück.
 Programme sehen das Gerät „Auralis Mic“. Im System ist es schon gewählt; prüfen Sie im Anrufprogramm, ob das Mikrofon auf „Standard“ steht.
@@ -395,14 +392,12 @@ Raumklangmodus wechseln
 Szene
 Die Szene, die mit diesem Programm angeht
 Szenen, die von selbst angehen
-Stille in Pausen
-Entfernt Lüfter und Rauschen, dämpft Tastatur und Straße.
-##380
 Entfernt Pfeifen und scharfes Zischen.
 Schon belegt: {w}. Wählen Sie eine andere Kombination.
 Mehr Verstärkung
 Weniger Verstärkung
 Mikrofonverstärkung
+##380
 Einige Kombinationen sind belegt, legen Sie diese selbst fest
 Klare Stimme für Anrufe und Aufnahmen
 Klarheit der Stimme
@@ -418,12 +413,12 @@ Test beenden
 Spielt: {name}
 links
 rechts
-##400
 Subwoofer
 seitlich links
 seitlich rechts
 hinten links
 hinten rechts
+##400
 Zentrieren
 Der Ton ist um {n} % nach links verschoben
 Der Ton ist um {n} % nach rechts verschoben
@@ -439,12 +434,12 @@ Großes Fenster (Strg+M)
 Letzte Änderung zurücknehmen
 Letzte Änderung zurücknehmen (Strg+Z)
 Oben
-##420
 Änderung zurückgenommen
 Timer ausschalten
 Über anderen Fenstern halten. Das GNOME-Widget muss eingeschaltet sein
 Originalklang
 Der Vorher-Knopf gleicht die Lautstärke an: Sie hören, was die Bearbeitung ändert, nicht wie viel lauter es wurde.
+##420
 Mini-Fenster (Strg+M)
 Mini-Fenster und zurück
 Das Mini-Fenster bleibt in der Ecke über anderen Fenstern. Es lässt sich auch über das Menü des Programmsymbols öffnen.
@@ -460,12 +455,12 @@ Solange gedrückt, hören Sie den Originalklang. Die Lautstärke bleibt gleich, 
 Etwas verstellt? Der Pfeil oben oder Strg+Z stellt es Schritt für Schritt wieder her. Sogar das vollständige Zurücksetzen.
 Eigene Szenen, Kurven und Kopfhörer-Einstellungen werden gelöscht. Direkt danach erscheint ein Knopf „Rückgängig“.
 Eigene Farben
-##440
 Eigene
 Mitte
 Szene gelöscht
 Schlaf-Timer
 Der Schlaf-Timer (Uhr oben) blendet die Musik aus und pausiert sie.
+##440
 Praktische Kleinigkeiten
 Systemfarbe
 Min.
@@ -481,13 +476,12 @@ Autostart und vollständiges Beenden
 Das Kreuz schließt nur das Fenster: Der Klang bleibt verbessert, das Symbol bleibt in der Leiste.
 Um alles zu schließen, drücken Sie „Ganz beenden“ im Widget oder den Knopf oben in den Einstellungen. Die Musik läuft weiter, der Ton geht direkt an das Gerät.
 Mit dem Programmsymbol starten Sie Auralis wieder. Szenen und Einstellungen bleiben erhalten.
-##460
 Den Autostart schalten Sie oben in den Einstellungen ein und aus. Ist er aus, arbeitet das Programm erst, wenn Sie es öffnen.
 Echounterdrückung
-Ihr Gegenüber hört sich nicht selbst, wenn Sie über Lautsprecher sprechen. Sie können gleichzeitig reden: Ihre Stimme bleibt.
 Echo um {n} dB leiser
 Akku schonen
 Der Laptop läuft gerade im Akkubetrieb: Livebild, Leuchten und Bewegung sind im Fenster und im Widget aus
+##460
 Ohne Netzteil schalten sich Livebild, Leuchten und Bewegung im Fenster und im Widget von selbst aus. Der Klang bleibt gleich
 Nötig, wenn Sie über Lautsprecher sprechen. Zusammen mit der Mikrofonbearbeitung von Anfang an eingeschaltet.
 In den ersten Sekunden lernt das Programm den Raum kennen, dann verschwindet das Echo. Wenn Sie den Laptop bewegen, passt es sich neu an.
@@ -496,3 +490,12 @@ Hat Ihr Anrufprogramm eine eigene Echounterdrückung und die Stimme setzt aus, s
 Ohne Netzteil schalten sich Livebild, Leuchten und Bewegung im Fenster und im Widget von selbst aus. Mit Netzteil kommen sie zurück.
 Der Klang bleibt gleich.
 Ausschalten können Sie das in den Einstellungen beim Aussehen. Auf Computern ohne Akku gibt es diesen Punkt nicht.
+Was entfernt wird
+Ihre Stimme
+Stimmlautstärke
+Entfernt Lüfter, Rauschen und Tastatur. Wenn Sie schweigen, hört Ihr Gegenüber den Raum nicht.
+Ihr Gegenüber hört sich nicht selbst, wenn Sie über Lautsprecher sprechen.
+Hebt oder senkt immer um denselben Wert.
+Passt sich selbst an, wenn Sie näher am Mikrofon oder weiter weg sind.
+Solange die Bearbeitung aus ist, wirkt nichts darunter. Ihre Einstellungen bleiben erhalten.
+Für Gespräche über Lautsprecher die Echounterdrückung einschalten; mit Kopfhörern ist sie unnötig.

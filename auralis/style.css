@@ -40,3 +40,4 @@ scale.au-vol marks { font-size: 10px; opacity: .5; }
 .au-mini .au-chip { padding: 7px 4px; min-width: 0; }
 .au-sleep > button { padding: 6px 10px; }
 .au-sleep.on > button { background: alpha(var(--accent-bg-color), .22); }
+flowboxchild, flowboxchild:hover, flowboxchild:active { background: none; box-shadow: none; }

@@ -344,22 +344,19 @@ nessun file
 centro
 effetti
 Scene automatiche
-Vicino o lontano dal microfono, ti si sente allo stesso modo.
 Il modo più rapido per cambiare scena sono i tasti: assegnali in «Impostazioni».
 Nei programmi con una propria riduzione del rumore disattiva una delle due.
 Attivalo e sentiranno la tua voce, non la stanza. Funziona nel browser, nei programmi per chiamate e ovunque ci sia un microfono.
 Parla, sto registrando…
 Scorciatoie da tastiera
 Fatto, i tasti funzionano già
-Se ti si sente male.
 Se la voce suona innaturale, riduci la soppressione del rumore al 50-60 %.
 Se cambi l’audio a mano, la scena automatica si fa da parte e non disturba finché quel programma suona.
 Silenzia il microfono
-##340
 In ascolto: prima dell’elaborazione
 In ascolto: dopo l’elaborazione
+##340
 Tasti per le scene
-Quando taci, non si sente la stanza.
 Quando il programma inizia a suonare, la scena si attiva. Pochi secondi dopo il silenzio torna l’impostazione precedente.
 Meno rimbombo, più chiarezza.
 Microfono
@@ -376,10 +373,10 @@ Assegna
 Microfono reale
 Elaborazione del microfono
 Apri il «Mixer», trova il programma che suona e scegli una scena.
-##360
 Ancora nessuna regola. Riproduci qualcosa nel programma che vuoi e scegli la scena con il pulsante nella sua riga.
 Set consigliato
 Scena precedente
+##360
 Prova: registra 5 secondi
 Un programma inizia a suonare e si attiva la sua scena. Tace e torna l’impostazione precedente.
 I programmi vedono il dispositivo «Auralis Mic». È già scelto nel sistema; nel programma per chiamate controlla che il microfono sia su «predefinito».
@@ -395,14 +392,12 @@ Cambia la modalità spaziale
 Scena
 La scena che si attiva con questo programma
 Scene che si attivano da sole
-Silenzio nelle pause
-Elimina ventola e fruscio, attenua tastiera e strada.
-##380
 Elimina fischi e sibili aspri.
 Già in uso: {w}. Scegli un’altra combinazione.
 Più potenziamento
 Meno potenziamento
 Guadagno del microfono
+##380
 Alcune combinazioni sono occupate, assegnale tu
 Voce pulita per chiamate e registrazioni
 Chiarezza della voce
@@ -418,12 +413,12 @@ Ferma la prova
 Suona: {name}
 sinistro
 destro
-##400
 subwoofer
 laterale sinistro
 laterale destro
 posteriore sinistro
 posteriore destro
+##400
 Ricentra
 Il suono è spostato del {n} % a sinistra
 Il suono è spostato del {n} % a destra
@@ -439,12 +434,12 @@ Finestra grande (Ctrl+M)
 Annulla l'ultima modifica
 Annulla l'ultima modifica (Ctrl+Z)
 Alto
-##420
 Modifica annullata
 Disattiva il timer
 Tieni sopra le altre finestre. Serve il widget GNOME attivo
 Suono originale
 Il pulsante «prima» pareggia il volume: si sente cosa cambia l'elaborazione, non quanto è più forte.
+##420
 Mini finestra (Ctrl+M)
 Mini finestra e ritorno
 La mini finestra resta nell'angolo sopra le altre. Si apre anche dal menu dell'icona del programma.
@@ -460,12 +455,12 @@ Finché è premuto si sente il suono originale. Il volume è lo stesso, quindi i
 Hai sbagliato qualcosa? La freccia in alto o Ctrl+Z ripristina passo per passo. Anche il ripristino completo.
 Scene, curve e impostazioni delle cuffie saranno eliminate. Subito dopo comparirà il pulsante «Annulla».
 Colori personali
-##440
 Personale
 Centro
 Scena eliminata
 Timer di spegnimento
 Il timer di spegnimento (orologio in alto) sfuma la musica e la mette in pausa.
+##440
 Piccole comodità
 Colore di sistema
 min
@@ -481,13 +476,12 @@ Avvio automatico e chiusura completa
 La crocetta chiude solo la finestra: il suono resta migliorato e l'icona resta nel pannello.
 Per chiudere tutto premi «Chiudi del tutto» nel widget o il pulsante in cima alle Impostazioni. La musica non si ferma e va diretta al dispositivo.
 Riavvia Auralis dall'icona del programma. Scene e impostazioni restano salvate.
-##460
 L'avvio automatico si attiva e disattiva in cima alle Impostazioni. Se è spento, il programma funziona solo dopo che lo apri.
 Cancellazione dell'eco
-L'interlocutore non sente se stesso quando parlate dagli altoparlanti. Potete parlare insieme: la vostra voce resta.
 Eco ridotto di {n} dB
 Risparmio batteria
 Il portatile è a batteria: immagine viva, bagliore e movimento sono spenti nella finestra e nel widget
+##460
 Senza caricatore immagine viva, bagliore e movimento si spengono da soli nella finestra e nel widget. Il suono non cambia
 Serve quando parlate dagli altoparlanti. È attiva da subito insieme all'elaborazione del microfono.
 Nei primi secondi il programma impara la stanza, poi l'eco sparisce. Se spostate il portatile, si adatta di nuovo.
@@ -496,3 +490,12 @@ Se il programma di chiamata ha già la cancellazione dell'eco e la voce si inter
 Senza caricatore immagine viva, bagliore e movimento si spengono da soli nella finestra e nel widget. Collegatelo e tornano.
 Il suono non cambia.
 Si può spegnere nelle Impostazioni, nella parte sull'aspetto. Sui computer senza batteria la voce non c'è.
+Cosa togliere
+La vostra voce
+Volume della voce
+Toglie ventola, fruscio e tastiera. Quando tacete, l'interlocutore non sente la stanza.
+L'interlocutore non sente se stesso quando parlate dagli altoparlanti.
+Alza o abbassa sempre della stessa quantità.
+Si regola da sola se siete più vicini o più lontani dal microfono.
+Con l'elaborazione spenta, ciò che segue non agisce. Le vostre impostazioni restano salvate.
+Per parlare dagli altoparlanti attivate la cancellazione dell'eco; in cuffia non serve.

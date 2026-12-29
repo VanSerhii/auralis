@@ -702,26 +702,40 @@ class Mic(Page):
         self.tl = lbl("", "au-soft", wrap=True, hexpand=True)
         self.box.append(box(V, 14, box(H, 12, box(V, 2, lbl(tr("Чистый голос для звонков и записи"), "au-h"), self.sub, hexpand=True), self.on), self.scope, self.win.duo(box(H, 14, self.tb, self.tl)), css=["au-card"]))
         self.d = {}
-        g = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, column_spacing=14, row_spacing=14, min_children_per_line=1, max_children_per_line=3, homogeneous=True)
-        for k, art, n, t, lo, hi, df, f in (
-                ("mic.nr", "night", "Шумоподавление", "Убирает вентилятор и шипение, приглушает клавиатуру и улицу.", 0, 1, .85, pc), ("mic.gate", "level", "Тишина в паузах", "Когда вы молчите, собеседник не слышит комнату.", 0, 1, .4, pc),
-                ("mic.clar", "voice", "Чёткость голоса", "Меньше гула, больше разборчивости.", 0, 1, .4, pc), ("mic.soft", "warm", "Мягкие «с» и «ш»", "Убирает свист и резкое шипение.", 0, 1, .4, pc),
-                ("mic.gain", "boost", "Усиление микрофона", "Если вас плохо слышно.", -12, 24, 0, lambda v: f"{v:+.0f} " + tr("дБ") if abs(v) > .4 else "0")):
+        self.offl = lbl(tr("Пока обработка выключена, всё ниже не работает. Ваши настройки сохранены."), "au-soft", wrap=True)
+        self.box.append(self.offl)
+        self.cards = []
+
+        def text(n, t, *mid):
+            return box(V, 5, lbl(tr(n), "heading", wrap=True), *mid, lbl(tr(t), "au-soft", "caption", wrap=True, width_chars=18, max_width_chars=40), hexpand=True, valign=Gtk.Align.CENTER)
+
+        def dial(k, art, n, t, lo, hi, df, f):
             a = D.FxArt(art, h=56)
             d = D.Dial("", lo, hi, df, f, size=84, zero=0 if lo < 0 else None)
             d.update_property([Gtk.AccessibleProperty.LABEL], [tr(n)])
-            d.connect("moved", lambda _d, v, k=k: cl.set(k, v))
+            d.connect("moved", lambda _d, v: cl.set(k, v))
             self.d[k] = (d, a)
-            g.append(box(H, 14, d, box(V, 5, lbl(tr(n), "heading", wrap=True), a, lbl(tr(t), "au-soft", "caption", wrap=True, width_chars=18, max_width_chars=26), hexpand=True, valign=Gtk.Align.CENTER), css=["au-card"]))
-        self.lev = Gtk.Switch(valign=Gtk.Align.CENTER, halign=Gtk.Align.START)
-        self.lev.connect("notify::active", lambda w, _p: self._lock or cl.set("mic.level", w.get_active()))
-        g.append(box(H, 14, self.lev, box(V, 5, lbl(tr("Ровная громкость голоса"), "heading", wrap=True), lbl(tr("Ближе вы к микрофону или дальше - слышно одинаково."), "au-soft", "caption", wrap=True, width_chars=18, max_width_chars=26), hexpand=True, valign=Gtk.Align.CENTER), css=["au-card"]))
-        self.box.append(g)
-        self.ec = Gtk.Switch(valign=Gtk.Align.CENTER)
-        self.ec.update_property([Gtk.AccessibleProperty.LABEL], [tr("Подавление эха")])
-        self.ec.connect("notify::active", lambda w, _p: self._lock or cl.set("mic.echo", w.get_active()))
-        self.ecl = lbl("", "accent", "caption-heading", "numeric", valign=Gtk.Align.CENTER, visible=False)
-        self.box.append(box(H, 14, box(V, 3, lbl(tr("Подавление эха"), "heading", wrap=True), lbl(tr("Собеседник не слышит сам себя, когда вы говорите через динамики. Можно говорить одновременно: ваш голос остаётся."), "au-soft", "caption", wrap=True), hexpand=True, valign=Gtk.Align.CENTER), self.ecl, self.ec, css=["au-card"]))
+            return box(H, 14, d, text(n, t, a), css=["au-card"])
+
+        def flip(k, n, t, *mid):
+            w = Gtk.Switch(valign=Gtk.Align.CENTER)
+            w.update_property([Gtk.AccessibleProperty.LABEL], [tr(n)])
+            w.connect("notify::active", lambda w, _p: self._lock or cl.set(k, w.get_active()))
+            return w, box(H, 14, text(n, t, *mid), w, css=["au-card"])
+
+        def group(t, *cards):
+            g = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, column_spacing=14, row_spacing=14, min_children_per_line=1, max_children_per_line=2, homogeneous=True)
+            for c in cards:
+                g.append(c)
+                self.cards.append(c)
+            self.box.append(head(tr(t)))
+            self.box.append(g)
+        self.ecl = lbl("", "accent", "caption-heading", "numeric", visible=False)
+        self.ec, ec = flip("mic.echo", "Подавление эха", "Собеседник не слышит сам себя, когда вы говорите через динамики.", self.ecl)
+        self.lev, lev = flip("mic.level", "Ровная громкость голоса", "Сама подстраивается, если вы ближе к микрофону или дальше.")
+        group("Что убрать", dial("mic.nr", "night", "Шумоподавление", "Убирает вентилятор, шипение и клавиатуру. Когда вы молчите, собеседник не слышит комнату.", 0, 1, .85, pc), ec)
+        group("Ваш голос", dial("mic.clar", "voice", "Чёткость голоса", "Меньше гула, больше разборчивости.", 0, 1, .4, pc), dial("mic.soft", "warm", "Мягкие «с» и «ш»", "Убирает свист и резкое шипение.", 0, 1, .4, pc))
+        group("Громкость голоса", lev, dial("mic.gain", "boost", "Усиление микрофона", "Прибавляет или убавляет всегда одинаково.", -12, 24, 0, lambda v: f"{v:+.0f} " + tr("дБ") if abs(v) > .4 else "0"))
         self.edb, self.ect = 0, 0
         self.connect("map", lambda *_: self.ect or setattr(self, "ect", GLib.timeout_add(500, self.echo_now)))
         self.connect("unmap", lambda *_: self.ect and (GLib.source_remove(self.ect), setattr(self, "ect", 0)))
@@ -745,8 +759,8 @@ class Mic(Page):
         if keys & {"params", "options"}:
             def f():
                 self.on.set_active(on)
-                self.lev.set_active(self.cl.p("mic.level") > .5)
-                self.ec.set_active(self.cl.p("mic.echo") > .5)
+                self.lev.set_active(on and self.cl.p("mic.level") > .5)
+                self.ec.set_active(on and self.cl.p("mic.echo") > .5)
             self.locked(f)
             for k, (d, a) in self.d.items():
                 if d.v != self.cl.p(k):
@@ -755,6 +769,9 @@ class Mic(Page):
                 a.set((self.cl.p(k) + 12) / 36 if k == "mic.gain" else self.cl.p(k), on and (k == "mic.gain" or self.cl.p(k) > .01))
             self.lev.set_sensitive(on)
             self.ec.set_sensitive(on)
+            self.offl.set_visible(not on)
+            for c in self.cards:
+                c.set_opacity(1 if on else .6)
             self.sub.set_label(tr("Программы видят устройство «Auralis Mic». Оно уже выбрано в системе; в программе для звонков проверьте, что микрофон стоит «по умолчанию».") if on else tr("Включите, и собеседники будут слышать голос, а не комнату. Работает в браузере, в программах для звонков и везде, где есть микрофон."))
         if keys & {"mic", "options"}:
             t = s["mic"]["test"]
@@ -1065,7 +1082,7 @@ HELP = [
     ("Сцены, которые включаются сами", None, None, ["Откройте «Микшер», найдите играющую программу и выберите для неё сцену.", "Когда программа заиграет, сцена включится. Через несколько секунд после тишины вернётся прежняя настройка.", "Если поменять звук руками, автосцена уступит и не будет мешать, пока эта программа играет.", "Быстрее всего менять сцены клавишами: назначьте их в «Настройках»."]),
     ("Удобные мелочи", None, None, ["Сбили настройку? Стрелка назад вверху окна или Ctrl+Z вернёт как было, шаг за шагом. Отменяется даже полный сброс.", "Кнопка «Было» уравнивает громкость: слышно, что меняет обработка, а не насколько стало громче.", "Таймер сна (часы вверху) плавно убавит музыку и поставит её на паузу.", "Мини-окно остаётся в углу поверх других окон. Оно же открывается из меню значка программы."]),
     ("Автозапуск и полное закрытие", None, None, ["Крестик закрывает только окно: звук продолжает улучшаться, значок остаётся в панели.", "Чтобы закрыть всё, нажмите «Закрыть полностью» в виджете или кнопку вверху «Настроек». Музыка не остановится, звук пойдёт на устройство напрямую.", "Снова запустить Auralis можно значком программы. Сцены и настройки сохранятся.", "Автозапуск включается и выключается вверху «Настроек». Если он выключен, программа работает только после того, как вы её откроете."]),
-    ("Микрофон для звонков", "conv", .7, ["На странице «Микрофон» включите обработку. В системе появится «Auralis Mic».", "Нажмите «Проверить», скажите пару фраз и сравните запись до и после.", "Если голос звучит неестественно, убавьте шумоподавление до 50-60 %.", "В программах со своим шумоподавлением выключите одно из двух."]),
+    ("Микрофон для звонков", "conv", .7, ["На странице «Микрофон» включите обработку. В системе появится «Auralis Mic».", "Нажмите «Проверить», скажите пару фраз и сравните запись до и после.", "Если голос звучит неестественно, убавьте шумоподавление до 50-60 %.", "Для разговора через динамики включите «Подавление эха», в наушниках оно не нужно.", "В программах со своим шумоподавлением выключите одно из двух."]),
     ("Подавление эха", None, None, ["Нужно, когда вы говорите через динамики. Включено сразу, вместе с обработкой микрофона.", "Первые несколько секунд программа изучает комнату, потом эхо пропадает. Если передвинуть ноутбук, она подстроится заново.", "Убирается звук, который идёт через Auralis. Звук программ с пометкой «Без обработки» остаётся в микрофоне.", "Если в программе для звонков есть своё подавление эха и голос пропадает, выключите одно из двух."]),
     ("Экономия от батареи", None, None, ["Без зарядки живая картина, свечение и движение отключаются сами, в окне и в виджете. Подключите зарядку, и они вернутся.", "На звук это не влияет.", "Выключить можно в «Настройках», раздел «Вид». На компьютере без батареи этого пункта нет."]),
     ("Если что-то не так", "voice", .6, ["Нет звука: на странице «Микшер» проверьте, выбрано ли нужное устройство.", "Звук странный: выберите сцену «Чистый звук». Если стало хорошо, включайте эффекты по одному.", "Вместе с другой программой улучшения звука он обрабатывается дважды. Оставьте одну.", "Работаете со звуком профессионально? Для сведения выключайте Auralis в настройках."]),

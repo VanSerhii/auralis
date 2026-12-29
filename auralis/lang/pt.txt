@@ -344,22 +344,19 @@ nenhum ficheiro
 centro
 efeitos
 Cenas automáticas
-Mais perto ou mais longe do microfone, ouvem-no da mesma forma.
 O mais rápido é mudar de cena com teclas: defina-as em «Definições».
 Em programas com supressão de ruído própria, desligue uma das duas.
 Ligue e vão ouvir a sua voz, não a sala. Funciona no navegador, em programas de chamadas e onde houver microfone.
 Fale, a gravar…
 Atalhos de teclado
 Pronto, as teclas já funcionam
-Se o ouvem mal.
 Se a voz soar pouco natural, baixe a supressão de ruído para 50-60 %.
 Se mudar o som à mão, a cena automática afasta-se e não incomoda enquanto esse programa tocar.
 Silenciar o microfone
-##340
 A tocar: antes do processamento
 A tocar: depois do processamento
+##340
 Teclas para as cenas
-Quando está calado, não se ouve a sala.
 Quando o programa começa a tocar, a cena liga-se. Alguns segundos após o silêncio, volta o ajuste anterior.
 Menos ressonância, mais clareza.
 Microfone
@@ -376,10 +373,10 @@ Definir
 Microfone real
 Processamento do microfone
 Abra o «Misturador», encontre o programa que está a tocar e escolha uma cena para ele.
-##360
 Ainda não há regras. Ponha algo a tocar no programa desejado e escolha a cena no botão da sua linha.
 Conjunto sugerido
 Cena anterior
+##360
 Testar: gravar 5 segundos
 Um programa começa a tocar e liga-se a sua cena. Cala-se e volta o ajuste anterior.
 Os programas veem o dispositivo «Auralis Mic». Já está escolhido no sistema; no programa de chamadas confirme que o microfone está em «predefinido».
@@ -395,14 +392,12 @@ Mudar o modo de espaço
 Cena
 A cena que se liga com este programa
 Cenas que se ligam sozinhas
-Silêncio nas pausas
-Remove a ventoinha e o chiado, atenua o teclado e a rua.
-##380
 Remove assobios e chiados ásperos.
 Já em uso: {w}. Escolha outra combinação.
 Mais reforço
 Menos reforço
 Ganho do microfone
+##380
 Algumas combinações estão ocupadas, defina-as você
 Voz limpa para chamadas e gravações
 Clareza da voz
@@ -418,12 +413,12 @@ Parar o teste
 A tocar: {name}
 esquerda
 direita
-##400
 subwoofer
 lateral esquerda
 lateral direita
 traseira esquerda
 traseira direita
+##400
 Centrar
 O som está desviado {n} % para a esquerda
 O som está desviado {n} % para a direita
@@ -439,12 +434,12 @@ Janela grande (Ctrl+M)
 Desfazer a última alteração
 Desfazer a última alteração (Ctrl+Z)
 Topo
-##420
 Alteração desfeita
 Desligar o temporizador
 Manter sobre as outras janelas. Requer o widget GNOME ligado
 Som original
 O botão «antes» iguala o volume: ouve-se o que o processamento muda, não quanto ficou mais alto.
+##420
 Mini janela (Ctrl+M)
 Mini janela e voltar
 A mini janela fica no canto sobre as outras janelas. Também abre pelo menu do ícone do programa.
@@ -460,12 +455,12 @@ Enquanto premido, ouve-se o som original. O volume é o mesmo, por isso a compar
 Desajustou algo? A seta no topo ou Ctrl+Z repõe passo a passo. Até a reposição completa.
 As suas cenas, curvas e definições de auscultadores serão apagadas. Logo a seguir aparece o botão «Desfazer».
 Cores próprias
-##440
 Própria
 Meio
 Cena apagada
 Temporizador de sono
 O temporizador de sono (relógio no topo) baixa a música e põe-na em pausa.
+##440
 Pequenas comodidades
 Cor do sistema
 min
@@ -481,13 +476,12 @@ Início automático e encerramento completo
 A cruz fecha só a janela: o som continua melhorado e o ícone fica no painel.
 Para fechar tudo, prima «Fechar tudo» no widget ou o botão no topo das Definições. A música não para e vai direta para o dispositivo.
 Volte a abrir o Auralis pelo ícone do programa. As cenas e definições mantêm-se.
-##460
 O início automático liga-se e desliga-se no topo das Definições. Se estiver desligado, o programa só funciona depois de o abrir.
 Cancelamento de eco
-A outra pessoa não se ouve a si própria quando fala pelos altifalantes. Podem falar ao mesmo tempo: a sua voz mantém-se.
 Eco reduzido em {n} dB
 Poupança de bateria
 O portátil está a usar a bateria: a imagem viva, o brilho e o movimento estão desligados na janela e no widget
+##460
 Sem o carregador, a imagem viva, o brilho e o movimento desligam-se sozinhos na janela e no widget. O som não muda
 É preciso quando fala pelos altifalantes. Está ligado de início, com o processamento do microfone.
 Nos primeiros segundos o programa aprende a sala e depois o eco desaparece. Se mover o portátil, volta a adaptar-se.
@@ -496,3 +490,12 @@ Se o programa de chamadas já tem cancelamento de eco e a voz falha, desligue um
 Sem o carregador, a imagem viva, o brilho e o movimento desligam-se sozinhos na janela e no widget. Ligue-o e voltam.
 O som não muda.
 Pode desligar nas Definições, na parte do aspeto. Num computador sem bateria esta opção não aparece.
+O que retirar
+A sua voz
+Volume da voz
+Retira a ventoinha, o chiado e o teclado. Quando está calado, a outra pessoa não ouve a sala.
+A outra pessoa não se ouve a si própria quando fala pelos altifalantes.
+Aumenta ou reduz sempre o mesmo.
+Ajusta-se sozinho se estiver mais perto ou mais longe do microfone.
+Com o processamento desligado, nada do que está abaixo atua. As suas definições mantêm-se.
+Para falar pelos altifalantes ligue o cancelamento de eco; com auscultadores não é preciso.

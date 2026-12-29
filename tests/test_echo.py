@@ -18,7 +18,7 @@ conv = lambda x, h: np.convolve(x, h)[:len(x)] if len(x) < 2000 else np.fft.irff
 def echo(L, R, gain=.5, dist=0, ppm=0, skew=0, seed=1, base=.02):   # что слышит микрофон; skew - настоящая задержка больше сообщённой, мс
     q = [np.tanh(v * dist * 3) / (dist * 3) if dist else v for v in (L, R)]; e = conv(q[0], room(seed)) + conv(q[1], room(seed + 1)); n = np.arange(len(e)); pos = (n - skew * 48) * (1 + ppm * 1e-6); return np.interp(pos, n, e, left=0) * gain
 def run(mic, L, R, qs=1024, qm=1024, ppm=0, skew=0, jit=30, **p):
-    h = lib.au_new(); [lib.au_set(h, PARAMS["mic." + k][0], v) for k, v in {**dict(nr=0, gate=0, clar=0, soft=0, level=0), **p}.items()]; a = [np.ascontiguousarray(v, np.float32) for v in (mic, L, R)]; o = np.zeros(len(mic), np.float32)
+    h = lib.au_new(); [lib.au_set(h, PARAMS["mic." + k][0], v) for k, v in {**dict(nr=0, clar=0, soft=0, level=0), **p}.items()]; a = [np.ascontiguousarray(v, np.float32) for v in (mic, L, R)]; o = np.zeros(len(mic), np.float32)
     lib.au_echo_offline(h, *[v.ctypes.data_as(FP) for v in a], o.ctypes.data_as(FP), len(mic), qs, qm, ppm, 0, jit); lib.au_free(h); return o.astype(float)
 D = 480 * 3 + 192; N = SR * 20; F = fit(farv, N); act = np.convolve(np.abs(F), np.ones(4800) / 4800, "same") > .02
 def erle(m, y, a, b): s = slice(a * SR, b * SR - D); k = act[s]; return db(rms(m[s][k]) / rms(y[D:][s][k]))
@@ -37,7 +37,7 @@ ok("после разговора эхо не вернулось", erle(E + nn, 
 z = np.zeros(N); a, b = run(nn + noise, z, z), run(nn + noise, z, z, echo=0); ok("колонки молчат: голос не меняется", np.abs(a - b).max() < 1e-6)
 a, b = run(nn + noise, F, F), run(nn + noise, z, z); ok("наушники: звук играет, но в микрофон не попадает", abs(db(rms(a[D:][S]) / rms(b[D:][S]))) < .5 and sim(a[D:][S], b[D:][S]) > .97, f"громкость {db(rms(a[D:][S])/rms(b[D:][S])):+.2f} дБ, похожесть {sim(a[D:][S], b[D:][S]):.3f}")
 m = np.concatenate([E[:SR * 10], echo(F, F, seed=9, gain=.8)[SR * 10:] + noise[SR * 10:]]); y = run(m, F, F); ok("ноутбук передвинули: подстроился", erle(m, y, 13, 20) > 18, f"{erle(m, y, 13, 20):.0f} дБ")
-y = run(E, F, F, nr=.85, gate=.4, clar=.4, soft=.4, level=1); ok("обычные настройки: собеседник себя не слышит", erle(E, y, 6, 20) > 22, f"на {erle(E, y, 6, 20):.0f} дБ"); full = run(E + nn, F, F, nr=.85, gate=.4, clar=.4, soft=.4, level=1); cl = run(nn + noise, z, z, nr=.85, gate=.4, clar=.4, soft=.4, level=1); print("    голос при обычных настройках:", f"{db(rms(full[D:][S][g]) / rms(cl[D:][S][g])):+.1f} дБ, похожесть {sim(full[D:][S], cl[D:][S]):.2f}")
+y = run(E, F, F, nr=.85, clar=.4, soft=.4, level=1); ok("обычные настройки: собеседник себя не слышит", erle(E, y, 6, 20) > 22, f"на {erle(E, y, 6, 20):.0f} дБ"); full = run(E + nn, F, F, nr=.85, clar=.4, soft=.4, level=1); cl = run(nn + noise, z, z, nr=.85, clar=.4, soft=.4, level=1); print("    голос при обычных настройках:", f"{db(rms(full[D:][S][g]) / rms(cl[D:][S][g])):+.1f} дБ, похожесть {sim(full[D:][S], cl[D:][S]):.2f}")
 t0 = time.time(); run(E, F, F); t1 = time.time() - t0; t0 = time.time(); run(E, F, F, echo=0); t2 = time.time() - t0; ok("нагрузка", (t1 - t2) / 20 < .06, f"{(t1 - t2) * 5:.1f} % ядра")
 if "-w" in sys.argv:
     for n, x in (("e_in", E + nn), ("e_out", both), ("e_full", full)): sp.run(["sox", "-t", "f32", "-r", "48000", "-c", "1", "-", f"/tmp/{n}.wav"], input=np.float32(x).tobytes())

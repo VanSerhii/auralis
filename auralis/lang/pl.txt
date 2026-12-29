@@ -344,22 +344,19 @@ nie wybrano pliku
 środek
 efektów
 Autosceny
-Bliżej mikrofonu czy dalej - słychać cię tak samo.
 Najszybciej zmienisz sceny klawiszami: przypisz je w „Ustawieniach”.
 W programach z własnym tłumieniem szumów wyłącz jedno z dwóch.
 Włącz, a rozmówcy usłyszą głos, a nie pokój. Działa w przeglądarce, w programach do rozmów i wszędzie, gdzie jest mikrofon.
 Mów, trwa nagrywanie…
 Skróty klawiszowe
 Gotowe, klawisze już działają
-Jeśli słabo cię słychać.
 Jeśli głos brzmi nienaturalnie, zmniejsz tłumienie szumów do 50-60 %.
 Jeśli zmienisz dźwięk ręcznie, autoscena ustąpi i nie będzie przeszkadzać, dopóki ten program gra.
 Wycisz mikrofon
-##340
 Odtwarzanie: przed obróbką
 Odtwarzanie: po obróbce
+##340
 Klawisze scen
-Gdy milczysz, rozmówca nie słyszy pokoju.
 Gdy program zacznie grać, scena się włączy. Kilka sekund po ciszy wrócą poprzednie ustawienia.
 Mniej dudnienia, więcej zrozumiałości.
 Mikrofon
@@ -376,10 +373,10 @@ Przypisz
 Prawdziwy mikrofon
 Obróbka mikrofonu
 Otwórz „Mikser”, znajdź grający program i wybierz dla niego scenę.
-##360
 Nie ma jeszcze reguł. Włącz muzykę w wybranym programie i wskaż scenę przyciskiem w jego wierszu.
 Proponowany zestaw
 Poprzednia scena
+##360
 Sprawdź: nagraj 5 sekund
 Program zaczyna grać i włącza się jego scena. Milknie i wracają poprzednie ustawienia.
 Programy widzą urządzenie „Auralis Mic”. Jest już wybrane w systemie; w programie do rozmów sprawdź, czy mikrofon jest ustawiony jako „domyślny”.
@@ -395,14 +392,12 @@ Zmień tryb przestrzeni
 Scena
 Scena, która włącza się razem z programem
 Sceny, które włączają się same
-Cisza w pauzach
-Usuwa wentylator i szum, ścisza klawiaturę i ulicę.
-##380
 Usuwa świst i ostre syczenie.
 Już zajęte: {w}. Wybierz inną kombinację.
 Wzmocnienie w górę
 Wzmocnienie w dół
 Wzmocnienie mikrofonu
+##380
 Część kombinacji jest zajęta, ustaw je samodzielnie
 Czysty głos do rozmów i nagrań
 Wyrazistość głosu
@@ -418,12 +413,12 @@ Zatrzymaj sprawdzanie
 Gra: {name}
 lewy
 prawy
-##400
 subwoofer
 lewy boczny
 prawy boczny
 lewy tylny
 prawy tylny
+##400
 Wyrównaj
 Dźwięk przesunięty w lewo o {n} %
 Dźwięk przesunięty w prawo o {n} %
@@ -439,12 +434,12 @@ Duże okno (Ctrl+M)
 Cofnij ostatnią zmianę
 Cofnij ostatnią zmianę (Ctrl+Z)
 Góra
-##420
 Cofnięto zmianę
 Wyłącz timer
 Trzymaj nad innymi oknami. Wymaga włączonego widżetu GNOME
 Oryginalny dźwięk
 Przycisk „przed” wyrównuje głośność: słychać, co zmienia obróbka, a nie o ile jest głośniej.
+##420
 Mini okno (Ctrl+M)
 Mini okno i z powrotem
 Mini okno zostaje w rogu nad innymi oknami. Otwiera się też z menu ikony programu.
@@ -460,12 +455,12 @@ Gdy przycisk jest wciśnięty, słychać oryginał. Głośność jest ta sama, w
 Coś się przestawiło? Strzałka u góry okna lub Ctrl+Z cofa krok po kroku. Nawet pełny reset.
 Twoje sceny, krzywe i ustawienia słuchawek zostaną usunięte. Zaraz po resecie pojawi się przycisk „Cofnij”.
 Własne kolory
-##440
 Własna
 Środek
 Scena usunięta
 Wyłącznik czasowy
 Wyłącznik czasowy (zegar u góry) wycisza muzykę i ją wstrzymuje.
+##440
 Przydatne drobiazgi
 Kolor systemu
 min
@@ -481,13 +476,12 @@ Autostart i pełne zamknięcie
 Krzyżyk zamyka tylko okno: dźwięk nadal jest ulepszany, a ikona zostaje w panelu.
 Aby zamknąć wszystko, naciśnij „Zamknij całkiem” w widżecie lub przycisk u góry Ustawień. Muzyka się nie zatrzyma, dźwięk pójdzie prosto do urządzenia.
 Auralis uruchomisz ponownie ikoną programu. Sceny i ustawienia zostaną zachowane.
-##460
 Autostart włącza się i wyłącza u góry Ustawień. Gdy jest wyłączony, program działa dopiero po otwarciu.
 Tłumienie echa
-Rozmówca nie słyszy samego siebie, gdy rozmawiasz przez głośniki. Możecie mówić jednocześnie: twój głos zostaje.
 Echo cichsze o {n} dB
 Oszczędzanie baterii
 Laptop działa teraz na baterii: żywy obraz, poświata i ruch są wyłączone w oknie i w widżecie
+##460
 Bez ładowarki żywy obraz, poświata i ruch wyłączają się same w oknie i w widżecie. Na dźwięk to nie wpływa
 Potrzebne, gdy rozmawiasz przez głośniki. Włączone od razu razem z obróbką mikrofonu.
 Przez pierwsze sekundy program poznaje pokój, potem echo znika. Po przestawieniu laptopa dostroi się ponownie.
@@ -496,3 +490,12 @@ Jeśli program do rozmów ma własne tłumienie echa i głos zanika, wyłącz je
 Bez ładowarki żywy obraz, poświata i ruch wyłączają się same w oknie i w widżecie. Podłącz ją, a wrócą.
 Na dźwięk to nie wpływa.
 Można to wyłączyć w Ustawieniach, w części o wyglądzie. Na komputerze bez baterii tej pozycji nie ma.
+Co usunąć
+Twój głos
+Głośność głosu
+Usuwa wentylator, szum i klawiaturę. Gdy milczysz, rozmówca nie słyszy pokoju.
+Rozmówca nie słyszy samego siebie, gdy rozmawiasz przez głośniki.
+Zawsze podnosi lub obniża tak samo.
+Sama się dostosowuje, gdy jesteś bliżej mikrofonu lub dalej.
+Gdy obróbka jest wyłączona, nic poniżej nie działa. Twoje ustawienia są zachowane.
+Do rozmowy przez głośniki włącz tłumienie echa; w słuchawkach nie jest potrzebne.
