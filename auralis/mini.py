@@ -18,7 +18,7 @@ class Mini(Live, Adw.ApplicationWindow):
         self.hs = [cl.connect("changed", lambda _c, k: self.sync(k)), cl.connect("failed", lambda _c, m: self.toast(m)), cl.connect("online", lambda _c, on: self.body.set_sensitive(on))]
         self.setup(app, cl)
         self._lock, self.cards = False, {}
-        self.pin = Gtk.ToggleButton(icon_name="auralis-pin-symbolic", css_classes=["flat", "circular"], valign=Gtk.Align.CENTER, tooltip_text=tr("Держать поверх других окон. Нужен включённый виджет GNOME"))
+        self.pin = Gtk.ToggleButton(icon_name="auralis-pin-symbolic", css_classes=["flat", "circular", "image-button"], valign=Gtk.Align.CENTER, tooltip_text=tr("Держать поверх других окон. Нужен включённый виджет GNOME"))
         self.pin.connect("toggled", lambda b: self._lock or cl.option("mini_top", b.get_active()))
         hb = Adw.HeaderBar(show_title=False)
         hb.pack_start(btn("", lambda *_: app.show(False), "flat", "circular", icon="auralis-expand-symbolic", tip=tr("Большое окно (Ctrl+M)"), valign=Gtk.Align.CENTER))

@@ -96,7 +96,7 @@ class Undo(Gtk.Box):
         super().__init__(spacing=2)
         self.b = []
         for cmd, icon, t in (("undo", "auralis-undo-symbolic", tr("Вернуть как было (Ctrl+Z)")), ("redo", "auralis-redo-symbolic", tr("Повторить (Ctrl+Shift+Z)"))):
-            b = Gtk.Button(icon_name=icon, tooltip_text=t, css_classes=["flat", "circular"], valign=Gtk.Align.CENTER, sensitive=False)
+            b = Gtk.Button(icon_name=icon, tooltip_text=t, css_classes=["flat", "circular", "image-button"], valign=Gtk.Align.CENTER, sensitive=False)
             b.update_property([Gtk.AccessibleProperty.LABEL], [t])
             b.connect("clicked", lambda _b, c=cmd: cl.call(c))
             self.b.append(b)
@@ -121,7 +121,9 @@ class Sleep(Gtk.MenuButton):
         c = Gtk.Box(spacing=6, halign=Gtk.Align.CENTER)
         c.append(Gtk.Image(icon_name="auralis-timer-symbolic"))
         c.append(self.text)
-        super().__init__(child=c, tooltip_text=tr("Таймер сна"), css_classes=["flat", "au-pill-menu", "au-sleep"], valign=Gtk.Align.CENTER)
+        super().__init__(child=c, tooltip_text=tr("Таймер сна"), css_classes=["flat", "au-sleep"], valign=Gtk.Align.CENTER)
+        for k in ("image-button", "circular"):                # та же форма, что у соседних кнопок, при любом оформлении системы
+            self.get_first_child().add_css_class(k)
         self.update_property([Gtk.AccessibleProperty.LABEL], [tr("Таймер сна")])
         self.pop = Gtk.Popover()
         self.set_popover(self.pop)
