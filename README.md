@@ -4,7 +4,7 @@
 
 Обрабатывает звук всех программ сразу: объём, эквалайзер, усиление, эффекты, коррекция наушников и чистый микрофон.
 
-[Скачать](https://github.com/VanSerhii/auralis/releases/latest) · [English](README.en.md) · [Что нового](CHANGELOG.md)
+[Скачать](https://github.com/VanSerhii/auralis/releases/latest) · [English](README.en.md) · [Что нового](CHANGELOG.md) · [YouTube](https://www.youtube.com/@VanSerhii)
 
 </div>
 
@@ -261,4 +261,4 @@ make test                       # замеры движка, нужен python3-
 
 ## Лицензия
 
-[GPL-3.0](LICENSE), автор [VanSerhii](https://github.com/VanSerhii). Лицензии всех частей программы: [packaging/copyright](packaging/copyright).
+[GPL-3.0](LICENSE), автор [VanSerhii](https://github.com/VanSerhii), канал на [YouTube](https://www.youtube.com/@VanSerhii). Лицензии всех частей программы: [packaging/copyright](packaging/copyright).

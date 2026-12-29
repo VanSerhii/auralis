@@ -4,7 +4,7 @@
 
 Processes the sound of every app at once: surround, equalizer, boost, effects, headphone correction and a clean microphone.
 
-[Download](https://github.com/VanSerhii/auralis/releases/latest) · [Русский](README.md) · [Changelog](CHANGELOG.md)
+[Download](https://github.com/VanSerhii/auralis/releases/latest) · [Русский](README.md) · [Changelog](CHANGELOG.md) · [YouTube](https://www.youtube.com/@VanSerhii)
 
 </div>
 
@@ -261,4 +261,4 @@ Translations: `auralis/lang_en.py` and `auralis/lang/*.txt`, checked with `pytho
 
 ## Licence
 
-[GPL-3.0](LICENSE), author [VanSerhii](https://github.com/VanSerhii). Licences of all parts: [packaging/copyright](packaging/copyright).
+[GPL-3.0](LICENSE), author [VanSerhii](https://github.com/VanSerhii), [YouTube channel](https://www.youtube.com/@VanSerhii). Licences of all parts: [packaging/copyright](packaging/copyright).
