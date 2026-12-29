@@ -33,7 +33,7 @@ typedef struct { const char *name; float min, max, def; } AuParam;
   X(PITCH_ON,"pitch.on",0,1,0) X(PITCH_ST,"pitch.semi",-12,12,0) \
   X(CONV_ON,"conv.on",0,1,0) X(CONV_MIX,"conv.mix",0,1,1) \
   X(CEIL,"limiter.ceiling",-6,-0.1f,-1) \
-  X(MIC_NR,"mic.nr",0,1,0.85f) X(MIC_GATE,"mic.gate",0,1,0.4f) X(MIC_CLAR,"mic.clar",0,1,0.4f) X(MIC_SOFT,"mic.soft",0,1,0.4f) X(MIC_LEV,"mic.level",0,1,1) X(MIC_GAIN,"mic.gain",-12,24,0)
+  X(MIC_NR,"mic.nr",0,1,0.85f) X(MIC_GATE,"mic.gate",0,1,0.4f) X(MIC_CLAR,"mic.clar",0,1,0.4f) X(MIC_SOFT,"mic.soft",0,1,0.4f) X(MIC_LEV,"mic.level",0,1,1) X(MIC_GAIN,"mic.gain",-12,24,0) X(MIC_ECHO,"mic.echo",0,1,1)
 
 enum {
 #define X(id,n,a,b,c) P_##id,
@@ -45,7 +45,7 @@ enum {
   P_COUNT = P_HP0 + AU_HPF * 4
 };
 
-enum { M_IN_L, M_IN_R, M_OUT_L, M_OUT_R, M_LIMIT, M_LEVEL, M_LUFS, M_NIGHT, M_CPU, M_ACTIVE, M_CH0, M_COUNT = M_CH0 + AU_MAXCH, M_MIC_IN = M_COUNT, M_MIC_OUT, M_MIC_VAD, M_MIC_ON, M_ALL };
+enum { M_IN_L, M_IN_R, M_OUT_L, M_OUT_R, M_LIMIT, M_LEVEL, M_LUFS, M_NIGHT, M_CPU, M_ACTIVE, M_CH0, M_COUNT = M_CH0 + AU_MAXCH, M_MIC_IN = M_COUNT, M_MIC_OUT, M_MIC_VAD, M_MIC_ON, M_MIC_ECHO, M_ALL };
 
 typedef struct Dsp Dsp;
 Dsp  *dsp_new(float rate);
@@ -67,7 +67,10 @@ typedef struct Mic Mic;
 Mic  *mic_new(Dsp *params);
 void  mic_free(Mic *);
 void  mic_dirty(Mic *);
-void  mic_process(Mic *, const float *in, float *out, int n);
+void  mic_process(Mic *, const float *in, const float *far_mid, const float *far_side, float *out, int n);
+int   mic_wants(Mic *);                                   /* нужен ли микрофону звук колонок */
+void  mic_far(Mic *, const float *L, const float *R, int n, int64_t t);   /* t - когда он выйдет из колонок, нс */
+void  mic_sim(Mic *, const float *in, const float *L, const float *R, float *out, int n, int qs, int qm, float ppm, float skew_ms, float jit_us);
 int   mic_start(Mic *, const char *target, const char *desc);
 void  mic_stop(Mic *);
 int   mic_state(Mic *);

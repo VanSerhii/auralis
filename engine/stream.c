@@ -38,6 +38,8 @@ static void play_process(void *u) {
       uint32_t off = SPA_MIN(d->chunk->offset, d->maxsize), sz = SPA_MIN(d->chunk->size, d->maxsize - off); src[c] = SPA_PTROFF(d->data, off, float); n = SPA_MIN(n, sz / 4); }
     for (uint32_t c = 0; c < ob->n_datas; c++) n = SPA_MIN(n, ob->datas[c].maxsize / 4);
     if (n != UINT32_MAX && ob->n_datas >= 2 && ob->datas[0].data && ob->datas[1].data) dsp_process(a->dsp, src, ob->datas[0].data, ob->datas[1].data, n); else n = 0;
+    if (n && mic_wants(a->mic)) { struct pw_time tm = {0}; pw_stream_get_time_n(a->play, &tm, sizeof tm);
+      mic_far(a->mic, ob->datas[0].data, ob->datas[1].data, n, tm.now + (tm.rate.denom ? (int64_t)(tm.delay + (int64_t)tm.buffered) * 1000000000LL * tm.rate.num / tm.rate.denom : 0)); }
     for (uint32_t c = 0; c < ob->n_datas; c++) { ob->datas[c].chunk->offset = 0; ob->datas[c].chunk->stride = 4; ob->datas[c].chunk->size = n * 4; }
     a->frames = n; clock_gettime(CLOCK_MONOTONIC, &t1);
     if (n) dsp_cpu(a->dsp, (float)(((t1.tv_sec - t0.tv_sec) + (t1.tv_nsec - t0.tv_nsec) * 1e-9) * 48000.0 / n));
@@ -138,6 +140,7 @@ int   au_mic_start(Au *a, const char *target, const char *desc) { pw_init(NULL, 
 void  au_mic_stop(Au *a) { mic_stop(a->mic); }
 void  au_mic_info(Au *a, float *o) { mic_info(a->mic, o); }
 int   au_mic_state(Au *a) { return mic_state(a->mic); }
-void  au_mic_offline(Au *a, const float *in, float *out, int n) { for (int o = 0; o < n; o += 256) mic_process(a->mic, in + o, out + o, n - o < 256 ? n - o : 256); }
+void  au_mic_offline(Au *a, const float *in, float *out, int n) { for (int o = 0; o < n; o += 256) mic_process(a->mic, in + o, NULL, NULL, out + o, n - o < 256 ? n - o : 256); }
+void  au_echo_offline(Au *a, const float *in, const float *L, const float *R, float *out, int n, int qs, int qm, float ppm, float skew, float jit) { mic_sim(a->mic, in, L, R, out, n, qs, qm, ppm, skew, jit); }
 int   au_dropouts(Au *a) { return (int)a->xr; }
 const char *au_pw_version(void) { return pw_get_library_version(); }

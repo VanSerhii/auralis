@@ -5,7 +5,7 @@ import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FP, DP = C.POINTER(C.c_float), C.POINTER(C.c_double)
-METERS = ["in_l", "in_r", "out_l", "out_r", "limit", "level", "lufs", "night", "cpu", "active"] + [f"ch{i}" for i in range(8)] + ["mic_in", "mic_out", "mic_vad", "mic_on"]
+METERS = ["in_l", "in_r", "out_l", "out_r", "limit", "level", "lufs", "night", "cpu", "active"] + [f"ch{i}" for i in range(8)] + ["mic_in", "mic_out", "mic_vad", "mic_on", "mic_echo"]
 F10 = [31.25, 62.5, 125, 250, 500, 1000, 2000, 4000, 8000, 16000]
 F31 = [20, 25, 31.5, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150, 4000, 5000,
        6300, 8000, 10000, 12500, 16000, 20000]
@@ -87,9 +87,9 @@ class Engine:
         lib.au_mic_stop(self.h)
 
     def mic_info(self):
-        a = (C.c_float * 8)()
+        a = (C.c_float * 9)()
         lib.au_mic_info(self.h, a)
-        return {"cycles": int(a[0]), "under": int(a[1]), "over": int(a[2]), "quantum": int(a[3]), "lr": round(a[4], 2)}
+        return {"cycles": int(a[0]), "under": int(a[1]), "over": int(a[2]), "quantum": int(a[3]), "lr": round(a[4], 2), "echo_live": int(a[5]), "echo_lead": int(a[6]), "echo_drift": round(a[8], 2)}
 
     def mic_state(self):
         return lib.au_mic_state(self.h)
