@@ -272,7 +272,7 @@ EN = {
     'Bluetooth звучит с задержкой, и второе устройство ждёт его. Поэтому в видео звук может немного отставать от картинки.': 'Bluetooth plays with a delay, and the other device waits for it. So in videos the sound may lag slightly behind the picture.',
     'Bluetooth-наушники': 'Bluetooth headphones',
     '«Подбор звука» играет вашу музыку в двух вариантах, а вы выбираете лучший. Через десять сравнений получается кривая «Мой звук» на странице «Эквалайзер».': 'Sound finder plays your music in two versions and you pick the better one. After ten comparisons you get a “My sound” curve on the Equalizer page.',
-    '«Проверка слуха» подаёт тихие звуки по очереди в каждое ухо. Нужны наушники, тишина и музыка на паузе.': 'The hearing check plays quiet tones to one ear at a time. You need headphones, a quiet room and the music paused.',
+    
     'В «Настройках» включите «Второе устройство» и выберите, куда ещё отправить звук.': 'In Settings turn on “Second device” and choose where else to send the sound.',
     'В «Настройках» нажмите «Сохранить сцену в файл» или щёлкните по сцене в «Студии» правой кнопкой.': 'In Settings choose “Save a scene to a file”, or right-click a scene in the Studio.',
     'В «Студии», в списке устройств и в виджете': 'In the Studio, the device list and the widget',
@@ -286,7 +286,7 @@ EN = {
     'Выключено': 'Off',
     'Выключить можно в «Настройках», раздел «Bluetooth-наушники».': 'You can turn it off in Settings, under Bluetooth headphones.',
     'Голос собеседника тише не станет: программа, которая слушает микрофон, не меняется.': "The other person's voice does not get quieter: the app that listens to the microphone is left alone.",
-    'Гребни': 'Ridges',
+    
     'Громкость во время звонка': 'Volume during a call',
     'Громкость второго': 'Second device volume',
     'Десять сравнений на вашей музыке, и получится своя кривая эквалайзера': 'Ten comparisons on your own music give you your own equalizer curve',
@@ -338,7 +338,7 @@ EN = {
     'Результат проверки удалён': 'The result is deleted',
     'Результат хранится только на вашем компьютере и действует для того устройства, на котором проверяли. Это не медицинский тест.': 'The result stays on your computer only and applies to the device you checked on. This is not a medical test.',
     'Сдвиг второго': 'Second device shift',
-    'Северный свет': 'Northern lights',
+    
     'Сейчас выбрана: {n}': 'Selected now: {n}',
     'Сейчас не подключено': 'Not connected now',
     'Сила поправки': 'Correction amount',
@@ -356,7 +356,7 @@ EN = {
     'Удалить результат проверки': 'Delete the result',
     'Устройства выравниваются по времени сами. Если одно всё же слышно раньше, подвиньте «Сдвиг второго».': 'The devices line up in time by themselves. If one is still heard earlier, move “Second device shift”.',
     'Чем тише играет музыка, тем хуже ухо слышит бас и верх. Auralis возвращает их, глядя на громкость устройства.': 'The quieter the music, the less bass and treble the ear hears. Auralis brings them back, watching the device volume.',
-    'Щёлкните по ней в «Студии», в мини-окне или в виджете, и она сменится: волна, столбики, орбита, гребни, северный свет, искры.': 'Click it in the Studio, the mini window or the widget to switch it: wave, bars, orbit, ridges, northern lights, sparks.',
+    
     'Это не файл сцены Auralis': 'This is not an Auralis scene file',
     'Это устройство сейчас основное, выберите другое': 'This is the main device now, choose another one',
     'заряд {n} %': 'battery {n} %',
@@ -375,17 +375,17 @@ EN = {
     'Кривая появится на странице «Эквалайзер» в группе «Мои». Подобранная раньше заменится.': 'The curve appears on the Equalizer page under “Mine”. An earlier one is replaced.',
     'Мой звук': 'My sound',
     'Наденьте наушники и найдите тихое место. Через колонки проверка не получится.': 'Put on headphones and find a quiet place. The check does not work through speakers.',
-    'Нажмите, как только услышите звук': 'Press as soon as you hear the tone',
+    
     'Найдём звук, который нравится именно вам': "Let's find the sound you like",
     'Не слышу разницы': 'I hear no difference',
     'Она действует только на этом устройстве. Силу можно изменить, а поправку выключить или удалить в «Настройках».': 'It works on this device only. In Settings you can change the amount, turn it off or delete it.',
     'Поправка включена для этого устройства': 'The correction is on for this device',
     'Поправка готова: до +{n} дБ там, где вы слышите хуже': 'Correction ready: up to +{n} dB where you hear less',
-    'Поставьте музыку на паузу, громкость сделайте средней и не меняйте до конца.': 'Pause the music, set a medium volume and do not change it until the end.',
-    'Появится тихий звук. Нажмите «Слышу» или пробел сразу, как заметите его. Это займёт около трёх минут.': 'A quiet tone will appear. Press “I hear it” or the space bar as soon as you notice it. It takes about three minutes.',
+    
+    
     'Проверим, какие частоты вы слышите хуже': "Let's see which frequencies you hear less",
     'Проверить заново': 'Check again',
-    'Рано: звука ещё не было. Ждите, пока услышите': 'Too early: there was no tone yet. Wait until you hear it',
+    
     'Сейчас играет музыка. Поставьте её на паузу и нажмите «Начать».': 'Music is playing. Pause it and press “Start”.',
     'Сейчас ничего не играет. Включите музыку.': 'Nothing is playing. Start some music.',
     'Слышу': 'I hear it',
@@ -396,4 +396,17 @@ EN = {
     'Этот лучше': 'This one is better',
     'звучит': 'playing',
     'слушать': 'listen',
+    '«Проверка слуха» подаёт тихий писк по очереди в каждое ухо, а вы отвечаете «Слышу» или «Не слышу». Спешить не нужно. Нужны наушники, тишина и музыка на паузе.': "The hearing check plays a quiet beep to one ear at a time, and you answer “I hear it” or “I don't”. There is no hurry. You need headphones, a quiet room and the music paused.",
+    'Будет повторяться тихий писк. Отвечайте «Слышу» или «Не слышу», спешить не нужно. Шипение самих наушников не считается.': "A quiet beep will repeat. Answer “I hear it” or “I don't”, there is no hurry. The hiss of the headphones themselves does not count.",
+    'Не слышу': "I don't",
+    'Ноты': 'Notes',
+    'Пианино': 'Piano',
+    'Пластинка': 'Vinyl record',
+    'Поставьте музыку на паузу, громкость убавьте примерно до трети и не меняйте до конца.': 'Pause the music, turn the volume down to about a third and do not change it until the end.',
+    'С клавиатуры: пробел - слышу, стрелка влево - не слышу': "Keyboard: space - I hear it, left arrow - I don't",
+    'Слишком громко: вы слышите даже самый тихий писк. Убавьте громкость и начните снова.': 'Too loud: you hear even the quietest beep. Turn the volume down and start again.',
+    'Слишком тихо: прибавьте громкость, проверьте наушники и начните снова.': 'Too quiet: turn the volume up, check the headphones and start again.',
+    'Слышен ли прерывистый писк?': 'Do you hear the beeping?',
+    'Струны': 'Strings',
+    'Щёлкните по ней в «Студии», в мини-окне или в виджете, и она сменится: волна, столбики, орбита, пианино, струны, пластинка, ноты, искры.': 'Click it in the Studio, the mini window or the widget to switch it: wave, bars, orbit, piano, strings, vinyl record, notes, sparks.',
 }

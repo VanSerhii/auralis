@@ -182,6 +182,8 @@ class Service:
         if d.get("version", 1) < 2:           # до 1.1.3 баланс мог сбиться прокруткой страницы, и заметить это было негде
             self.par["balance"] = self.par["mono"] = 0.0
         self.opt.update({k: v for k, v in d.get("options", {}).items() if k in OPTS and isinstance(v, type(OPTS[k])) and (k != "colors" or palettes.valid(v))})
+        for k in ("visual", "panel_visual"):                  # картины из пробной сборки, которых больше нет
+            self.opt[k] = {"ridge": "strings", "lights": "notes"}.get(self.opt[k], self.opt[k])
         for a in ("user_eq", "user_scenes", "bind", "hpmap", "earmap"):
             if isinstance(d.get(a), dict):
                 setattr(self, a, d[a])

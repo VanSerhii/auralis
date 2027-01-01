@@ -18,11 +18,18 @@
 #define PIf 3.14159265f
 #define MAXW 8192
 
-#define HR 15
+#define NK 72
+#define NBAR 40
+#define NG 48
+#define NN 24
+typedef struct { float slow, lit, held, f; int on; } Key;                                 /* клавиша: нажата ли и как светится */
+typedef struct { int key; float y, len, f; int grow, live; } Bar;                          /* полоска над клавишей */
+typedef struct { float a, slow, ph; } Str;
+typedef struct { float x; int pos, kind; float lit, b, e; } Note;
 #define SP 130
 typedef struct { float x, y, vx, vy, life, span, r, c; } Spark;
 typedef struct { float lay[3][NW], idle, ker[NW][34]; int k0[NW], kn[NW]; float *mem; size_t cap;
-  float hist[HR + 1][NW], ph, dt; Spark sp[SP]; unsigned rnd; uint8_t *mix; size_t mcap; } Vis;
+  float dt; Spark sp[SP]; unsigned rnd; Key key[NK]; Bar bar[NBAR]; int kn_, began; Str str[6]; float gro[NG], spin, run; Note note[NN]; float nslow[NB], bslow, loud; uint8_t *mix; size_t mcap; } Vis;
 typedef struct { float w, h, clear, scale, t, bass; int pw, ph, dark; float c[3][3], fg[3]; } Pic;      /* c - три цвета палитры */
 
 static inline float cl01(float x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
@@ -158,8 +165,6 @@ FAST static void row8(uint32_t *restrict o, const float *restrict q, const float
 FAST static float peak4(const float *restrict q, int n) { float m = 0; for (int i = 0; i < n; i++) m = q[i] > m ? q[i] : m; return m; }
 static void line8(uint8_t *out, const float *q, int y, int W) { float d[8]; if (peak4(q, W * 4) < .0005f) { memset(out, 0, W * 4); return; } for (int x = 0; x < 8; x++) d[x] = ((x * 5 + y * 3) & 7) / 8.f + .06f; row8((uint32_t *)out, q, d, W); }
 static void store(const float *m, int W, int H, uint8_t *out, int stride) { for (int y = 0; y < H; y++) line8(out + (size_t)y * stride, m + 4 * (size_t)y * W, y, W); }
-FAST static void wide4(float *restrict o, const float *restrict a, float k, int n) { for (int x = 0; x < n; x++) { float f = (x + .5f) * k; int i = (int)f; f -= i; const float *q = a + 4 * i; for (int j = 0; j < 4; j++) o[4 * x + j] = q[j] + (q[4 + j] - q[j]) * f; } }
-FAST static void mix4(float *restrict o, const float *restrict a, const float *restrict b, float f, int n) { for (int i = 0; i < n; i++) o[i] = a[i] + (b[i] - a[i]) * f; }
 /* ───────── столбики и орбита ───────── */
 static inline float w_(const Pic *p, float clear) { return p->clear > 0 && p->w > p->clear * 2.2f ? p->w - clear : p->w; }
 typedef struct { float *a; int w, h; } Buf;                                                                    /* RGBA с умноженной прозрачностью */
@@ -196,40 +201,109 @@ void au_orbit(Vis *v, const Pic *p, const float *bands, uint8_t *out, int stride
   store(m, W, H, out, stride);
 }
 
-/* ───────── гребни, северный свет, искры ───────── */
+/* ───────── клавиши, струны, пластинка, ноты, искры ───────── */
 static float curve(const float *a, float u, float *k) { /* гладкая кривая по NW точкам; k - наклон */
   float x = cl01(u) * (NW - 1); int i = (int)x; if (i > NW - 2) i = NW - 2; x -= i; float p0 = a[i ? i - 1 : 0], p1 = a[i], p2 = a[i + 1], p3 = a[i + 2 < NW ? i + 2 : NW - 1], x2 = x * x, x3 = x2 * x;
   *k = ((-1 + 2 * x - x2) * p0 + (-4 * x + 3 * x2) * p1 + (1 + 2 * x - 3 * x2) * p2 + x2 * p3) / 2 * (NW - 1); return ((1 - 3 * x + 3 * x2 - x3) * p0 + (4 - 6 * x2 + 3 * x3) * p1 + (1 + 3 * x + 3 * x2 - 3 * x3) * p2 + x3 * p3) / 6;
 }
-/* Гребни: звук последних секунд уходит вдаль ряд за рядом. Ближний ряд закрывает дальние, поэтому рисуем от ближнего и помним, что уже закрыто. */
-void au_ridge(Vis *v, const Pic *p, uint8_t *out, int stride) {
-  int W = p->pw, H = p->ph, small = p->clear > 0 && p->w < 420; float s = p->scale, h = p->h, span = w_(p, p->clear + 18), base = h * .84f, deep = h * (small ? .30f : .46f), amp = h * (small ? .32f : .44f), *m = need(v, (size_t)W * H * 4 + W + 16), *hz = m + (size_t)W * H * 4; memset(m, 0, (size_t)W * H * 16);
-  v->ph += v->dt / .15f; while (v->ph >= 1) { v->ph -= 1; memmove(v->hist[1], v->hist[0], sizeof v->hist[0] * HR); memcpy(v->hist[0], v->lay[0], sizeof v->hist[0]); }
-  for (int i = 0; i < NW; i++) v->hist[0][i] += (v->lay[0][i] - v->hist[0][i]) * .3f;
-  for (int x = 0; x < W; x++) hz[x] = 1e9f;
-  for (int r = 0; r < HR; r++) {
-    float z = (r + v->ph) / HR, sx = (1 - .34f * z) * .96f, yb = base - deep * (1 - (1 - z) * (1 - z) * .75f - .25f * (1 - z)), A = amp * (1 - .45f * z), al = (1 - z) * (r ? 1 : .35f + .65f * v->ph) * (p->dark ? 1 : .95f); al = powf(al, .7f);
-    for (int x = 0; x < W; x++) { float X = (x + .5f) / s, u = (X - span * .5f) / (span * sx) + .5f; if (u < 0 || u > 1) continue;
-      float e = sinf(PIf * cl01(u)), k, q = curve(v->hist[r], u, &k), ed = powf(e, .7f), y = yb - A * q * ed, sl = A * k * ed / (span * sx), g = sqrtf(1 + sl * sl), hw = (r ? .8f : 1.15f) * g, c[3]; pal3(p, u, c);
-      float la = al * minf(1, e * 3.2f); int a = (int)maxf(0, floorf((y - hw) * s - 1)), b = (int)minf(H, ceilf((y + hw) * s + 1));
-      for (int Y = a; Y < b; Y++) { float d = (Y + .5f) / s, cv = cl01((hw - fabsf(d - y)) * s / g + .5f) * cl01((hz[x] - d) * s + .5f); if (cv > 0) { float *o = m + 4 * ((size_t)Y * W + x), t = cv * la * (1 - o[3]); for (int j = 0; j < 3; j++) o[j] += c[j] * t; o[3] += t; } }
-      float end = minf(hz[x], minf(yb + 3, y + 46)), f0 = .20f * la; for (int Y = (int)maxf(0, (y + hw) * s); Y < H && Y < end * s; Y++) { float d = ((Y + .5f) / s - y) / 46, t = f0 * maxf(0, 1 - d); float *o = m + 4 * ((size_t)Y * W + x); t *= 1 - o[3]; for (int j = 0; j < 3; j++) o[j] += c[j] * t; o[3] += t; }
-      hz[x] = minf(hz[x], y - hw * .5f); } }
-  store(m, W, H, out, stride);
+static float rnd(Vis *v) { if (!v->rnd) v->rnd = 9; v->rnd = v->rnd * 1664525u + 1013904223u; return (v->rnd >> 8) / 16777216.f; }
+static int small_(const Pic *p) { return p->clear > 0 && p->w < 420; }
+/* где картине можно быть по высоте: в «Студии» сверху название, снизу громкость; в мини-окне сверху название */
+static void zone(const Pic *p, float *a, float *b) { *a = p->h * (small_(p) ? .40f : p->clear > 0 ? .31f : .06f); *b = p->h * (small_(p) ? .97f : p->clear > 0 ? .81f : .94f); }
+static Buf blank(Vis *v, const Pic *p) { size_t n = (size_t)p->pw * p->ph * 4; float *m = need(v, n + 16); memset(m, 0, n * 4); return (Buf){m, p->pw, p->ph}; }
+/* прямоугольник со скруглением, прозрачность меняется сверху вниз от a0 к a1 */
+static void slab(Buf *B, float s, float x0, float y0, float x1, float y1, float r, const float *c, float a0, float a1) {
+  int a = (int)maxf(0, x0 * s - 1), b = (int)minf(B->w, x1 * s + 2), u = (int)maxf(0, y0 * s - 1), v = (int)minf(B->h, y1 * s + 2); if (y1 <= y0 || x1 <= x0) return; r = minf(r, minf(x1 - x0, y1 - y0) / 2); float cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, hx = (x1 - x0) / 2 - r, hy = (y1 - y0) / 2 - r;
+  for (int y = u; y < v; y++) { float Y = (y + .5f) / s, al = a0 + (a1 - a0) * cl01((Y - y0) / (y1 - y0)), dy = maxf(0, fabsf(Y - cy) - hy); if (al <= 0) continue; float *o = B->a + 4 * ((size_t)y * B->w + a);
+    for (int x = a; x < b; x++, o += 4) { float dx = maxf(0, fabsf((x + .5f) / s - cx) - hx), k = dy == 0 ? cl01((r - dx) * s + .5f) : dx == 0 ? cl01((r - dy) * s + .5f) : cl01((r - sqrtf(dx * dx + dy * dy)) * s + .5f); if (k > 0) dot(o, c, k * al); } }
 }
-/* Северный свет: мягкие занавеси. Размытому подробности не нужны, поэтому считаем на сетке в 2 точки и растягиваем. */
-void au_lights(Vis *v, const Pic *p, uint8_t *out, int stride) {
-  const float G = 3; int W = p->pw, H = p->ph, gw = (int)(p->w / G) + 3, gh = (int)(p->h / G) + 3; float s = p->scale, h = p->h, t = p->t, span = w_(p, p->clear * .8f), lift = p->clear > 0 && p->w > 420 ? .09f : 0, *g = need(v, (size_t)gw * gh * 4 + (size_t)W * 12 + 64), *up[2], *ln; memset(g, 0, (size_t)gw * gh * 16); up[0] = g + (size_t)gw * gh * 4; up[1] = up[0] + 4 * W; ln = up[1] + 4 * W;
-  for (int l = 2; l >= 0; l--) { const float *b = v->lay[l]; float sp = .5f + .22f * l, k0 = 5.2f - l * 1.1f;
-    for (int x = 0; x < gw; x++) { float u = x * G / span, k, edge = u < 1 ? minf(1, sinf(PIf * cl01(u)) * 2.2f) : 0; edge = edge * edge * (3 - 2 * edge); if (edge <= 0) continue;
-      float q = curve(b, u, &k), fold = .5f + .5f * sinf(u * k0 * 4.1f + t * sp + 2.2f * sinf(u * k0 + t * .31f * sp + l * 2)); q = minf(1, q * 1.25f); fold = .38f + .62f * fold;
-      float ray = .84f + .16f * sinf(u * 71 + t * 1.7f * sp + l * 4) * sinf(u * 27 - t * .9f), y0 = h * (.84f - lift - .09f * l) + h * .05f * sinf(u * k0 + t * .37f * sp + l * 1.7f), len = h * (.24f + (.66f - lift) * q) * (.75f + .25f * fold), A = (.34f + .66f * q) * fold * ray * edge * (l ? .74f - .10f * l : .98f) * (p->dark ? 1 : .92f), c0[3], c1[3];
-      pal3(p, .18f + .62f * u + .10f * l, c0); pal3(p, l == 1 ? 1 - .5f * u : .55f * u, c1);
-      for (int y = (int)maxf(0, (y0 - len) / G); y < gh; y++) { float d = (y0 - y * G) / len; if (d > 1) continue; float f = d < 0 ? 1 + d * 9 : (1 - d) * (1 - .55f * d); if (f <= 0) break; f = minf(1, f * A); float c[3], w = cl01(d * 1.35f); for (int j = 0; j < 3; j++) c[j] = c0[j] + (c1[j] - c0[j]) * w; dot(g + 4 * (y * gw + x), c, f); } } }
-  int at = -9; for (int Y = 0; Y < H; Y++) { float fy = (Y + .5f) / s / G; int y = (int)fy; fy -= y; if (y != at) { if (y == at + 1) { float *z = up[0]; up[0] = up[1]; up[1] = z; } else wide4(up[0], g + 4 * (size_t)y * gw, 1 / (s * G), W); wide4(up[1], g + 4 * (size_t)(y + 1) * gw, 1 / (s * G), W); at = y; }
-    mix4(ln, up[0], up[1], fy, W * 4); line8(out + (size_t)Y * stride, ln, Y, W); }
+static void halo(Buf *B, float s, float X, float Y, float rx, float ry, const float *c, float al) {
+  int x0 = (int)maxf(0, (X - rx) * s), x1 = (int)minf(B->w, (X + rx) * s + 1), y0 = (int)maxf(0, (Y - ry) * s), y1 = (int)minf(B->h, (Y + ry) * s + 1);
+  for (int y = y0; y < y1; y++) for (int x = x0; x < x1; x++) { float dx = ((x + .5f) / s - X) / rx, dy = ((y + .5f) / s - Y) / ry, d = 1 - dx * dx - dy * dy; if (d > 0) dot(B->a + 4 * ((size_t)y * B->w + x), c, al * d * d); }
 }
-static float rnd(Vis *v) { v->rnd = v->rnd * 1664525u + 1013904223u; return (v->rnd >> 8) / 16777216.f; }
+/* Какие ноты слышны: клавиша нажимается, когда её частота выделяется среди соседних и набирает силу, и отпускается, когда стихает. */
+static void play(Vis *v, const Pic *p, const float *bands, int n) {
+  float dt = minf(.05f, v->dt), b[NK]; if (v->kn_ != n) { v->kn_ = n; memset(v->key, 0, sizeof v->key); memset(v->bar, 0, sizeof v->bar); }
+  for (int i = 0; i < n; i++) { float x = (.06f + .80f * i / n) * (NB - 1); int j = (int)x; x -= j; b[i] = bands[j] + (bands[j + 1] - bands[j]) * x; }
+  for (int i = 0; i < n; i++) { Key *k = &v->key[i]; float near = 0; for (int j = -3; j <= 3; j++) if (j && i + j >= 0 && i + j < n) near = maxf(near, v->key[i + j].on ? 1 : 0);
+    int top = i && i < n - 1 && b[i] >= b[i - 1] && b[i] >= b[i + 1]; k->held += dt;
+    if (!k->on) { if (k->held > .09f && !near && ((top && b[i] > .10f && b[i] > k->slow * 1.05f + .015f) || (v->idle > .7f && rnd(v) < dt * .9f / n * 2))) { k->on = 1; k->held = 0; k->f = maxf(.35f, minf(1, .45f + b[i])); 
+        int q = 0; for (int j = 1; j < NBAR; j++) if (!v->bar[j].live || (v->bar[q].live && v->bar[j].y > v->bar[q].y)) q = j; v->bar[q] = (Bar){i, 0, 0, k->f, 1, 1}; } }
+    else if (k->held > (v->idle > .7f ? .45f : .11f) && (b[i] < k->slow * .98f || k->held > .9f)) { k->on = 0; k->held = 0; for (int j = 0; j < NBAR; j++) if (v->bar[j].key == i) v->bar[j].grow = 0; }
+    k->slow += (b[i] - k->slow) * (1 - expf(-dt * 5)); k->lit += ((k->on ? k->f : 0) - k->lit) * (1 - expf(-dt * (k->on ? 40 : 7))); }
+  for (int j = 0; j < NBAR; j++) { Bar *q = &v->bar[j]; if (!q->live) continue; float d = dt * .30f; if (q->grow) q->len += d; else q->y += d; if (q->y > 1.1f) q->live = 0; }
+  (void)p;
+}
+static int black(int i) { i %= 12; return i == 1 || i == 3 || i == 6 || i == 8 || i == 10; }
+/* Клавиши: звучащие ноты нажимают клавиши, и над ними поднимаются полоски длиной с ноту. */
+void au_keys(Vis *v, const Pic *p, const float *bands, uint8_t *out, int stride) {
+  float s = p->scale, span = w_(p, p->clear + 16), top, bot, x0 = p->clear > 0 ? (small_(p) ? 12 : 22) : 14, L = (p->clear > 0 ? span : p->w - 14) - x0; zone(p, &top, &bot); Buf B = blank(v, p);
+  int oct = (int)(L / 7 / (small_(p) ? 15 : 24) + .5f); oct = oct < 2 ? 2 : oct > 5 ? 5 : oct; int n = oct * 12; float ww = L / (oct * 7), kh = minf((bot - top) * .36f, ww * 3.6f), yk = bot - kh, H = yk - top, dk[3] = {.03f, .05f, .07f}, lt[3] = {1, 1, 1}, c[3];
+  play(v, p, bands, n);
+  float cx[NK], hw[NK]; for (int i = 0, w = 0; i < n; i++) { if (black(i)) { cx[i] = x0 + w * ww; hw[i] = ww * .29f; } else { cx[i] = x0 + (w + .5f) * ww; hw[i] = ww * .5f - .7f; w++; } }
+  for (int j = 0; j < NBAR; j++) { Bar *q = &v->bar[j]; if (!q->live || q->key >= n) continue; int i = q->key; float yb = yk - q->y * H, yt = yb - maxf(q->len * H, ww * .5f), f = cl01((yt - (yk - H)) / (H * .45f) + .25f) * q->f, w = black(i) ? hw[i] : hw[i] * .62f; if (yb < yk - H) continue; pal3(p, (i + .5f) / n, c);
+    halo(&B, s, cx[i], (yt + yb) / 2, w + 11, (yb - yt) / 2 + 13, c, .30f * f); slab(&B, s, cx[i] - w, yt, cx[i] + w, yb, 4, c, .55f * f, .95f * f); }
+  for (int i = 0; i < n; i++) if (v->key[i].lit > .02f) { pal3(p, (i + .5f) / n, c); halo(&B, s, cx[i], yk, ww * 1.5f, H * .30f, c, .34f * v->key[i].lit); }
+  for (int pass = 0; pass < 2; pass++) for (int i = 0; i < n; i++) { if (black(i) != pass) continue; float l = v->key[i].lit, e = pass ? yk + kh * .60f : bot, dn = l * (pass ? 1.5f : 2); pal3(p, (i + .5f) / n, c);
+    if (pass) { slab(&B, s, cx[i] - hw[i] - .8f, yk, cx[i] + hw[i] + .8f, e + dn + .8f, 2.5f, dk, p->dark ? 1 : .9f, p->dark ? 1 : .9f); slab(&B, s, cx[i] - hw[i], yk, cx[i] + hw[i], e + dn, 2, c, .10f + .9f * l, .22f + .75f * l); }
+    else { if (!p->dark) slab(&B, s, cx[i] - hw[i] - .7f, yk, cx[i] + hw[i] + .7f, e + .8f, 3.5f, dk, .16f, .30f); slab(&B, s, cx[i] - hw[i], yk, cx[i] + hw[i], e, 3, lt, p->dark ? .62f : .90f, p->dark ? .86f : 1); slab(&B, s, cx[i] - hw[i], yk, cx[i] + hw[i], e, 3, c, .10f + .80f * l, .04f + .90f * l); if (!p->dark) slab(&B, s, cx[i] - hw[i], e - 2, cx[i] + hw[i], e, 2, dk, .10f, .22f); } }
+  pal3(p, .5f, c); for (int x = 0; x < B.w; x++) { float u = ((x + .5f) / s - x0) / L; if (u < 0 || u > 1) continue; pal3(p, u, c); for (int y = (int)((yk - 1.5f) * s); y < yk * s; y++) if (y >= 0 && y < B.h) dot(B.a + 4 * ((size_t)y * B.w + x), c, .9f); }
+  store(B.a, B.w, B.h, out, stride);
+}
+/* Струны: каждая дрожит от своей части звука, от баса к верхам. Размытая струна - это плотность, с которой она бывает в каждой точке. */
+void au_strings(Vis *v, const Pic *p, const float *bands, uint8_t *out, int stride) {
+  float s = p->scale, top, bot, x0 = 0, L = p->clear > 0 ? w_(p, p->clear + 6) : p->w, dt = minf(.05f, v->dt), c[3]; zone(p, &top, &bot); Buf B = blank(v, p); float gap = (bot - top) / 6.4f;
+  for (int k = 1; k < 20; k++) { float x = x0 + L * (1 - powf(2, -k / 12.f)) * 1.35f; if (x > L - 8) break; slab(&B, s, x - .6f, top + gap * .25f, x + .6f, bot - gap * .25f, .5f, p->fg, .10f, .10f);      /* лады и метки грифа */
+    if (k == 3 || k == 5 || k == 7 || k == 9 || k == 15) { float q = x - L * .5f * (powf(2, -(k - 1) / 12.f) - powf(2, -k / 12.f)) * 1.35f; halo(&B, s, q, (top + bot) / 2, 6, 6, p->fg, .28f); } }
+  for (int i = 0; i < 6; i++) { float a = 0; int j0 = 3 + i * 13, j1 = j0 + 15; for (int j = j0; j < j1 && j < NB; j++) a = maxf(a, bands[j]); Str *q = &v->str[i];
+    float hit = a - q->slow; q->slow += (a - q->slow) * (1 - expf(-dt * 6)); float to = maxf(minf(1, powf(a, 1.1f) * .80f + maxf(0, hit) * 3.4f), v->idle * (.10f + .07f * sinf(p->t * .7f + i * 1.3f))); q->a += (to - q->a) * (1 - expf(-dt * (to > q->a ? 30 : 3.2f))); q->ph += dt * (7 + i * 1.7f);
+    float y0 = top + gap * (.7f + i), A = q->a * gap * .95f, th = 2.5f - i * .26f; int X1 = (int)minf(B.w, L * s);
+    for (int x = 0; x < X1; x++) { float u = (x + .5f) / s / L, e = sinf(PIf * u), m2 = sinf(2 * PIf * u), m3 = sinf(3 * PIf * u), w1 = .72f + .1f * sinf(q->ph * .21f + i), E = A * fabsf(w1 * e) + A * .30f * fabsf(m2) + A * .12f * fabsf(m3), Y = A * (w1 * e * sinf(q->ph) + .30f * m2 * sinf(q->ph * 1.9f + 1) + .12f * m3 * sinf(q->ph * 2.7f)), ed = minf(1, minf(u, 1 - u) * 14); pal3(p, u, c);
+      int ya = (int)maxf(0, (y0 - E - 10) * s), yb = (int)minf(B.h, (y0 + E + 10) * s + 1); float *o = B.a + 4 * ((size_t)ya * B.w + x);
+      for (int y = ya; y < yb; y++, o += 4 * B.w) { float d = (y + .5f) / s - y0, z = E > .6f ? fabsf(d) / E : 2, k = z < 1 ? (.05f + .10f / sqrtf(maxf(.035f, 1 - z * z))) * minf(1, E / 3) * cl01((E - fabsf(d)) * s + .2f) : 0, l = cl01((th / 2 + .3f - fabsf(d - Y)) * s + .5f), g = maxf(0, 1 - fabsf(d - Y) / 10); k = maxf(k, l); k += (1 - k) * g * g * .46f * minf(1, .35f + q->a * 1.6f); if (k > .004f) dot(o, c, k * ed * (.55f + .45f * minf(1, .3f + q->a * 2))); } } }
+  store(B.a, B.w, B.h, out, stride);
+}
+/* Пластинка: крутится под музыку, дорожки светятся тем, что только что прозвучало, вокруг - спектр. */
+void au_vinyl(Vis *v, const Pic *p, const float *bands, uint8_t *out, int stride) {
+  float s = p->scale, h = p->h, top, bot, dt = minf(.05f, v->dt), c[3], c2[3], val[64], bass = 0; zone(p, &top, &bot); int sm = small_(p); Buf B = blank(v, p); values(v, bands, p, 64, val); for (int i = 0; i < 12; i++) bass += val[i] / 12;
+  float R = sm ? (bot - top) * .37f : p->clear > 0 ? h * .31f : h * .34f, cx = p->clear > 0 && !sm ? w_(p, p->clear) - R * 1.75f : (p->clear > 0 ? w_(p, p->clear) : p->w) / 2, cy = sm ? (top + bot) / 2 : p->clear > 0 ? h * .47f : h / 2; v->spin = fmodf(v->spin + dt * 3.49f * (1 - v->idle * .85f), 2 * PIf * 1000);
+  v->run += dt / .045f; while (v->run >= 1) { v->run -= 1; memmove(v->gro + 1, v->gro, sizeof(float) * (NG - 1)); v->gro[0] = minf(1, bass * 1.5f); }
+  pal3(p, .5f, c); halo(&B, s, cx, cy, R * (1.9f + .5f * bass), R * (1.5f + .3f * bass), c, .22f + .35f * bass);
+  float lim = maxf(cx, R * 2.2f); for (int k = 0; k < 7; k++) { float z = fmodf(k / 7.f + p->t * .09f, 1), rr = R * 1.45f + z * (lim - R * 1.45f), e = v->gro[(int)(z * (NG - 1))]; if (rr < R * 1.4f) continue; pal3(p, .15f + .7f * z, c); ring(&B, s, cx, cy, rr, -30, 30, c, (1 - z) * minf(1, z * 6) * (.14f + .6f * e)); ring(&B, s, cx, cy, rr, 150, 210, c, (1 - z) * minf(1, z * 6) * (.14f + .6f * e)); }
+  for (int i = 0; i < 90; i++) { float x = val[i < 45 ? i : 89 - i], a = 2 * PIf * i / 90 + PIf / 2, r0 = R + 5, r1 = r0 + 1.5f + x * R * .42f; pal3(p, (i < 45 ? i : 89 - i) / 44.f, c); capsule(&B, s, cx + r0 * cosf(a), cy + r0 * sinf(a), cx + r1 * cosf(a), cy + r1 * sinf(a), sm ? 1 : 1.5f, c, .95f); }
+  float rl = R * .36f, ca = cosf(v->spin), sa = sinf(v->spin); pal3(p, .0f, c); pal3(p, .62f, c2);
+  for (int y = (int)maxf(0, (cy - R - 1) * s); y < B.h && y < (cy + R + 1) * s; y++) for (int x = (int)maxf(0, (cx - R - 1) * s); x < B.w && x < (cx + R + 1) * s; x++) {
+    float X = (x + .5f) / s - cx, Y = (y + .5f) / s - cy, d = sqrtf(X * X + Y * Y), k = cl01((R - d) * s + .5f); if (k <= 0) continue; float *o = B.a + 4 * ((size_t)y * B.w + x), q[3], px = (X * ca + Y * sa) / (d + 1e-4f), py = (Y * ca - X * sa) / (d + 1e-4f);
+    if (d > rl) { float z = (d - rl) / (R - rl), gr = z < .95f ? .5f + .5f * sinf(d * 2.6f) : .2f, e = v->gro[(int)((1 - z) * (NG - 1))], nx = X / d, ny = Y / d, l1 = nx * .82f - ny * .57f, l2 = nx * .45f + ny * .89f, sh = powf(l1 * l1, 14) * .46f + powf(l2 * l2, 30) * .18f, w = .045f + .035f * gr + .012f * px * py; pal3(p, z, q); for (int j = 0; j < 3; j++) q[j] = w + sh * (.30f + .5f * q[j]) * (.7f + .3f * gr) + q[j] * e * e * .75f * (.35f + .65f * gr) * (z < .95f); dot(o, q, k); }
+    else { float u = .5f + .5f * px * minf(1, d / rl * 1.3f); for (int j = 0; j < 3; j++) q[j] = c[j] + (c2[j] - c[j]) * u; if (d > rl * .80f && d < rl * .86f) for (int j = 0; j < 3; j++) q[j] *= .72f; float hole = cl01((R * .035f - d) * s + .5f), mk = cl01((rl * .10f - sqrtf((px * d - rl * .55f) * (px * d - rl * .55f) + py * d * py * d)) * s + .5f); for (int j = 0; j < 3; j++) q[j] = (q[j] + (1 - q[j]) * mk * .9f) * (1 - hole * .9f); dot(o, q, k); } }
+  float px = cx + R * 1.34f, py = cy - R * .86f, ta = -.02f + .01f * sinf(p->t * 3) * bass, ex = cx + R * .70f * cosf(ta + .18f), ey = cy + R * .70f * sinf(ta + .18f), mx = px - R * .02f, my = cy - R * .22f, arm[3]; for (int j = 0; j < 3; j++) arm[j] = p->dark ? .82f : .42f; float dk[3] = {.10f, .11f, .13f};      /* тонарм */
+  halo(&B, s, px + 2, py + 3, R * .24f, R * .24f, dk, .5f); capsule(&B, s, px, py, px, py, R * .125f, arm, 1); capsule(&B, s, px, py, px, py, R * .065f, dk, 1); capsule(&B, s, px, py, mx, my, R * .024f, arm, 1); capsule(&B, s, mx, my, ex, ey, R * .024f, arm, 1); float hx = ex - mx, hy = ey - my, hl = sqrtf(hx * hx + hy * hy); hx /= hl; hy /= hl; capsule(&B, s, ex - hx * R * .10f, ey - hy * R * .10f, ex + hx * R * .03f, ey + hy * R * .03f, R * .055f, arm, 1); pal3(p, .5f, c); capsule(&B, s, ex, ey, ex, ey, R * .022f, c, 1);
+  store(B.a, B.w, B.h, out, stride);
+}
+/* Ноты: нотный стан колышется, ноты приходят справа в ритм музыки, высота - от самой заметной частоты. */
+static float sway(const Pic *p, float u, float amp) { return amp * (sinf(u * 5.2f - p->t * 1.1f) + .45f * sinf(u * 9.1f - p->t * 1.7f + 1)); }
+static void head(Buf *B, float s, float X, float Y, float r, const float *c, float al) {
+  int x0 = (int)maxf(0, (X - r * 1.5f) * s), x1 = (int)minf(B->w, (X + r * 1.5f) * s + 1), y0 = (int)maxf(0, (Y - r * 1.5f) * s), y1 = (int)minf(B->h, (Y + r * 1.5f) * s + 1);
+  for (int y = y0; y < y1; y++) for (int x = x0; x < x1; x++) { float dx = (x + .5f) / s - X, dy = (y + .5f) / s - Y, a = (dx * .91f - dy * .41f) / 1.28f, b = (dx * .41f + dy * .91f) / .86f, k = cl01((r - sqrtf(a * a + b * b)) * s + .5f); if (k > 0) dot(B->a + 4 * ((size_t)y * B->w + x), c, k * al); }
+}
+void au_notes(Vis *v, const Pic *p, const float *bands, uint8_t *out, int stride) {
+  static const float clef[][2] = {{.1f, -.5f}, {-.45f, -.2f}, {-.45f, .45f}, {.15f, .8f}, {.85f, .4f}, {.85f, -.5f}, {.2f, -1.05f}, {-.7f, -.85f}, {-1.2f, .1f}, {-.85f, 1.3f}, {0, 2.4f}, {.55f, 3.5f}, {.45f, 4.6f}, {.1f, 4.9f}, {-.3f, 4.2f}, {-.25f, 3}, {.2f, 0}, {.5f, -2}, {.3f, -2.8f}, {-.35f, -2.9f}, {-.6f, -2.4f}};
+  float s = p->scale, top, bot, dt = minf(.05f, v->dt), c[3], loud = 0; zone(p, &top, &bot); int sm = small_(p); Buf B = blank(v, p); float L = p->clear > 0 ? w_(p, p->clear + 8) : p->w, g = (bot - top) * (sm ? .115f : .125f), mid = (top + bot) / 2 + g * (sm ? -.1f : .35f); for (int i = 0; i < NB; i++) loud += bands[i] / NB;
+  v->loud += (loud - v->loud) * (1 - expf(-dt * 8)); float amp = g * (.16f + .9f * minf(1, v->loud * 2.2f)), cl = sm ? 24 : 44;
+  for (int i = 0; i < 5; i++) for (int x = 0; x < B.w && x < L * s; x++) { float u = (x + .5f) / s / L, y = mid + (i - 2) * g + sway(p, u, amp), a = minf(1, minf(u * 12, (1 - u) * 7)); pal3(p, u, c); for (int Y = (int)maxf(0, (y - 2) * s); Y < B.h && Y < (y + 2) * s; Y++) { float k = cl01((.62f - fabsf((Y + .5f) / s - y)) * s + .5f); if (k > 0) dot(B.a + 4 * ((size_t)Y * B.w + x), c, k * a * (p->dark ? .42f : .55f)); } }
+  float uc = cl / L, yc = mid + g + sway(p, uc, amp), lw = g * .13f; pal3(p, .05f, c); halo(&B, s, cl, yc - g, g * 2.6f, g * 4.4f, c, .20f + .3f * minf(1, loud * 2));
+  { int n = sizeof clef / sizeof *clef; float X = 0, Y = 0; for (int i = 0; i < n - 1; i++) for (int k = i ? 1 : 0; k <= 8; k++) { float t = k / 8.f, q[2]; for (int j = 0; j < 2; j++) { float a = clef[i ? i - 1 : 0][j], b = clef[i][j], d = clef[i + 1][j], e = clef[i + 2 < n ? i + 2 : n - 1][j]; q[j] = .5f * (2 * b + (d - a) * t + (2 * a - 5 * b + 4 * d - e) * t * t + (3 * b - a - 3 * d + e) * t * t * t); } float x = cl + q[0] * g, y = yc - q[1] * g; if (i || k) capsule(&B, s, X, Y, x, y, lw * (i > 6 && i < 11 ? 1.45f : 1), c, 1); X = x; Y = y; } capsule(&B, s, X, Y, X, Y, g * .30f, c, 1); }
+  float beat = 0; for (int i = 4; i < 60; i++) beat += bands[i] / 56; v->bslow += (beat - v->bslow) * (1 - expf(-dt * 5)); float vel = .13f; float free = 9; for (int i = 0; i < NN; i++) if (v->note[i].kind) free = minf(free, 1.02f - v->note[i].x - g * (v->note[i].kind == 3 ? 4.7f : 2.9f) / L); int go = v->began && free > 0 && (beat > v->bslow * 1.06f + .008f || free > (v->idle > .7f ? .14f : .05f));
+  if (!v->began) { v->began = 1; float x = (cl + g * 3) / L; for (int i = 0; i < NN && x < 1; i++) { int k = 1 + (int)(rnd(v) * 3); v->note[i] = (Note){x, (int)(rnd(v) * 8) - 3, k, .3f, rnd(v), .5f}; x += g * (k == 3 ? 4.7f : 2.9f) / L; } }
+  if (go) { float e = 0, b = .4f; for (int i = 8; i < 72; i++) { float z = bands[i] - v->nslow[i] * .9f; if (z > e) { e = z; b = (i - 8) / 64.f; } } if (v->idle > .7f) b = rnd(v); for (int i = 0; i < NN; i++) if (!v->note[i].kind) { v->note[i] = (Note){1.02f, (int)roundf(-4 + 8 * minf(1, b * 1.25f)), 1 + (int)(rnd(v) * 3), 0, b, 1}; break; } }
+  for (int i = 0; i < NB; i++) v->nslow[i] += (bands[i] - v->nslow[i]) * (1 - expf(-dt * 4));
+  for (int i = 0; i < NN; i++) { Note *q = &v->note[i]; if (!q->kind) continue; q->x -= vel * dt; float lo = (cl + g * 1.9f) / L; if (q->x < lo) { q->kind = 0; continue; }
+    int j = (int)(8 + q->b * 64); float e = minf(1, bands[j] * 1.5f); q->lit += (e - q->lit) * (1 - expf(-dt * (e > q->lit ? 25 : 5))); float X = q->x * L, Y = mid - q->pos * g / 2 + sway(p, q->x, amp), a = minf(1, minf((1.02f - q->x) * 12, (q->x - lo) * 14)), r = g * .50f * (1 + .22f * q->lit), dir = q->pos > 0 ? 1 : -1, st = g * 2.9f, sx = X - dir * r * 1.08f, tw = lw * .62f; if (a <= 0) continue; pal3(p, q->x, c);
+    halo(&B, s, X, Y, g * (1.5f + 1.6f * q->lit), g * (1.5f + 1.6f * q->lit), c, a * (.16f + .5f * q->lit)); head(&B, s, X, Y, r, c, a); capsule(&B, s, sx, Y, sx, Y + dir * st, tw, c, a);
+    if (q->kind == 2) { float ye = Y + dir * st; for (int k = 0; k < 5; k++) { float t0 = k / 5.f, t1 = (k + 1) / 5.f; capsule(&B, s, sx + g * .95f * sinf(t0 * 1.7f), ye - dir * g * 1.5f * t0, sx + g * .95f * sinf(t1 * 1.7f), ye - dir * g * 1.5f * t1, tw * (1.7f - t0), c, a); } }
+    if (q->kind == 3) { float X2 = X + g * 2.1f, Y2 = Y + sway(p, q->x + g * 2.1f / L, amp) - sway(p, q->x, amp) - g * .5f; if (X2 < L - 6) { head(&B, s, X2, Y2, r, c, a); float s2 = X2 - dir * r * 1.08f; capsule(&B, s, s2, Y2, s2, Y2 + dir * st, tw, c, a); capsule(&B, s, sx, Y + dir * st, s2, Y2 + dir * st, lw * 1.5f, c, a); } } }
+  store(B.a, B.w, B.h, out, stride);
+}
 /* Искры: взлетают оттуда, где сейчас звучит; громче - выше и чаще. В тишине остаются редкие медленные огоньки. */
 void au_sparks(Vis *v, const Pic *p, const float *bands, uint8_t *out, int stride) {
   int W = p->pw, H = p->ph, small = p->clear > 0 && p->w < 420; float s = p->scale, h = p->h, span = w_(p, p->clear + 10), base = h * (small ? .96f : p->clear > 0 ? .80f : .90f), dt = minf(.05f, v->dt), *m = need(v, (size_t)W * H * 4 + 16); memset(m, 0, (size_t)W * H * 16); Buf B = {m, W, H}; if (!v->rnd) v->rnd = 9;
@@ -249,12 +323,14 @@ void au_sparks(Vis *v, const Pic *p, const float *bands, uint8_t *out, int strid
     if (p->dark) { float w[3] = {1, 1, 1}; capsule(&B, s, X, Y, X, Y, r * .5f, w, a * .75f); } }
   store(m, W, H, out, stride);
 }
-enum { WAVE, BARS, ORBIT, RIDGE, LIGHTS, SPARKS };
+enum { WAVE, BARS, ORBIT, KEYS, STRINGS, VINYL, NOTES, SPARKS };
 static void one(Vis *v, const Pic *p, int kind, const float *bands, const float *peaks, uint8_t *out, int stride) {
   if (kind == BARS) au_bars(v, p, bands, peaks, out, stride);
   else if (kind == ORBIT) au_orbit(v, p, bands, out, stride);
-  else if (kind == RIDGE) au_ridge(v, p, out, stride);
-  else if (kind == LIGHTS) au_lights(v, p, out, stride);
+  else if (kind == KEYS) au_keys(v, p, bands, out, stride);
+  else if (kind == STRINGS) au_strings(v, p, bands, out, stride);
+  else if (kind == VINYL) au_vinyl(v, p, bands, out, stride);
+  else if (kind == NOTES) au_notes(v, p, bands, out, stride);
   else if (kind == SPARKS) au_sparks(v, p, bands, out, stride);
 }
 /* Картина целиком. old >= 0: идёт смена, k - доля новой. Возвращает, какие строки заполнены. */

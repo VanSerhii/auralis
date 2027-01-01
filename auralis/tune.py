@@ -151,7 +151,7 @@ class Tuner(Wizard):
 # ───────── проверка слуха ─────────
 FREQS, ORDER = (250, 500, 1000, 2000, 4000, 8000), (2, 3, 4, 5, 1, 0)
 NORM = (11, 4, 2, -1.5, -5, 13)          # порог здорового слуха на этих частотах, дБ
-LOW, TOP = -96, -26
+LOW, TOP = -100, -26
 
 
 def correct(th):
@@ -162,103 +162,111 @@ def correct(th):
 
 
 class Hearing(Wizard):
-    """Тон медленно нарастает, человек нажимает, когда услышал. Каждая частота - дважды."""
+    """Писк одной громкости повторяется, пока человек не ответит: слышно или нет. Потом он тише или громче, и порог зажимается с двух сторон.
+    Скорость ответа ни на что не влияет, поэтому нажать «слишком рано» нельзя."""
 
     def __init__(self, win):
         super().__init__(win, tr("Проверка слуха"))
-        self.t = 0
-        self.page(text(tr("Проверим, какие частоты вы слышите хуже"), "au-h"),
-                  rows(tr("Наденьте наушники и найдите тихое место. Через колонки проверка не получится."), tr("Поставьте музыку на паузу, громкость сделайте средней и не меняйте до конца."), tr("Появится тихий звук. Нажмите «Слышу» или пробел сразу, как заметите его. Это займёт около трёх минут.")),
-                  text(tr("Это не медицинский тест. Если слух беспокоит, обратитесь к врачу. Результат хранится только на этом компьютере."), "au-soft", "caption"),
-                  btn(tr("Начать"), self.begin, "au-pill", "suggested-action", halign=Gtk.Align.CENTER))
+        self.t, self.run, self.w = 0, False, None
+        self.intro()
         k = Gtk.EventControllerKey(propagation_phase=Gtk.PropagationPhase.CAPTURE)
         k.connect("key-pressed", self.key)
+        k.connect("key-released", lambda *_: setattr(self, "down", False))
         self.add_controller(k)
-        self.ear, self.run = None, False
+        self.down = False
+
+    def intro(self, note=None):
+        self.progress(None)
+        self.page(text(tr("Проверим, какие частоты вы слышите хуже"), "au-h"), *([text(note, "warning")] if note else []),
+                  rows(tr("Наденьте наушники и найдите тихое место. Через колонки проверка не получится."), tr("Поставьте музыку на паузу, громкость убавьте примерно до трети и не меняйте до конца."), tr("Будет повторяться тихий писк. Отвечайте «Слышу» или «Не слышу», спешить не нужно. Шипение самих наушников не считается.")),
+                  text(tr("Это не медицинский тест. Если слух беспокоит, обратитесь к врачу. Результат хранится только на этом компьютере."), "au-soft", "caption"),
+                  btn(tr("Начать"), self.begin, "au-pill", "suggested-action", halign=Gtk.Align.CENTER))
 
     def key(self, _c, val, _code, _m):
-        if val == Gdk.KEY_space and self.run:
-            self.heard()
-            return True
-        return False
+        yes, no = val in (Gdk.KEY_space, Gdk.KEY_Right), val in (Gdk.KEY_Left, Gdk.KEY_BackSpace)
+        if not self.run or not (yes or no):
+            return False
+        if not self.down:                                  # удержание клавиши - один ответ
+            self.down = True
+            self.answer(yes)
+        return True
 
     def begin(self, *_a):
         if not self.cl.opt("enabled"):
             self.win.toast(tr("Сначала включите «Auralis управляет звуком» в «Настройках»"))
             return
         if self.playing():
-            self.warn_pause()
+            self.intro(tr("Сейчас играет музыка. Поставьте её на паузу и нажмите «Начать»."))
             return
         self.todo = [(e, f) for e in random.sample((0, 1), 2) for f in ORDER]
-        self.th = [[0.0] * 6, [0.0] * 6]
-        self.total, self.n, self.miss = len(self.todo), 0, 0
+        self.th = [[None] * 6, [None] * 6]
+        self.total, self.n, self.at = len(self.todo), 0, 0
         self.side = text("", "au-title")
-        self.hint = text("", "au-soft")
         self.ears = D.Ears(self.cl)
-        self.b = btn(tr("Слышу"), self.heard, "au-pill", "suggested-action", "au-big", halign=Gtk.Align.CENTER)
-        self.page(self.ears, self.side, self.hint, self.b)
-        self.b.grab_focus()
+        yes = btn(tr("Слышу"), lambda *_: self.answer(True), "au-pill", "suggested-action", "au-big")
+        no = btn(tr("Не слышу"), lambda *_: self.answer(False), "au-pill", "au-big")
+        self.page(self.ears, self.side, text(tr("Слышен ли прерывистый писк?"), "au-soft"), box(H, 12, no, yes, halign=Gtk.Align.CENTER),
+                  text(tr("С клавиатуры: пробел - слышу, стрелка влево - не слышу"), "au-soft", "caption"))
+        yes.grab_focus()
         self.run = True
         self.next()
-
-    def warn_pause(self):
-        p = self.stack.get_visible_child()
-        if not getattr(self, "w", None):
-            self.w = text(tr("Сейчас играет музыка. Поставьте её на паузу и нажмите «Начать»."), "warning")
-            p.insert_child_after(self.w, p.get_first_child())
 
     def next(self):
         if not self.todo:
             self.finish()
             return
-        self.progress(self.n / self.total)
         self.e, self.f = self.todo[0]
-        self.got = []
         self.side.set_label(tr("Левое ухо") if self.e == 0 else tr("Правое ухо"))
-        self.hint.set_label(tr("Нажмите, как только услышите звук"))
         self.ears.side(self.e)
-        self.arm(LOW)
+        self.lo, self.hi = None, None                       # самый громкий неслышный и самый тихий слышный
+        near = [t - NORM[i] for i, t in enumerate(self.th[self.e]) if t is not None] or [t - NORM[i] for i, t in enumerate(self.th[1 - self.e]) if t is not None]
+        self.step = 10 if near else 16
+        self.say(sum(near) / len(near) + NORM[self.f] + 6 if near else -56)
 
-    def arm(self, db):
-        """Тишина случайной длины, затем тон растёт: привычка нажимать в такт не поможет."""
-        self.db, self.on, self.tick = db, False, 0
+    def say(self, db):
+        self.db, self.tick = max(LOW, min(TOP, db)), 0
+        self.progress((self.n + min(.9, .25 * ((self.lo is not None) + (self.hi is not None)))) / self.total)
         self.cancel()
         self.cl.call("tone", ear=self.e, freq=FREQS[self.f], db=-110)
-        self.t = GLib.timeout_add(random.randint(700, 1800), self.rise)
+        self.t = GLib.timeout_add(450, self.beep)
 
-    def rise(self):
-        self.t = 0
-        if not self.on:
-            self.on = True
-            self.t0 = GLib.get_monotonic_time()
-        self.tick += 1
-        # звук прерывистый: так его легче отличить от шума в ушах
-        self.cl.call("tone", ear=self.e, freq=FREQS[self.f], db=self.db if self.tick % 2 else -110)
-        if self.tick % 2:
-            self.db += 4 if not self.got else 2
-        if self.db > TOP:
-            self.t = GLib.timeout_add(700, lambda: self.take(TOP) or False)
-        else:
-            self.t = GLib.timeout_add(330 if self.tick % 2 else 170, self.rise)
+    def beep(self):
+        """Три коротких писка и пауза, по кругу: ритм легче отличить от шума в ушах."""
+        k, self.tick = self.tick % 6, self.tick + 1
+        self.cl.call("tone", ear=self.e, freq=FREQS[self.f], db=self.db if k % 2 == 0 else -110)
+        self.t = GLib.timeout_add(280 if k % 2 == 0 else 180 if k < 5 else 800, self.beep)
         return False
 
-    def heard(self, *_a):
-        if not self.run:
+    def answer(self, yes):
+        now = GLib.get_monotonic_time()
+        if not self.run or now - self.at < 300000:          # двойной щелчок - один ответ
             return
-        if not self.on or (GLib.get_monotonic_time() - self.t0) < 180000:      # нажали в тишине
-            self.miss += 1
-            self.hint.set_label(tr("Рано: звука ещё не было. Ждите, пока услышите"))
-            self.arm(LOW if not self.got else self.got[0] - 14)
-            return
-        self.take(self.db - (4 if not self.got else 2))
+        self.at = now
+        if yes:
+            self.hi = self.db
+            if self.lo is not None and self.lo >= self.hi:
+                self.lo = None
+        else:
+            self.lo = self.db
+            if self.hi is not None and self.hi <= self.lo:
+                self.hi = None
+        if self.hi is not None and (self.hi <= LOW or self.lo is not None and self.hi - self.lo <= 4):
+            self.take(self.hi if self.lo is None else (self.hi + self.lo) / 2)
+        elif self.lo is not None and self.lo >= TOP:
+            self.take(TOP)
+        elif self.hi is not None and self.lo is not None:
+            self.say((self.hi + self.lo) / 2)
+        else:
+            self.say(self.hi - self.step if yes else self.lo + self.step)
 
     def take(self, v):
         self.cancel()
-        self.got.append(v)
-        if len(self.got) == 1 and v < TOP:
-            self.arm(max(-108, v - 14))
+        self.th[self.e][self.f] = v
+        if self.n == 0 and (v <= -94 or v >= TOP):           # громкость не подходит: дальше все ответы упрутся в край
+            self.run = False
+            self.cl.call("tone")
+            self.intro(tr("Слишком громко: вы слышите даже самый тихий писк. Убавьте громкость и начните снова.") if v < -60 else tr("Слишком тихо: прибавьте громкость, проверьте наушники и начните снова."))
             return
-        self.th[self.e][self.f] = sum(self.got) / len(self.got)
         self.todo.pop(0)
         self.n += 1
         self.next()

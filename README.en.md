@@ -111,7 +111,7 @@ Everything is in Settings, under “Sound made for you”.
 
 - **Quiet but full.** At low volume the ear hears bass and treble less, and Auralis brings them back. At full volume nothing changes.
 - **Sound finder.** Ten comparisons of two versions of your own music give you your own equalizer curve.
-- **Hearing check.** Quiet tones in each ear, about three minutes with headphones. Then the frequencies you hear less are raised a little: up to 8 dB, separately for each ear and device. This is not a medical test, and the result stays on your computer.
+- **Hearing check.** A quiet beep in each ear, and you answer whether you hear it. About three minutes with headphones. Then the frequencies you hear less are raised a little: up to 8 dB, separately for each ear and device. This is not a medical test, and the result stays on your computer.
 
 ## Effects
 
@@ -175,7 +175,7 @@ The real microphone is on only while some app is listening to it. The only thing
 - Undo and sleep timer.
 - “Quit completely” button.
 - Battery level of Bluetooth headphones next to the device name.
-- Six pictures: wave, bars, orbit, ridges, northern lights, sparks. Click the picture to change it.
+- Eight pictures: wave, bars, orbit, piano, strings, vinyl record, notes, sparks. Click the picture to change it.
 
 ## Mini window, undo and sleep timer
 
@@ -191,7 +191,7 @@ The real microphone is on only while some app is listening to it. The only thing
 
 - Five ready palettes, the system colour or three colours of your own. The app can pick the ends of the gradient for you.
 - Dark theme, light theme or the same as the system.
-- Live picture in the Studio: wave, bars, orbit, ridges, northern lights or sparks. One flows smoothly into the next. Click the picture to change it, in the main window and in the mini window.
+- Live picture in the Studio: wave, bars, orbit, piano, strings, vinyl record, notes or sparks. One flows smoothly into the next. Click the picture to change it, in the main window and in the mini window.
 
 ![Live pictures: wave, bars, orbit](docs/visuals-en.webp)
 

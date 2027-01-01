@@ -506,7 +506,6 @@ Com os efeitos visuais desligados não há imagem e o clique não muda nada.
 O Bluetooth toca com atraso e o outro dispositivo espera por ele. Por isso, nos vídeos o som pode ficar um pouco atrás da imagem.
 Auscultadores Bluetooth
 A procura do som toca a sua música em duas versões e você escolhe a melhor. Após dez comparações surge a curva «O meu som» na página «Equalizador».
-O teste de audição toca sons baixos num ouvido de cada vez. É preciso auscultadores, silêncio e a música em pausa.
 Em «Definições», ligue «Segundo dispositivo» e escolha para onde mais enviar o som.
 Em «Definições», escolha «Guardar a cena num ficheiro» ou clique com o botão direito numa cena do «Estúdio».
 No «Estúdio», na lista de dispositivos e no widget
@@ -520,12 +519,11 @@ Escolha o dispositivo abaixo
 Desligado
 Desliga-se em «Definições», secção «Auscultadores Bluetooth».
 A voz da outra pessoa não baixa: o programa que ouve o microfone não é alterado.
-Cristas
 Volume durante a chamada
 Volume do segundo
-##500
 Dez comparações com a sua música e terá a sua própria curva de equalizador
 Para «{n}»
+##500
 Ainda não há teste para este dispositivo
 Adicionar uma cena de um ficheiro
 Parte do volume principal
@@ -544,9 +542,9 @@ Som em dois dispositivos ao mesmo tempo
 Som à sua medida
 Faíscas
 As teclas de volume mudam os dois dispositivos em conjunto.
-##520
 Para onde mais
 Ouvido esquerdo
+##520
 Com o volume baixo o ouvido ouve pior os graves e os agudos. O Auralis acrescenta-os conforme o volume. No máximo nada muda
 No volume máximo não muda nada, por isso pode ficar sempre ligada.
 Por exemplo, auscultadores e colunas. O Auralis sincroniza-os sozinho.
@@ -565,9 +563,9 @@ Mostrar a carga
 Lembra-se da sala: não recomeça após uma pausa na música
 Correção do teste de audição
 Depois o Auralis sobe um pouco as frequências que ouve pior: 8 dB no máximo e em separado para cada ouvido.
-##540
 Aparece entre as cenas e liga-se logo. As outras definições não mudam
 Botão direito: guardar num ficheiro ou eliminar
+##540
 Ouvido direito
 Avisar quando estiver fraca
 Testar…
@@ -575,7 +573,6 @@ Teste de audição
 Resultado eliminado
 O resultado fica só no seu computador e vale para o dispositivo testado. Não é um teste médico.
 Desvio do segundo
-Aurora boreal
 Escolhida agora: {n}
 De momento desligado
 Intensidade da correção
@@ -586,15 +583,14 @@ Um aviso no ecrã aos 15 %
 Guardar num ficheiro…
 Guardar a cena num ficheiro
 Cena «{n}» adicionada e ligada
-##560
 Cena «{n}» guardada num ficheiro
 Sons baixos em cada ouvido, cerca de três minutos com auscultadores. Não substitui um médico
 Baixo mas cheio
+##560
 Mais baixo durante a chamada
 Eliminar o resultado
 Os dispositivos sincronizam-se sozinhos. Se um ainda se ouvir antes, mova «Desvio do segundo».
 Quanto mais baixa a música, pior o ouvido ouve os graves e os agudos. O Auralis recupera-os conforme o volume do dispositivo.
-Clique nela no «Estúdio», na minijanela ou no widget e ela muda: onda, barras, órbita, cristas, aurora boreal, faíscas.
 Não é um ficheiro de cena do Auralis
 Este é agora o dispositivo principal, escolha outro
 bateria {n} %
@@ -607,28 +603,23 @@ Ponha a tocar uma música que conheça bem e deixe-a continuar.
 Ouve todas as frequências por igual, quase não é preciso correção
 Vai ouvir duas versões, A e B. Alterne quanto quiser e escolha a mais agradável.
 Pronto. Este é o seu som
-##580
 Recomeçar
 Como antes
 «O meu som» está ligada
 A curva aparece na página «Equalizador», em «Minhas». A anterior é substituída.
+##580
 O meu som
 Ponha auscultadores e procure um local calmo. Com colunas não funciona.
-Carregue assim que ouvir o som
 Vamos encontrar o som de que gosta
 Não noto diferença
 Só atua neste dispositivo. Em «Definições» pode mudar a intensidade, desligá-la ou eliminá-la.
 Correção ligada para este dispositivo
 Correção pronta: até +{n} dB onde ouve pior
-Ponha a música em pausa, escolha um volume médio e não o mude até ao fim.
-Vai surgir um som baixo. Carregue em «Ouço» ou na barra de espaço assim que o notar. Demora cerca de três minutos.
 Vejamos que frequências ouve pior
 Repetir o teste
-Cedo demais: ainda não havia som. Espere até o ouvir
 Está a tocar música. Ponha-a em pausa e carregue em «Começar».
 Não está a tocar nada. Ponha música.
 Ouço
-##600
 Guardar e ligar
 Comparação {a} de {b}
 Após dez comparações terá a sua curva de equalizador. As duas versões têm o mesmo volume.
@@ -636,3 +627,17 @@ Não é um teste médico. Se a audição o preocupa, consulte um médico. O resu
 Esta é melhor
 a tocar
 ouvir
+O teste de audição toca um bipe baixo num ouvido de cada vez e você responde «Ouço» ou «Não ouço». Não há pressa. É preciso auscultadores, silêncio e a música em pausa.
+##600
+Vai repetir-se um bipe baixo. Responda «Ouço» ou «Não ouço», sem pressa. O chiado dos próprios auscultadores não conta.
+Não ouço
+Notas
+Piano
+Disco de vinil
+Ponha a música em pausa, baixe o volume para cerca de um terço e não o mude até ao fim.
+Teclado: espaço - ouço, seta esquerda - não ouço
+Alto demais: ouve até o bipe mais baixo. Baixe o volume e recomece.
+Baixo demais: suba o volume, verifique os auscultadores e recomece.
+Ouve os bipes?
+Cordas
+Clique nela no «Estúdio», na minijanela ou no widget e ela muda: onda, barras, órbita, piano, cordas, disco de vinil, notas, faíscas.

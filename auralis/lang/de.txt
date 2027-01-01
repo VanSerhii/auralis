@@ -506,7 +506,6 @@ Sind die visuellen Effekte aus, gibt es kein Bild, und ein Klick ändert nichts.
 Bluetooth spielt verzögert, und das andere Gerät wartet darauf. Bei Videos kann der Ton deshalb etwas hinter dem Bild liegen.
 Bluetooth-Kopfhörer
 Die Klangsuche spielt Ihre Musik in zwei Varianten, und Sie wählen die bessere. Nach zehn Vergleichen entsteht die Kurve „Mein Klang“ auf der Seite „Equalizer“.
-Der Hörtest spielt leise Töne abwechselnd auf jedem Ohr. Nötig sind Kopfhörer, Ruhe und pausierte Musik.
 Schalten Sie in den Einstellungen „Zweites Gerät“ ein und wählen Sie, wohin der Ton noch gehen soll.
 Wählen Sie in den Einstellungen „Szene in Datei speichern“ oder klicken Sie im Studio mit rechts auf eine Szene.
 Im Studio, in der Geräteliste und im Widget
@@ -520,12 +519,11 @@ Wählen Sie unten ein Gerät
 Aus
 Ausschalten in den Einstellungen unter „Bluetooth-Kopfhörer“.
 Die Stimme des Gegenübers wird nicht leiser: Das Programm, das das Mikrofon nutzt, bleibt unverändert.
-Bergkämme
 Lautstärke beim Anruf
 Lautstärke des zweiten
-##500
 Zehn Vergleiche mit Ihrer Musik ergeben eine eigene Equalizer-Kurve
 Für „{n}“
+##500
 Für dieses Gerät gibt es noch keinen Test
 Szene aus Datei hinzufügen
 Anteil der Hauptlautstärke
@@ -544,9 +542,9 @@ Ton auf zwei Geräten gleichzeitig
 Klang für Sie
 Funken
 Die Lautstärketasten ändern beide Geräte zusammen.
-##520
 Wohin noch
 Linkes Ohr
+##520
 Bei geringer Lautstärke hört das Ohr Bässe und Höhen schlechter. Auralis ergänzt sie passend zur Lautstärke. Bei voller Lautstärke ändert sich nichts
 Bei voller Lautstärke ändert die Funktion nichts, Sie können sie also immer eingeschaltet lassen.
 Zum Beispiel Kopfhörer und Lautsprecher. Auralis gleicht sie zeitlich selbst ab.
@@ -565,9 +563,9 @@ Ladestand anzeigen
 Merkt sich den Raum: nach einer Musikpause beginnt es nicht von vorn
 Korrektur nach dem Hörtest
 Danach hebt Auralis Frequenzen, die Sie schlechter hören, leicht an: höchstens um 8 dB und für jedes Ohr getrennt.
-##540
 Erscheint bei den Szenen und wird sofort aktiv. Andere Einstellungen bleiben
 Rechtsklick: in Datei speichern oder löschen
+##540
 Rechtes Ohr
 Bei niedrigem Stand warnen
 Testen…
@@ -575,7 +573,6 @@ Hörtest
 Testergebnis gelöscht
 Das Ergebnis bleibt nur auf Ihrem Computer und gilt für das getestete Gerät. Dies ist kein medizinischer Test.
 Versatz des zweiten
-Nordlicht
 Jetzt gewählt: {n}
 Zurzeit nicht verbunden
 Stärke der Korrektur
@@ -586,15 +583,14 @@ Meldung auf dem Bildschirm bei 15 %
 In Datei speichern…
 Szene in Datei speichern
 Szene „{n}“ hinzugefügt und aktiv
-##560
 Szene „{n}“ in Datei gespeichert
 Leise Töne für jedes Ohr, etwa drei Minuten mit Kopfhörern. Ersetzt keinen Arzt
 Leise, aber voll
+##560
 Leiser beim Anruf
 Testergebnis löschen
 Die Geräte gleichen sich zeitlich selbst ab. Ist eines dennoch früher zu hören, verschieben Sie „Versatz des zweiten“.
 Je leiser die Musik, desto schlechter hört das Ohr Bässe und Höhen. Auralis bringt sie je nach Gerätelautstärke zurück.
-Klicken Sie im Studio, im Mini-Fenster oder im Widget darauf, und es wechselt: Welle, Balken, Orbit, Bergkämme, Nordlicht, Funken.
 Das ist keine Auralis-Szenendatei
 Das ist gerade das Hauptgerät, wählen Sie ein anderes
 Akku {n} %
@@ -607,28 +603,23 @@ Spielen Sie ein Lied, das Sie gut kennen, und lassen Sie es laufen.
 Sie hören alle Frequenzen gleichmäßig, eine Korrektur ist kaum nötig
 Sie hören zwei Varianten, A und B. Wechseln Sie beliebig oft und wählen Sie die angenehmere.
 Fertig. Das ist Ihr Klang
-##580
 Von vorn
 Wie vorher
 „Mein Klang“ ist aktiv
 Die Kurve erscheint auf der Seite „Equalizer“ unter „Eigene“. Eine frühere wird ersetzt.
+##580
 Mein Klang
 Setzen Sie Kopfhörer auf und suchen Sie einen ruhigen Ort. Über Lautsprecher geht es nicht.
-Drücken Sie, sobald Sie den Ton hören
 Finden wir den Klang, der Ihnen gefällt
 Kein Unterschied
 Sie gilt nur für dieses Gerät. In den Einstellungen lässt sie sich anpassen, ausschalten oder löschen.
 Korrektur für dieses Gerät aktiv
 Korrektur fertig: bis +{n} dB, wo Sie schlechter hören
-Pausieren Sie die Musik, stellen Sie mittlere Lautstärke ein und ändern Sie sie bis zum Ende nicht.
-Ein leiser Ton erscheint. Drücken Sie „Ich höre“ oder die Leertaste, sobald Sie ihn bemerken. Das dauert etwa drei Minuten.
 Prüfen wir, welche Frequenzen Sie schlechter hören
 Erneut testen
-Zu früh: Es kam noch kein Ton. Warten Sie, bis Sie ihn hören
 Gerade läuft Musik. Pausieren Sie sie und drücken Sie „Los geht’s“.
 Gerade spielt nichts. Starten Sie Musik.
 Ich höre
-##600
 Speichern und einschalten
 Vergleich {a} von {b}
 Nach zehn Vergleichen entsteht Ihre Equalizer-Kurve. Beide Varianten sind gleich laut.
@@ -636,3 +627,17 @@ Dies ist kein medizinischer Test. Bei Hörproblemen gehen Sie bitte zum Arzt. Da
 Diese ist besser
 spielt
 anhören
+Der Hörtest spielt leise Pieptöne abwechselnd auf jedem Ohr, und Sie antworten „Ich höre“ oder „Höre nichts“. Lassen Sie sich Zeit. Nötig sind Kopfhörer, Ruhe und pausierte Musik.
+##600
+Ein leiser Piepton wiederholt sich. Antworten Sie in Ruhe „Ich höre“ oder „Höre nichts“. Das Rauschen der Kopfhörer zählt nicht.
+Höre nichts
+Noten
+Klavier
+Schallplatte
+Pausieren Sie die Musik, stellen Sie die Lautstärke auf etwa ein Drittel und ändern Sie sie bis zum Ende nicht.
+Tastatur: Leertaste - höre ich, Pfeil links - höre nichts
+Zu laut: Sie hören sogar den leisesten Ton. Stellen Sie leiser und beginnen Sie neu.
+Zu leise: Stellen Sie lauter, prüfen Sie die Kopfhörer und beginnen Sie neu.
+Hören Sie das Piepen?
+Saiten
+Klicken Sie im Studio, im Mini-Fenster oder im Widget darauf, und es wechselt: Welle, Balken, Orbit, Klavier, Saiten, Schallplatte, Noten, Funken.

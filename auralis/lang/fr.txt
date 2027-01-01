@@ -506,7 +506,6 @@ Sans effets visuels, il n'y a pas d'image et le clic ne change rien.
 Le Bluetooth joue avec un retard et l’autre appareil l’attend. Dans les vidéos, le son peut donc être un peu en retard sur l’image.
 Casque Bluetooth
 La recherche du son joue votre musique en deux versions et vous choisissez la meilleure. Après dix comparaisons, la courbe « Mon son » apparaît sur la page « Égaliseur ».
-Le test d’audition envoie des sons faibles dans une oreille à la fois. Il faut un casque, du silence et la musique en pause.
 Dans « Réglages », activez « Second appareil » et choisissez où envoyer aussi le son.
 Dans « Réglages », choisissez « Enregistrer la scène dans un fichier » ou faites un clic droit sur une scène du « Studio ».
 Dans le « Studio », la liste des appareils et le widget
@@ -520,12 +519,11 @@ Choisissez l’appareil ci-dessous
 Désactivé
 Se désactive dans « Réglages », section « Casque Bluetooth ».
 La voix de l’interlocuteur ne baisse pas : le programme qui écoute le micro n’est pas modifié.
-Crêtes
 Volume pendant l’appel
 Volume du second
-##500
 Dix comparaisons sur votre musique donnent votre propre courbe d’égaliseur
 Pour « {n} »
+##500
 Pas encore de test pour cet appareil
 Ajouter une scène depuis un fichier
 Part du volume principal
@@ -544,9 +542,9 @@ Son sur deux appareils à la fois
 Un son pour vous
 Étincelles
 Les touches de volume agissent sur les deux appareils.
-##520
 Où encore
 Oreille gauche
+##520
 À faible volume, l’oreille entend moins les graves et les aigus. Auralis en rajoute selon le volume. À plein volume, rien ne change
 À plein volume, elle ne change rien : vous pouvez la laisser toujours activée.
 Par exemple un casque et des enceintes. Auralis les synchronise tout seul.
@@ -565,9 +563,9 @@ Afficher la charge
 Se souvient de la pièce : ne recommence pas après une pause de la musique
 Correction d’après le test d’audition
 Ensuite, Auralis relève légèrement les fréquences que vous entendez moins bien : 8 dB au plus, séparément pour chaque oreille.
-##540
 Elle apparaît parmi les scènes et s’active aussitôt. Les autres réglages ne changent pas
 Clic droit : enregistrer dans un fichier ou supprimer
+##540
 Oreille droite
 Prévenir quand elle est faible
 Tester…
@@ -575,7 +573,6 @@ Test d’audition
 Résultat supprimé
 Le résultat reste uniquement sur votre ordinateur et vaut pour l’appareil testé. Ce n’est pas un test médical.
 Décalage du second
-Aurore boréale
 Choisie : {n}
 Non connecté
 Intensité de la correction
@@ -586,15 +583,14 @@ Un message à l’écran à 15 %
 Enregistrer dans un fichier…
 Enregistrer la scène dans un fichier
 Scène « {n} » ajoutée et activée
-##560
 Scène « {n} » enregistrée dans un fichier
 Des sons faibles dans chaque oreille, environ trois minutes au casque. Ne remplace pas un médecin
 Doux mais plein
+##560
 Moins fort pendant l’appel
 Supprimer le résultat
 Les appareils se synchronisent seuls. Si l’un s’entend encore avant, réglez « Décalage du second ».
 Plus la musique est faible, moins l’oreille entend les graves et les aigus. Auralis les rétablit selon le volume de l’appareil.
-Cliquez dessus dans le « Studio », la mini-fenêtre ou le widget pour la changer : onde, barres, orbite, crêtes, aurore boréale, étincelles.
 Ce n’est pas un fichier de scène Auralis
 C’est l’appareil principal en ce moment, choisissez-en un autre
 batterie {n} %
@@ -607,28 +603,23 @@ Lancez une chanson que vous connaissez bien et laissez-la jouer.
 Vous entendez toutes les fréquences de façon égale, presque aucune correction n’est utile
 Vous entendrez deux versions, A et B. Passez de l’une à l’autre autant que vous voulez et gardez la plus agréable.
 C’est prêt. Voici votre son
-##580
 Recommencer
 Comme avant
 « Mon son » est activé
 La courbe apparaît sur la page « Égaliseur », dans « Les miennes ». La précédente est remplacée.
+##580
 Mon son
 Mettez un casque et trouvez un endroit calme. Le test ne marche pas avec des enceintes.
-Appuyez dès que vous entendez le son
 Trouvons le son qui vous plaît
 Aucune différence
 Elle ne vaut que pour cet appareil. Dans « Réglages », vous pouvez la doser, la désactiver ou la supprimer.
 Correction activée pour cet appareil
 Correction prête : jusqu’à +{n} dB là où vous entendez moins
-Mettez la musique en pause, réglez un volume moyen et n’y touchez plus jusqu’à la fin.
-Un son faible apparaîtra. Appuyez sur « J’entends » ou sur la barre d’espace dès que vous le remarquez. Cela prend environ trois minutes.
 Voyons quelles fréquences vous entendez moins bien
 Refaire le test
-Trop tôt : il n’y avait pas encore de son. Attendez de l’entendre
 De la musique joue. Mettez-la en pause et appuyez sur « Commencer ».
 Rien ne joue. Lancez de la musique.
 J’entends
-##600
 Enregistrer et activer
 Comparaison {a} sur {b}
 Après dix comparaisons, vous obtenez votre courbe d’égaliseur. Les deux versions ont le même volume.
@@ -636,3 +627,17 @@ Ce n’est pas un test médical. Si votre audition vous inquiète, consultez un 
 Celle-ci est mieux
 en écoute
 écouter
+Le test d’audition envoie un bip faible dans une oreille à la fois et vous répondez « J’entends » ou « Je n’entends pas ». Prenez votre temps. Il faut un casque, du silence et la musique en pause.
+##600
+Un bip faible se répétera. Répondez « J’entends » ou « Je n’entends pas », sans vous presser. Le souffle du casque lui-même ne compte pas.
+Je n’entends pas
+Notes
+Piano
+Vinyle
+Mettez la musique en pause, baissez le volume à un tiers environ et n’y touchez plus jusqu’à la fin.
+Clavier : espace - j’entends, flèche gauche - je n’entends pas
+Trop fort : vous entendez même le bip le plus faible. Baissez le volume et recommencez.
+Trop faible : montez le volume, vérifiez le casque et recommencez.
+Entendez-vous les bips ?
+Cordes
+Cliquez dessus dans le « Studio », la mini-fenêtre ou le widget pour la changer : onde, barres, orbite, piano, cordes, vinyle, notes, étincelles.

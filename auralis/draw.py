@@ -244,7 +244,7 @@ class Canvas(Gtk.Widget):
 
 
 # ───────── главный экран ─────────
-PICS = ("wave", "bars", "orbit", "ridge", "lights", "sparks")
+PICS = ("wave", "bars", "orbit", "keys", "strings", "vinyl", "notes", "sparks")
 
 
 def turn(ov, vis):
@@ -291,7 +291,7 @@ class Visual(Canvas):
 
     @property
     def fps(self):
-        return 31 if self.cl.quiet >= 3 or self.kind == 4 else 42 if self.kind in (3, 5) else 62          # в тишине волна плывёт медленно: вдвое реже - на глаз то же самое
+        return 31 if self.cl.quiet >= 3 else 42 if self.kind and self.kind > 2 else 62          # в тишине волна плывёт медленно: вдвое реже - на глаз то же самое
 
     def animate(self):
         return PAL["fx"] and (self.cl.quiet < 1.5 or self.old >= 0 or self.still.get_property("gtk-enable-animations"))

@@ -19,7 +19,8 @@ import * as Slider from 'resource:///org/gnome/shell/ui/slider.js';
 const APP = 'io.github.vanserhii.Auralis', BUS = `${APP}.Service`, PATH = '/io/github/vanserhii/Auralis';
 const COLORS = ['#1c9bff', '#2ee6a6', '#d9ff7a'], SLEEP = [15, 30, 60, 90];
 const MINI = 'Auralis Mini';                   // то же имя, что в auralis/__init__.py
-const V = Clutter.Orientation.VERTICAL, KINDS = ['wave', 'bars', 'orbit', 'ridge', 'lights', 'sparks'];
+const V = Clutter.Orientation.VERTICAL, KINDS = ['wave', 'bars', 'orbit', 'keys', 'strings', 'vinyl', 'notes', 'sparks'];
+const CLEF = [[.1, -.5], [-.45, -.2], [-.45, .45], [.15, .8], [.85, .4], [.85, -.5], [.2, -1.05], [-.7, -.85], [-1.2, .1], [-.85, 1.3], [0, 2.4], [.55, 3.5], [.45, 4.6], [.1, 4.9], [-.3, 4.2], [-.25, 3], [.2, 0], [.5, -2], [.3, -2.8], [-.35, -2.9], [-.6, -2.4]];      // скрипичный ключ, в промежутках стана
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 
 /** Данные службы: состояние, команды и кадры спектра. */
@@ -584,7 +585,6 @@ class AuralisIndicator extends PanelMenu.Button {
         this._seenAt = t;
         if (kind !== this._pic1) {                // щелчок: прежняя картина тает, новая проступает
             [this._pic0, this._pic1, this._picAt] = [this._pic1, kind, t];
-            this._rows = null;
             this._dots = [];
         }
         const k = (t - this._picAt) / .5, fade = this._pic0 && k < 1 && (this.link?.s?.options.visual_fade ?? true);
@@ -611,62 +611,277 @@ class AuralisIndicator extends PanelMenu.Button {
         return g(i) + (g(i + 1) - g(i)) * f;
     }
 
-    /** Гребни: прошлые мгновения уходят вдаль, ближний закрывает дальние. */
-    _ridge(cr, w, h, t, dt) {
-        const N = 30, R = 10, now = Array.from({length: N + 1}, (_x, j) => Math.pow(this._at(j / N), 1.25) * Math.min(1, Math.sin(Math.PI * j / N) * 2.2));
-        this._rows ??= Array.from({length: R + 1}, () => now.map(v => v * .5));
-        this._run = (this._run ?? 0) + dt / .11;
-        if (this._run >= 1) {
-            this._run %= 1;
-            this._rows.pop();
-            this._rows.unshift(now);
-        }
-        for (let i = R; i >= 0; i--) {
-            const z = i ? (i - 1 + this._run) / R : 0, row = i ? this._rows[i - 1] : now, sc = 1 - .36 * z, y0 = h * (.90 - .46 * z), x0 = w / 2 * (1 - sc * .94), ww = w * sc * .94, amp = h * .50 * sc, a = (1 - z) * (1 - z) * .9 + .1 * (1 - z);
-            const p = row.map((v, j) => [x0 + ww * j / N, y0 - amp * v - h * .012 * Math.sin(Math.PI * j / N) * (1 + Math.sin(j * .5 + t + i))]);
-            const line = () => {
-                cr.moveTo(...p[0]);
-                for (let j = 0; j < N; j++) {
-                    const q = p[Math.max(0, j - 1)], b = p[j], c = p[j + 1], d = p[Math.min(N, j + 2)];
-                    cr.curveTo(b[0] + (c[0] - q[0]) / 6, b[1] + (c[1] - q[1]) / 6, c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6, c[0], c[1]);
-                }
-            };
-            line();
-            cr.lineTo(p[N][0], y0 + 2);
-            cr.lineTo(p[0][0], y0 + 2);
-            cr.closePath();
-            cr.setOperator(Cairo.Operator.DEST_OUT);
-            cr.setSourceRGBA(0, 0, 0, 1);
-            cr.fillPreserve();
-            cr.setOperator(Cairo.Operator.OVER);
-            cr.setSource(this._fade(w, .13 * a));
-            cr.fill();
-            line();
-            cr.setLineWidth(1.1 + .7 * (1 - z));
-            cr.setSource(this._fade(w, a));
-            cr.stroke();
-        }
+    _halo(cr, x, y, r, c, a) {
+        const g = new Cairo.RadialGradient(x, y, 0, x, y, r);
+        g.addColorStopRGBA(0, ...c, a);
+        g.addColorStopRGBA(.5, ...c, a * .32);
+        g.addColorStopRGBA(1, ...c, 0);
+        cr.setSource(g);
+        cr.arc(x, y, r, 0, 2 * Math.PI);
+        cr.fill();
     }
 
-    /** Северный свет: два занавеса, высота складок идёт за частотами. */
-    _lights(cr, w, h, t) {
-        const n = Math.round(w / 3), st = w / n;
-        cr.setAntialias(Cairo.Antialias.NONE);
-        for (let l = 1; l >= 0; l--) {
+    /** Клавиши: звучащая нота нажимает клавишу, и над ней поднимается полоска. */
+    _keys(cr, w, h, t, dt) {
+        const oct = 3, n = oct * 12, pad = 16, ww = (w - 2 * pad) / (oct * 7), yk = h * .66, bot = h * .95, H = yk, black = i => [1, 3, 6, 8, 10].includes(i % 12);
+        const ks = this._ks ??= Array.from({length: n}, () => ({slow: 0, lit: 0, held: 0, on: false})), quiet = (this.link?.loud ?? 0) < .02;
+        const b = ks.map((_k, i) => this._at(.04 + .84 * i / n)), box = (x, y, bw, bh, r) => {
+            r = Math.max(.1, Math.min(r, bw / 2, bh / 2));
+            cr.newSubPath();
+            cr.arc(x + bw - r, y + r, r, -Math.PI / 2, 0);
+            cr.arc(x + bw - r, y + bh - r, r, 0, Math.PI / 2);
+            cr.arc(x + r, y + bh - r, r, Math.PI / 2, Math.PI);
+            cr.arc(x + r, y + r, r, Math.PI, 1.5 * Math.PI);
+            cr.closePath();
+        };
+        let bars = this._bar1 ??= [];
+        ks.forEach((k, i) => {
+            k.held += dt;
+            const top = i && i < n - 1 && b[i] >= b[i - 1] && b[i] >= b[i + 1];
+            if (!k.on && k.held > .1 && !ks[i - 1]?.on && !ks[i + 1]?.on && !ks[i - 2]?.on && !ks[i + 2]?.on && ((top && b[i] > .1 && b[i] > k.slow * 1.05 + .012) || (quiet && Math.random() < dt * 1.5 / n))) {
+                k.on = true;
+                k.held = 0;
+                bars.push({i, y: 0, len: 0, grow: true, f: Math.min(1, .5 + b[i])});
+            } else if (k.on && k.held > (quiet ? .45 : .12) && (b[i] < k.slow * .98 || k.held > .9)) {
+                k.on = false;
+                k.held = 0;
+                bars.forEach(q => {
+                    if (q.i === i)
+                        q.grow = false;
+                });
+            }
+            k.slow += (b[i] - k.slow) * (1 - Math.exp(-dt * 5));
+            k.lit += ((k.on ? 1 : 0) - k.lit) * (1 - Math.exp(-dt * (k.on ? 40 : 7)));
+        });
+        const at = i => black(i) ? [pad + ww * (Math.floor(i / 12) * 7 + [0, 1, 0, 2, 0, 0, 4, 0, 5, 0, 6][i % 12]), ww * .30] : [pad + ww * (Math.floor(i / 12) * 7 + [0, 0, 1, 0, 2, 3, 0, 4, 0, 5, 0, 6][i % 12] + .5), ww * .5 - .5];
+        for (const q of bars) {
+            q[q.grow ? 'len' : 'y'] += dt * .42;
+            const [x, hw] = at(q.i), y1 = yk - q.y * H, y0 = y1 - Math.max(q.len * H, 5), a = Math.max(0, Math.min(1, y0 / (h * .3) + .1)) * q.f, r = black(q.i) ? hw : hw * .62, c = this._col(q.i / n);
+            if (y1 < 0)
+                continue;
+            this._halo(cr, x, (y0 + y1) / 2, (y1 - y0) / 2 + 9, c, a * .4);
+            cr.setSourceRGBA(...c, a * .9);
+            box(x - r, y0, 2 * r, y1 - y0, 2.5);
+            cr.fill();
+        }
+        this._bar1 = bars.filter(q => q.y < 1.1).slice(-40);
+        for (const pass of [false, true]) {
             for (let i = 0; i < n; i++) {
-                const u = (i + .5) / n, edge = Math.min(1, Math.sin(Math.PI * u) * 2), k0 = 5 - l * 1.2;
-                const q = Math.min(1, this._at(u) * 1.25), f = .5 + .5 * Math.sin(u * k0 * 4 + t * (.5 + .2 * l) + 2.2 * Math.sin(u * k0 + t * .2 + l * 2));
-                const y = h * (.90 - .12 * l) + h * .05 * Math.sin(u * k0 + t * .4 + l * 1.7), len = h * (.26 + .60 * q) * (.75 + .25 * f), a = (.30 + .62 * q) * (.4 + .6 * f) * edge * (l ? .7 : .95);
-                const g = new Cairo.LinearGradient(0, y + h * .04, 0, y - len), c0 = this._col(.18 + .62 * u + .1 * l), c1 = this._col(l ? 1 - .5 * u : .55 * u);
-                g.addColorStopRGBA(0, ...c0, 0);
-                g.addColorStopRGBA(.10, ...c0, a);
-                g.addColorStopRGBA(.5, ...c0.map((x, j) => (x + c1[j]) / 2), a * .42);
-                g.addColorStopRGBA(1, ...c1, 0);
-                cr.setSource(g);
-                cr.rectangle(i * st, y - len, st, len + h * .04);
+                if (black(i) !== pass)
+                    continue;
+                const [x, hw] = at(i), l = ks[i].lit, c = this._col(i / n), e = pass ? yk + (bot - yk) * .6 : bot;
+                cr.setSourceRGBA(...(pass ? [.05, .06, .08] : [.93, .95, .96]), 1);
+                box(x - hw, yk, 2 * hw, e - yk, 2);
+                cr.fillPreserve();
+                cr.setSourceRGBA(...c, (pass ? .08 : .05) + .85 * l);
                 cr.fill();
             }
         }
+        cr.setSource(this._fade(w, .9));
+        cr.rectangle(pad, yk - 1.5, w - 2 * pad, 1.5);
+        cr.fill();
+    }
+
+    /** Струны: каждая дрожит от своей части звука. */
+    _strings(cr, w, h, t, dt) {
+        const N = 40, gap = h / 6.3, st = this._st ??= Array.from({length: 6}, () => ({a: 0, slow: 0, ph: 0}));
+        cr.setLineWidth(1);
+        for (let k = 1; k < 16; k++) {
+            const x = Math.round(w * (1 - Math.pow(2, -k / 12)) * 1.5) + .5;
+            cr.setSourceRGBA(.5, .55, .6, .18);
+            cr.moveTo(x, gap * .4);
+            cr.lineTo(x, h - gap * .4);
+            cr.stroke();
+        }
+        st.forEach((q, i) => {
+            const a = Math.max(...Array.from({length: 7}, (_x, j) => this.link?.bands[2 + i * 6 + j] ?? 0)), to = Math.max(.07 + .05 * Math.sin(t * .7 + i * 1.3), Math.min(1, Math.pow(a, 1.1) * .8 + Math.max(0, a - q.slow) * 3.4));
+            q.slow += (a - q.slow) * (1 - Math.exp(-dt * 6));
+            q.a += (to - q.a) * (1 - Math.exp(-dt * (to > q.a ? 30 : 3.2)));
+            q.ph += dt * (7 + i * 1.7);
+            const y0 = gap * (.65 + i), A = q.a * gap * .95, env = u => A * Math.hypot(.80 * Math.sin(Math.PI * u), .32 * Math.sin(2 * Math.PI * u));
+            cr.moveTo(0, y0);
+            for (let j = 1; j <= N; j++)
+                cr.lineTo(j / N * w, y0 - env(j / N));
+            for (let j = N - 1; j >= 0; j--)
+                cr.lineTo(j / N * w, y0 + env(j / N));
+            cr.closePath();
+            cr.setSource(this._fade(w, .20));
+            cr.fillPreserve();
+            cr.setLineWidth(.8);
+            cr.setSource(this._fade(w, .30));
+            cr.stroke();
+            const line = () => {
+                for (let j = 0; j <= N; j++) {
+                    const u = j / N, y = y0 + A * (.72 * Math.sin(Math.PI * u) * Math.sin(q.ph) + .28 * Math.sin(2 * Math.PI * u) * Math.sin(q.ph * 1.9 + 1));
+                    j ? cr.lineTo(u * w, y) : cr.moveTo(0, y);
+                }
+            };
+            line();
+            cr.setLineWidth(6);
+            cr.setSource(this._fade(w, .10 + .15 * q.a));
+            cr.strokePreserve();
+            cr.setLineWidth(2.3 - i * .25);
+            cr.setSource(this._fade(w, .6 + .4 * Math.min(1, q.a * 2)));
+            cr.stroke();
+        });
+    }
+
+    /** Пластинка: крутится под музыку, вокруг спектр. */
+    _vinyl(cr, w, h, t, dt) {
+        const l = this.link, cx = w / 2, cy = h / 2, R = h * .34, low = l?.low ?? 0, live = (l?.loud ?? 0) > .02;
+        this._spin = ((this._spin ?? 0) + dt * (live ? 3.49 : .5)) % (2 * Math.PI);
+        this._halo(cr, cx, cy, R * (1.9 + .4 * low), this._col(.5), .25 + .35 * low);
+        cr.setLineWidth(1.3);
+        for (let k = 0; k < 6; k++) {
+            const z = (k / 6 + t * .1) % 1, r = R * 1.5 + z * (w / 2 - R * 1.5), a = (1 - z) * Math.min(1, z * 6) * (.22 + .6 * low);
+            for (const s of [0, Math.PI]) {
+                cr.setSourceRGBA(...this._col(.15 + .7 * z), a);
+                cr.newSubPath();
+                cr.arc(cx, cy, r, s - .5, s + .5);
+                cr.stroke();
+            }
+        }
+        cr.setLineCap(Cairo.LineCap.ROUND);
+        cr.setLineWidth(2);
+        for (let i = 0; i < 64; i++) {
+            const k = (i < 32 ? i : 63 - i) / 31, v = Math.pow(this._at(k), 1.2), a = i / 64 * 2 * Math.PI + Math.PI / 2, r1 = R + 5 + v * R * .42;
+            cr.setSourceRGBA(...this._col(k), .95);
+            cr.moveTo(cx + Math.cos(a) * (R + 4), cy + Math.sin(a) * (R + 4));
+            cr.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
+            cr.stroke();
+        }
+        cr.setSourceRGBA(.05, .055, .065, 1);
+        cr.arc(cx, cy, R, 0, 2 * Math.PI);
+        cr.fill();
+        cr.setLineWidth(.7);
+        for (let r = R * .42, j = 0; r < R * .97; r += 2.6, j++) {
+            cr.setSourceRGBA(...this._col(r / R), .10 + .5 * Math.max(0, low - .2) * (.5 + .5 * Math.sin(j * .9 - t * 9)));
+            cr.newSubPath();
+            cr.arc(cx, cy, r, 0, 2 * Math.PI);
+            cr.stroke();
+        }
+        for (const [a0, d, k] of [[-.95, .34, .16], [-.95 + Math.PI, .34, .16], [.55, .16, .08], [.55 + Math.PI, .16, .08]]) {      // блики стоят на месте, крутится только диск
+            for (let j = 1; j <= 4; j++) {
+                cr.setSourceRGBA(1, 1, 1, k / 4);
+                cr.moveTo(cx, cy);
+                cr.arc(cx, cy, R * .98, a0 - d * j / 4, a0 + d * j / 4);
+                cr.closePath();
+                cr.fill();
+            }
+        }
+        const rl = R * .36, ca = Math.cos(this._spin), sa = Math.sin(this._spin), g = new Cairo.LinearGradient(cx - rl * ca, cy - rl * sa, cx + rl * ca, cy + rl * sa);
+        g.addColorStopRGBA(0, ...this._col(0), 1);
+        g.addColorStopRGBA(1, ...this._col(.62), 1);
+        cr.setSource(g);
+        cr.arc(cx, cy, rl, 0, 2 * Math.PI);
+        cr.fill();
+        cr.setSourceRGBA(1, 1, 1, .9);
+        cr.arc(cx + rl * .55 * ca, cy + rl * .55 * sa, rl * .11, 0, 2 * Math.PI);
+        cr.fill();
+        cr.setSourceRGBA(.05, .06, .08, 1);
+        cr.arc(cx, cy, R * .045, 0, 2 * Math.PI);
+        cr.fill();
+        const px = cx + R * 1.34, py = cy - R * .86, dark = this._sub.get_theme_node().get_foreground_color().red > 128 ? .85 : .42;      // тонарм
+        cr.setSourceRGBA(dark, dark, dark, 1);
+        cr.setLineWidth(R * .055);
+        cr.moveTo(px, py);
+        cr.lineTo(px - R * .02, cy - R * .22);
+        cr.lineTo(cx + R * .69, cy + R * .11);
+        cr.stroke();
+        cr.setLineWidth(R * .11);
+        cr.moveTo(cx + R * .79, cy + R * .06);
+        cr.lineTo(cx + R * .69, cy + R * .11);
+        cr.stroke();
+        cr.arc(px, py, R * .125, 0, 2 * Math.PI);
+        cr.fill();
+    }
+
+    /** Ноты: стан колышется, ноты приходят справа в ритм музыки. */
+    _notes(cr, w, h, t, dt) {
+        const l = this.link, g = h * .118, mid = h * .53, loud = Math.min(1, (l?.loud ?? 0) * 1.3), cl = 30, lo = (cl + g * 1.9) / w, vel = .12;
+        this._amp = (this._amp ?? 0) + (g * (.16 + .8 * loud) - (this._amp ?? 0)) * (1 - Math.exp(-dt * 6));
+        const sway = u => this._amp * (Math.sin(u * 5.2 - t * 1.1) + .45 * Math.sin(u * 9.1 - t * 1.7 + 1));
+        cr.setLineWidth(1.1);
+        for (let i = -2; i <= 2; i++) {
+            for (let j = 0; j <= 48; j++)
+                j ? cr.lineTo(j / 48 * w, mid + i * g + sway(j / 48)) : cr.moveTo(0, mid + i * g + sway(0));
+            cr.setSource(this._fade(w, .45));
+            cr.stroke();
+        }
+        cr.setLineCap(Cairo.LineCap.ROUND);
+        cr.setLineJoin(Cairo.LineJoin.ROUND);
+        const c0 = this._col(.05), y0 = mid + g + sway(cl / w), p = CLEF.map(([x, y]) => [cl + x * g, y0 - y * g]), N = p.length - 1;
+        this._halo(cr, cl, y0 - g, g * 3.4, c0, .2 + .3 * loud);
+        cr.moveTo(...p[0]);
+        for (let j = 0; j < N; j++) {
+            const a = p[Math.max(0, j - 1)], b = p[j], c = p[j + 1], d = p[Math.min(N, j + 2)];
+            cr.curveTo(b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6, c[0], c[1]);
+        }
+        cr.setSourceRGBA(...c0, 1);
+        cr.setLineWidth(g * .27);
+        cr.stroke();
+        cr.arc(...p[N], g * .28, 0, 2 * Math.PI);
+        cr.fill();
+        const bands = l?.bands ?? [], slow = this._nslow ??= new Array(48).fill(0), beat = (l?.loud ?? 0), made = (x, pos, b) => ({x, pos, b, kind: 1 + Math.floor(Math.random() * 3), lit: .4}), wide = q => g * (q.kind === 3 ? 4.7 : 2.9) / w;
+        if (!this._nt) {
+            this._nt = [];
+            for (let x = lo + g / w; x < 1;) {
+                const q = made(x, Math.round(Math.random() * 8 - 4), Math.random());
+                this._nt.push(q);
+                x += wide(q);
+            }
+        }
+        const last = this._nt.at(-1), free = last ? 1.02 - last.x - wide(last) : 1;
+        if (free > 0 && (beat > (this._bslow ?? 0) * 1.05 + .01 || free > (loud < .02 ? .14 : .05))) {
+            let e = 0, b = Math.random();
+            for (let i = 4; i < 36; i++) {
+                const z = (bands[i] ?? 0) - slow[i] * .9;
+                if (loud > .02 && z > e)
+                    [e, b] = [z, (i - 4) / 32];
+            }
+            this._nt.push(made(1.02, Math.round(-4 + 8 * Math.min(1, b * 1.25)), b));
+        }
+        this._bslow = (this._bslow ?? 0) + (beat - (this._bslow ?? 0)) * (1 - Math.exp(-dt * 5));
+        for (let i = 0; i < 48; i++)
+            slow[i] += ((bands[i] ?? 0) - slow[i]) * (1 - Math.exp(-dt * 4));
+        const head = (x, y, r) => {
+            cr.save();
+            cr.translate(x, y);
+            cr.rotate(-.42);
+            cr.scale(1.28, .86);
+            cr.arc(0, 0, r, 0, 2 * Math.PI);
+            cr.restore();
+            cr.fill();
+        };
+        for (const q of this._nt) {
+            q.x -= vel * dt;
+            const e = Math.min(1, (bands[Math.round(4 + q.b * 32)] ?? 0) * 1.5), a = Math.max(0, Math.min(1, (1.02 - q.x) * 12, (q.x - lo) * 14));
+            q.lit += (e - q.lit) * (1 - Math.exp(-dt * (e > q.lit ? 25 : 5)));
+            if (!a)
+                continue;
+            const x = q.x * w, y = mid - q.pos * g / 2 + sway(q.x), r = g * .5 * (1 + .22 * q.lit), d = q.pos > 0 ? 1 : -1, sx = x - d * r * 1.08, ye = y + d * g * 2.9, c = this._col(q.x);
+            this._halo(cr, x, y, g * (1.5 + 1.5 * q.lit), c, a * (.16 + .45 * q.lit));
+            cr.setSourceRGBA(...c, a);
+            head(x, y, r);
+            cr.setLineWidth(g * .17);
+            cr.moveTo(sx, y);
+            cr.lineTo(sx, ye);
+            if (q.kind === 2)
+                cr.curveTo(sx + g * .1, ye - d * g * .5, sx + g * 1.1, ye - d * g * .7, sx + g * .8, ye - d * g * 1.5);
+            cr.stroke();
+            if (q.kind === 3) {
+                const x2 = x + g * 2.1, y2 = y + sway(x2 / w) - sway(q.x) - g * .5, s2 = x2 - d * r * 1.08;
+                head(x2, y2, r);
+                cr.moveTo(s2, y2);
+                cr.lineTo(s2, y2 + d * g * 2.9);
+                cr.stroke();
+                cr.setLineWidth(g * .4);
+                cr.moveTo(sx, ye);
+                cr.lineTo(s2, y2 + d * g * 2.9);
+                cr.stroke();
+            }
+        }
+        this._nt = this._nt.filter(q => q.x > lo);
     }
 
     /** Искры: чем громче частота, тем чаще и выше они взлетают. */

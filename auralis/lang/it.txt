@@ -506,7 +506,6 @@ Con gli effetti visivi spenti non c'è immagine e il clic non cambia nulla.
 Il Bluetooth suona in ritardo e l’altro dispositivo lo aspetta. Nei video quindi l’audio può restare un po’ indietro rispetto all’immagine.
 Cuffie Bluetooth
 La ricerca del suono riproduce la tua musica in due versioni e tu scegli la migliore. Dopo dieci confronti ottieni la curva «Il mio suono» nella pagina «Equalizzatore».
-Il controllo dell’udito invia suoni deboli a un orecchio per volta. Servono cuffie, silenzio e musica in pausa.
 In «Impostazioni» attiva «Secondo dispositivo» e scegli dove inviare anche l’audio.
 In «Impostazioni» scegli «Salva la scena in un file» oppure fai clic destro su una scena nello «Studio».
 Nello «Studio», nell’elenco dei dispositivi e nel widget
@@ -520,12 +519,11 @@ Scegli il dispositivo qui sotto
 Disattivato
 Si disattiva in «Impostazioni», sezione «Cuffie Bluetooth».
 La voce dell’interlocutore non si abbassa: il programma che ascolta il microfono non cambia.
-Creste
 Volume durante la chiamata
 Volume del secondo
-##500
 Dieci confronti sulla tua musica e avrai la tua curva di equalizzazione
 Per «{n}»
+##500
 Nessun controllo ancora per questo dispositivo
 Aggiungi una scena da un file
 Quota del volume principale
@@ -544,9 +542,9 @@ Audio su due dispositivi insieme
 Suono su misura
 Scintille
 I tasti del volume cambiano entrambi i dispositivi.
-##520
 Dove altro
 Orecchio sinistro
+##520
 A basso volume l’orecchio sente meno i bassi e gli alti. Auralis li aggiunge in base al volume. A pieno volume non cambia nulla
 A pieno volume non cambia nulla, quindi puoi lasciarla sempre attiva.
 Per esempio cuffie e casse. Auralis le sincronizza da solo.
@@ -565,9 +563,9 @@ Mostra la carica
 Ricorda la stanza: dopo una pausa della musica non ricomincia
 Correzione dal controllo dell’udito
 Poi Auralis alza un po’ le frequenze che senti meno: al massimo di 8 dB e separatamente per ogni orecchio.
-##540
 Compare tra le scene e si attiva subito. Le altre impostazioni non cambiano
 Clic destro: salva in un file o elimina
+##540
 Orecchio destro
 Avvisa quando è scarica
 Controlla…
@@ -575,7 +573,6 @@ Controllo dell’udito
 Risultato eliminato
 Il risultato resta solo sul tuo computer e vale per il dispositivo usato. Non è un test medico.
 Sfasamento del secondo
-Aurora boreale
 Scelta ora: {n}
 Ora non collegato
 Intensità della correzione
@@ -586,15 +583,14 @@ Un avviso sullo schermo al 15 %
 Salva in un file…
 Salva la scena in un file
 Scena «{n}» aggiunta e attiva
-##560
 Scena «{n}» salvata in un file
 Suoni deboli in ogni orecchio, circa tre minuti in cuffia. Non sostituisce il medico
 Piano ma pieno
+##560
 Più piano durante la chiamata
 Elimina il risultato
 I dispositivi si sincronizzano da soli. Se uno si sente ancora prima, sposta «Sfasamento del secondo».
 Più la musica è bassa, meno l’orecchio sente i bassi e gli alti. Auralis li recupera in base al volume del dispositivo.
-Fai clic su di essa nello «Studio», nella mini finestra o nel widget e cambierà: onda, barre, orbita, creste, aurora boreale, scintille.
 Non è un file di scena di Auralis
 Ora è il dispositivo principale, scegline un altro
 batteria {n} %
@@ -607,28 +603,23 @@ Fai partire una canzone che conosci bene e lasciala suonare.
 Senti tutte le frequenze in modo uniforme, quasi non serve correzione
 Sentirai due versioni, A e B. Passa dall’una all’altra quanto vuoi e scegli la più gradevole.
 Fatto. Questo è il tuo suono
-##580
 Ricomincia
 Come prima
 «Il mio suono» è attiva
 La curva compare nella pagina «Equalizzatore», in «Mie». Quella precedente viene sostituita.
+##580
 Il mio suono
 Indossa le cuffie e trova un posto silenzioso. Con le casse non funziona.
-Premi appena senti il suono
 Troviamo il suono che piace a te
 Nessuna differenza
 Vale solo per questo dispositivo. In «Impostazioni» puoi regolarla, disattivarla o eliminarla.
 Correzione attiva per questo dispositivo
 Correzione pronta: fino a +{n} dB dove senti meno
-Metti in pausa la musica, imposta un volume medio e non cambiarlo fino alla fine.
-Comparirà un suono debole. Premi «Sento» o la barra spaziatrice appena lo noti. Ci vogliono circa tre minuti.
 Vediamo quali frequenze senti meno
 Ripeti il controllo
-Troppo presto: non c’era ancora alcun suono. Aspetta di sentirlo
 C’è musica in riproduzione. Mettila in pausa e premi «Inizia».
 Non suona nulla. Avvia la musica.
 Sento
-##600
 Salva e attiva
 Confronto {a} di {b}
 Dopo dieci confronti avrai la tua curva. Le due versioni hanno lo stesso volume.
@@ -636,3 +627,17 @@ Non è un test medico. Se l’udito ti preoccupa, rivolgiti a un medico. Il risu
 Questa è meglio
 in ascolto
 ascolta
+Il controllo dell’udito invia un bip debole a un orecchio per volta e tu rispondi «Sento» o «Non sento». Non c’è fretta. Servono cuffie, silenzio e musica in pausa.
+##600
+Si ripeterà un bip debole. Rispondi «Sento» o «Non sento», senza fretta. Il fruscio delle cuffie non conta.
+Non sento
+Note
+Pianoforte
+Vinile
+Metti in pausa la musica, abbassa il volume a circa un terzo e non cambiarlo fino alla fine.
+Tastiera: spazio - sento, freccia sinistra - non sento
+Troppo forte: senti anche il bip più debole. Abbassa il volume e ricomincia.
+Troppo piano: alza il volume, controlla le cuffie e ricomincia.
+Senti i bip?
+Corde
+Fai clic su di essa nello «Studio», nella mini finestra o nel widget e cambierà: onda, barre, orbita, pianoforte, corde, vinile, note, scintille.
