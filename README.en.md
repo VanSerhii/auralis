@@ -6,6 +6,8 @@ Processes the sound of every app at once: surround, equalizer, boost, effects, h
 
 [Download](https://github.com/VanSerhii/auralis/releases/latest) · [Русский](README.md) · [Changelog](CHANGELOG.md) · [YouTube](https://www.youtube.com/@VanSerhii)
 
+<a href="https://youtu.be/2twYD01OXoA"><img src="docs/youtube-en.webp" alt="Video: Auralis in 2 minutes" width="560"></a>
+
 </div>
 
 ## Installation

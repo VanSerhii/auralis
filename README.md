@@ -6,6 +6,8 @@
 
 [Скачать](https://github.com/VanSerhii/auralis/releases/latest) · [English](README.en.md) · [Что нового](CHANGELOG.md) · [YouTube](https://www.youtube.com/@VanSerhii)
 
+<a href="https://youtu.be/1AiWs5AwgA0"><img src="docs/youtube-ru.webp" alt="Видео: Auralis за 2 минуты" width="560"></a>
+
 </div>
 
 ## Установка
