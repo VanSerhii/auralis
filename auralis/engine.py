@@ -45,6 +45,7 @@ lib.au_follow.restype = C.c_float
 for _f, _a in {
     "au_vis_free": [C.c_void_p], "au_follow": [C.c_char_p, FP, FP, C.c_int, C.c_float], "au_vis_flow": [C.c_void_p, FP, C.c_float, C.c_float, C.c_int],
     "au_wave": [C.c_void_p, C.POINTER(Pic), C.c_void_p, C.c_int, C.POINTER(C.c_int)], "au_bars": [C.c_void_p, C.POINTER(Pic), FP, FP, C.c_void_p, C.c_int], "au_orbit": [C.c_void_p, C.POINTER(Pic), FP, C.c_void_p, C.c_int],
+    "au_draw": [C.c_void_p, C.POINTER(Pic), C.c_int, C.c_int, C.c_float, FP, FP, C.c_void_p, C.c_int, C.POINTER(C.c_int)],
 }.items():
     getattr(lib, _f).argtypes = _a
 

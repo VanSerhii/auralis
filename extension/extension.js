@@ -19,7 +19,7 @@ import * as Slider from 'resource:///org/gnome/shell/ui/slider.js';
 const APP = 'io.github.vanserhii.Auralis', BUS = `${APP}.Service`, PATH = '/io/github/vanserhii/Auralis';
 const COLORS = ['#1c9bff', '#2ee6a6', '#d9ff7a'], SLEEP = [15, 30, 60, 90];
 const MINI = 'Auralis Mini';                   // то же имя, что в auralis/__init__.py
-const V = Clutter.Orientation.VERTICAL, KINDS = ['wave', 'bars', 'orbit'];
+const V = Clutter.Orientation.VERTICAL, KINDS = ['wave', 'bars', 'orbit', 'ridge', 'lights', 'sparks'];
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 
 /** Данные службы: состояние, команды и кадры спектра. */
@@ -339,7 +339,7 @@ class AuralisIndicator extends PanelMenu.Button {
     // ───── таймер сна ─────
     _left() {
         const at = this.link?.sleepAt ?? 0, left = at ? Math.max(0, at - Date.now()) / 1000 : 0, s = this.link?.s, t = left > 0 ? ` · ${left > 60 ? `${Math.ceil(left / 60)} ${s.labels.ui.min}` : `0:${String(Math.floor(left)).padStart(2, '0')}`}` : '';
-        const text = s ? (s.device.name || s.labels.ui.nodev) + t : '';
+        const text = s ? [s.device.name || s.labels.ui.nodev, s.device.bat >= 0 && s.device.bat !== null ? `${s.device.bat} %` : '', s.duck?.length ? s.labels.ui.calm : ''].filter(x => x).join(' · ') + t : '';
         if (this._sub.text !== text)
             this._sub.text = text;
     }
@@ -580,8 +580,138 @@ class AuralisIndicator extends PanelMenu.Button {
 
     _paintStage(area) {
         const cr = area.get_context(), [w, h] = area.get_surface_size();
-        this[{wave: '_wave', bars: '_bars', orbit: '_orbit'}[this._kind()]](cr, w, h, GLib.get_monotonic_time() / 1e6);
+        const t = GLib.get_monotonic_time() / 1e6, kind = this._kind(), dt = Math.min(.1, t - (this._seenAt ?? t));
+        this._seenAt = t;
+        if (kind !== this._pic1) {                // щелчок: прежняя картина тает, новая проступает
+            [this._pic0, this._pic1, this._picAt] = [this._pic1, kind, t];
+            this._rows = null;
+            this._dots = [];
+        }
+        const k = (t - this._picAt) / .5, fade = this._pic0 && k < 1 && (this.link?.s?.options.visual_fade ?? true);
+        for (const [name, a] of fade ? [[this._pic0, 1 - k], [kind, k]] : [[kind, 1]]) {
+            cr.save();
+            if (fade)
+                cr.pushGroup();
+            this[`_${name}`](cr, w, h, t, dt);
+            if (fade) {
+                cr.popGroupToSource();
+                cr.paintWithAlpha(a * a * (3 - 2 * a));
+            }
+            cr.restore();
+        }
         cr.$dispose();
+    }
+
+    /** Громкость частоты в точке u от 0 до 1, сглаженная по соседям. */
+    _at(u) {
+        const b = this.link?.bands, x = Math.max(0, Math.min(1, u)) * 43 + 1, i = Math.floor(x), f = x - i;
+        if (!b)
+            return 0;
+        const g = j => ((b[Math.max(0, j - 1)] ?? 0) + 2 * (b[j] ?? 0) + (b[Math.min(47, j + 1)] ?? 0)) / 4;
+        return g(i) + (g(i + 1) - g(i)) * f;
+    }
+
+    /** Гребни: прошлые мгновения уходят вдаль, ближний закрывает дальние. */
+    _ridge(cr, w, h, t, dt) {
+        const N = 30, R = 10, now = Array.from({length: N + 1}, (_x, j) => Math.pow(this._at(j / N), 1.25) * Math.min(1, Math.sin(Math.PI * j / N) * 2.2));
+        this._rows ??= Array.from({length: R + 1}, () => now.map(v => v * .5));
+        this._run = (this._run ?? 0) + dt / .11;
+        if (this._run >= 1) {
+            this._run %= 1;
+            this._rows.pop();
+            this._rows.unshift(now);
+        }
+        for (let i = R; i >= 0; i--) {
+            const z = i ? (i - 1 + this._run) / R : 0, row = i ? this._rows[i - 1] : now, sc = 1 - .36 * z, y0 = h * (.90 - .46 * z), x0 = w / 2 * (1 - sc * .94), ww = w * sc * .94, amp = h * .50 * sc, a = (1 - z) * (1 - z) * .9 + .1 * (1 - z);
+            const p = row.map((v, j) => [x0 + ww * j / N, y0 - amp * v - h * .012 * Math.sin(Math.PI * j / N) * (1 + Math.sin(j * .5 + t + i))]);
+            const line = () => {
+                cr.moveTo(...p[0]);
+                for (let j = 0; j < N; j++) {
+                    const q = p[Math.max(0, j - 1)], b = p[j], c = p[j + 1], d = p[Math.min(N, j + 2)];
+                    cr.curveTo(b[0] + (c[0] - q[0]) / 6, b[1] + (c[1] - q[1]) / 6, c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6, c[0], c[1]);
+                }
+            };
+            line();
+            cr.lineTo(p[N][0], y0 + 2);
+            cr.lineTo(p[0][0], y0 + 2);
+            cr.closePath();
+            cr.setOperator(Cairo.Operator.DEST_OUT);
+            cr.setSourceRGBA(0, 0, 0, 1);
+            cr.fillPreserve();
+            cr.setOperator(Cairo.Operator.OVER);
+            cr.setSource(this._fade(w, .13 * a));
+            cr.fill();
+            line();
+            cr.setLineWidth(1.1 + .7 * (1 - z));
+            cr.setSource(this._fade(w, a));
+            cr.stroke();
+        }
+    }
+
+    /** Северный свет: два занавеса, высота складок идёт за частотами. */
+    _lights(cr, w, h, t) {
+        const n = Math.round(w / 3), st = w / n;
+        cr.setAntialias(Cairo.Antialias.NONE);
+        for (let l = 1; l >= 0; l--) {
+            for (let i = 0; i < n; i++) {
+                const u = (i + .5) / n, edge = Math.min(1, Math.sin(Math.PI * u) * 2), k0 = 5 - l * 1.2;
+                const q = Math.min(1, this._at(u) * 1.25), f = .5 + .5 * Math.sin(u * k0 * 4 + t * (.5 + .2 * l) + 2.2 * Math.sin(u * k0 + t * .2 + l * 2));
+                const y = h * (.90 - .12 * l) + h * .05 * Math.sin(u * k0 + t * .4 + l * 1.7), len = h * (.26 + .60 * q) * (.75 + .25 * f), a = (.30 + .62 * q) * (.4 + .6 * f) * edge * (l ? .7 : .95);
+                const g = new Cairo.LinearGradient(0, y + h * .04, 0, y - len), c0 = this._col(.18 + .62 * u + .1 * l), c1 = this._col(l ? 1 - .5 * u : .55 * u);
+                g.addColorStopRGBA(0, ...c0, 0);
+                g.addColorStopRGBA(.10, ...c0, a);
+                g.addColorStopRGBA(.5, ...c0.map((x, j) => (x + c1[j]) / 2), a * .42);
+                g.addColorStopRGBA(1, ...c1, 0);
+                cr.setSource(g);
+                cr.rectangle(i * st, y - len, st, len + h * .04);
+                cr.fill();
+            }
+        }
+    }
+
+    /** Искры: чем громче частота, тем чаще и выше они взлетают. */
+    _sparks(cr, w, h, t, dt) {
+        const base = h * .94, dots = this._dots;
+        for (let i = 0; i < 24; i++) {
+            const u = (i + .5) / 24, q = this._at(u), x = (.06 + .88 * u) * w, r = w / 15, a = (.06 + .42 * q) * Math.min(1, Math.sin(Math.PI * u) * 1.6);
+            const g = new Cairo.RadialGradient(0, 0, 0, 0, 0, r), c = this._col(u);
+            g.addColorStopRGBA(0, ...c, a * .6);
+            g.addColorStopRGBA(1, ...c, 0);
+            cr.save();
+            cr.translate(x, base);
+            cr.scale(1, .3 + 1.1 * q);
+            cr.setSource(g);
+            cr.arc(0, 0, r, 0, 2 * Math.PI);
+            cr.fill();
+            cr.restore();
+            if (dots.length < 70 && Math.random() < dt * (.25 + 7 * q * q))
+                dots.push({u: u + (Math.random() - .5) / 24, y: 0, v: .40 + .95 * q + .3 * Math.random(), life: 1, r: .9 + 1.3 * Math.random() * (.5 + q), p: Math.random() * 6});
+        }
+        for (const d of dots) {
+            d.life -= dt / 1.5;
+            d.v *= 1 - .9 * dt;
+            d.y += d.v * dt * .75;
+            const x = (.06 + .88 * d.u) * w + Math.sin(t * 1.4 + d.p) * 4, y = base - d.y * h, a = Math.max(0, Math.min(1, d.life * 1.6)) * Math.min(1, d.y * 14), c = this._col(d.u);
+            const halo = new Cairo.RadialGradient(x, y, 0, x, y, d.r * 4.5), tail = new Cairo.LinearGradient(0, y, 0, y + 5 + d.v * 14);
+            halo.addColorStopRGBA(0, ...c, a * .5);
+            halo.addColorStopRGBA(.4, ...c, a * .15);
+            halo.addColorStopRGBA(1, ...c, 0);
+            cr.setSource(halo);
+            cr.arc(x, y, d.r * 4.5, 0, 2 * Math.PI);
+            cr.fill();
+            tail.addColorStopRGBA(0, ...c, a * .6);
+            tail.addColorStopRGBA(1, ...c, 0);
+            cr.setSource(tail);
+            cr.moveTo(x - d.r * .8, y);
+            cr.lineTo(x + d.r * .8, y);
+            cr.lineTo(x, y + 5 + d.v * 14);
+            cr.closePath();
+            cr.fill();
+            cr.setSourceRGBA(...c, a);
+            cr.arc(x, y, d.r, 0, 2 * Math.PI);
+            cr.fill();
+        }
+        this._dots = dots.filter(d => d.life > 0);
     }
 
     _bars(cr, w, h) {

@@ -32,7 +32,7 @@ Auralis adds its own output device to the system. Apps play into it, it processe
 
 ## Contents
 
-[Studio](#studio) · [Scenes](#scenes) · [Surround sound](#surround-sound) · [Equalizer](#equalizer) · [Effects](#effects) · [Headphones](#headphones) · [Mixer](#mixer) · [Microphone](#microphone) · [Widget](#gnome-widget) · [Mini window](#mini-window-undo-and-sleep-timer) · [Appearance](#appearance) · [Keys](#keys-and-commands) · [Settings](#settings)
+[Studio](#studio) · [Scenes](#scenes) · [Surround sound](#surround-sound) · [Equalizer](#equalizer) · [Made for you](#sound-made-for-you) · [Effects](#effects) · [Headphones](#headphones) · [Mixer](#mixer) · [Microphone](#microphone) · [Widget](#gnome-widget) · [Mini window](#mini-window-undo-and-sleep-timer) · [Appearance](#appearance) · [Keys](#keys-and-commands) · [Settings](#settings)
 
 ## Studio
 
@@ -65,6 +65,7 @@ Ready sets of settings. One click in the window, widget or mini window, or a key
 | Night | none | Night Mode, clear voice |
 | Laptop | 3D | +5 dB of boost, bass with harmonics, clear voice, the laptop speakers curve |
 
+- **Share a scene.** One scene is saved to a small file you can open on another computer. The file holds only sound.
 - **Your own scenes.** Set up the sound and press “Save as scene”.
 - **A scene for a device.** Tie a scene to speakers or headphones and it turns on with them.
 - **Auto scenes.** Tie a scene to an app, see [Mixer](#mixer).
@@ -104,6 +105,14 @@ Music keeps playing when you switch scenes.
 - **Purpose:** movies, games, footsteps in games, voice forward, podcasts and lectures, TV.
 - **Devices:** laptop speakers, small speaker, earbuds, car.
 
+## Sound made for you
+
+Everything is in Settings, under “Sound made for you”.
+
+- **Quiet but full.** At low volume the ear hears bass and treble less, and Auralis brings them back. At full volume nothing changes.
+- **Sound finder.** Ten comparisons of two versions of your own music give you your own equalizer curve.
+- **Hearing check.** Quiet tones in each ear, about three minutes with headphones. Then the frequencies you hear less are raised a little: up to 8 dB, separately for each ear and device. This is not a medical test, and the result stays on your computer.
+
 ## Effects
 
 ![Effects page: cards with live pictures](docs/effects-en.webp)
@@ -139,6 +148,9 @@ Music keeps playing when you switch scenes.
 - Volume of each app up to 150 %, and mute.
 - **Auto scenes.** Pick a scene in the app's row. The app plays and the scene turns on. A few seconds after it goes quiet, your previous settings return. Change the sound by hand and the auto scene steps back.
 - **Bypass.** The app's sound goes straight to the device.
+- **Sound on two devices at once.** Turn it on in Settings. The devices line up in time; the second one has its own volume and shift. With Bluetooth the main device waits for the second, so in videos the sound may lag slightly.
+- **Quieter during a call.** While an app listens to the microphone, the others play quieter. Tabs of one browser cannot be told apart.
+- Battery level of Bluetooth headphones, if they report it to the computer.
 
 ## Microphone
 
@@ -162,7 +174,8 @@ The real microphone is on only while some app is listening to it. The only thing
 - Volume of separate apps: up to four, or two on a low screen. Click an icon to mute the app.
 - Undo and sleep timer.
 - “Quit completely” button.
-- Wave, bars or orbit. Click the picture to change it.
+- Battery level of Bluetooth headphones next to the device name.
+- Six pictures: wave, bars, orbit, ridges, northern lights, sparks. Click the picture to change it.
 
 ## Mini window, undo and sleep timer
 
@@ -178,7 +191,7 @@ The real microphone is on only while some app is listening to it. The only thing
 
 - Five ready palettes, the system colour or three colours of your own. The app can pick the ends of the gradient for you.
 - Dark theme, light theme or the same as the system.
-- Live picture in the Studio: wave, bars or orbit. Click the picture to change it, in the main window and in the mini window.
+- Live picture in the Studio: wave, bars, orbit, ridges, northern lights or sparks. One flows smoothly into the next. Click the picture to change it, in the main window and in the mini window.
 
 ![Live pictures: wave, bars, orbit](docs/visuals-en.webp)
 

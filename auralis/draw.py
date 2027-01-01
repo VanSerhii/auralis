@@ -244,7 +244,7 @@ class Canvas(Gtk.Widget):
 
 
 # ───────── главный экран ─────────
-PICS = ("wave", "bars", "orbit")
+PICS = ("wave", "bars", "orbit", "ridge", "lights", "sparks")
 
 
 def turn(ov, vis):
@@ -254,7 +254,7 @@ def turn(ov, vis):
     def go():
         if PAL["fx"]:
             k = cl.opt("visual")
-            cl.option("visual", PICS[(PICS.index(k) + 1) % 3 if k in PICS else 1])
+            cl.option("visual", PICS[(PICS.index(k) + 1) % len(PICS) if k in PICS else 1])
 
     def up(g, _n, x, y):
         w = ov.pick(x, y, Gtk.PickFlags.DEFAULT)
@@ -286,14 +286,15 @@ class Visual(Canvas):
         self.low = low                           # высота, когда эффекты выключены
         self.clear, self.t, self.still = clear, cl.t, Gtk.Settings.get_default()
         self.vis, self.pic, self.size, self.buf, self.top = lib.au_vis_new(), Pic(), None, None, C.c_int()
+        self.kind, self.old, self.since = None, -1, 0          # картина, та, что сейчас уходит, и когда началась смена
         weakref.finalize(self, lib.au_vis_free, self.vis)
 
     @property
     def fps(self):
-        return 62 if self.cl.quiet < 3 else 31          # в тишине волна плывёт медленно: вдвое реже - на глаз то же самое
+        return 31 if self.cl.quiet >= 3 or self.kind == 4 else 42 if self.kind in (3, 5) else 62          # в тишине волна плывёт медленно: вдвое реже - на глаз то же самое
 
     def animate(self):
-        return PAL["fx"] and (self.cl.quiet < 1.5 or self.still.get_property("gtk-enable-animations"))
+        return PAL["fx"] and (self.cl.quiet < 1.5 or self.old >= 0 or self.still.get_property("gtk-enable-animations"))
 
     def do_measure(self, o, _for):
         v = (self._mh if PAL["fx"] else self.low) if o == Gtk.Orientation.VERTICAL else self._mw
@@ -315,13 +316,16 @@ class Visual(Canvas):
             self.size, self.buf = (p.pw, p.ph), C.create_string_buffer(row * p.ph)
         dt, self.t = min(.1, max(0, cl.t - self.t)), cl.t
         lib.au_vis_flow(self.vis, cl.bands, p.t, dt, cl.quiet > .6)
-        y0, y1 = 0, p.ph
-        if kind == "bars":
-            lib.au_bars(self.vis, p, cl.bands, cl.peaks, self.buf, row)
-        elif kind == "orbit":
-            lib.au_orbit(self.vis, p, cl.bands, self.buf, row)
-        else:
-            y1, y0 = lib.au_wave(self.vis, p, self.buf, row, self.top), self.top.value
+        new = PICS.index(kind) if kind in PICS else 0
+        if new != self.kind:
+            fade = self.kind is not None and cl.opt("visual_fade")
+            self.old, self.since, self.kind = self.kind if fade else -1, cl.t, new
+        k = (cl.t - self.since) / .5
+        if k >= 1 or k < 0:
+            self.old = -1
+        k = min(1, max(0, k))
+        y1 = lib.au_draw(self.vis, p, new, self.old, k * k * (3 - 2 * k), cl.bands, cl.peaks, self.buf, row, self.top)
+        y0 = self.top.value
         if y1 > y0:
             data = GLib.Bytes.new(C.string_at(self.buf, row * (y1 - y0)))
             s.append_texture(Gdk.MemoryTexture.new(p.pw, y1 - y0, Gdk.MemoryFormat.B8G8R8A8_PREMULTIPLIED, data, row), R(0, y0 / sc, p.pw / sc, (y1 - y0) / sc))
@@ -1164,3 +1168,55 @@ class MicScope(Canvas):
         text(self, s, 6, h - 10, tr("Слышит собеседник"), 12, pal(.55), True)
         t = tr("говорите") if self.cl.m["mic_on"] and d[-1][2] < .5 else tr("голос") if self.cl.m["mic_on"] else tr("микрофон спит")
         text(self, s, w - 6, 10, t, 12, pal(.6) if d[-1][2] > .5 else fade(fg, .55), d[-1][2] > .5, 1)
+
+
+class Ears(Canvas):
+    """Наушники спереди: светится то ухо, которое сейчас проверяется."""
+    __gtype_name__ = "AuEars"
+
+    def __init__(self, cl):
+        super().__init__(cl, h=150, hexpand=True)
+        self.ear = None
+
+    def side(self, ear):
+        self.ear = ear
+        self.queue_draw()
+
+    def paint(self, s, w, h, fg):
+        cx, cy, r = w / 2, h * .62, h * .40
+        stroke(s, arc(cx, cy, r, 180, 360), fade(fg, .30), 7)
+        for e, k in ((0, -1), (1, 1)):
+            on, x = self.ear == e, cx + k * r
+            c = pal(.15 if e == 0 else .6)
+            if on:
+                glow(s, x, cy + 10, 62, c, .45)
+                for i in range(3):
+                    a = (148, 212) if e == 0 else (-32, 32)
+                    stroke(s, arc(x + k * 16, cy + 12, 20 + 15 * i, *a), fade(c, .75 - .22 * i), 3)
+            fill(s, rpath(x - 13, cy - 16, 26, 56, 12), c if on else fade(fg, .28))
+
+
+class HearChart(Canvas):
+    """Поправка для каждого уха по частотам."""
+    __gtype_name__ = "AuHear"
+
+    def __init__(self, cl, g, freqs):
+        super().__init__(cl, h=170, hexpand=True)
+        self.g, self.f = g, freqs
+
+    def paint(self, s, w, h, fg):
+        n, base, top, st = len(self.f), h - 40, 14, w / len(self.f)
+        for v in (0, 4, 8):
+            y = base - (base - top) * v / 8
+            s.append_color(fade(fg, .12), R(26, y, w - 30, 1))
+            text(self, s, 2, y, f"+{v}" if v else "0", 10, fade(fg, .55))
+        st = (w - 34) / n
+        for i, f in enumerate(self.f):
+            x = 30 + (i + .5) * st
+            for e, k in ((0, -1), (1, 1)):
+                bh = max(4, (base - top) * self.g[e][i] / 8)
+                fill(s, rpath(x + (k - 1) * 7.5 + k, base - bh, 14, bh, min(5, bh / 2)), pal(.15 if e == 0 else .6))
+            text(self, s, x, base + 11, f"{f}" if f < 1000 else f"{f // 1000}k", 10, fade(fg, .6), align=.5)
+        for e, (t, x) in enumerate(((tr("Левое ухо"), w * .28), (tr("Правое ухо"), w * .60))):
+            disc(s, x, h - 9, 4, pal(.15 if e == 0 else .6))
+            text(self, s, x + 9, h - 9, t, 11, fade(fg, .75))

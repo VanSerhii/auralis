@@ -484,7 +484,6 @@ O portátil está a usar a bateria: a imagem viva, o brilho e o movimento estão
 ##460
 Sem o carregador, a imagem viva, o brilho e o movimento desligam-se sozinhos na janela e no widget. O som não muda
 É preciso quando fala pelos altifalantes. Está ligado de início, com o processamento do microfone.
-Nos primeiros segundos o programa aprende a sala e depois o eco desaparece. Se mover o portátil, volta a adaptar-se.
 É retirado o som que passa pelo Auralis. O dos programas sem processamento fica no microfone.
 Se o programa de chamadas já tem cancelamento de eco e a voz falha, desligue um dos dois.
 Sem o carregador, a imagem viva, o brilho e o movimento desligam-se sozinhos na janela e no widget. Ligue-o e voltam.
@@ -501,7 +500,139 @@ Com o processamento desligado, nada do que está abaixo atua. As suas definiçõ
 Para falar pelos altifalantes ligue o cancelamento de eco; com auscultadores não é preciso.
 Imagem viva. Um clique muda-a
 Também muda com um clique na imagem
-Clique nela no estúdio, na mini janela ou no widget e ela muda: onda, barras, órbita.
-##480
 O widget segue a janela até mudar a imagem no próprio widget. Pode voltar atrás nas Definições, na imagem do widget.
 Com os efeitos visuais desligados não há imagem e o clique não muda nada.
+##480
+O Bluetooth toca com atraso e o outro dispositivo espera por ele. Por isso, nos vídeos o som pode ficar um pouco atrás da imagem.
+Auscultadores Bluetooth
+A procura do som toca a sua música em duas versões e você escolhe a melhor. Após dez comparações surge a curva «O meu som» na página «Equalizador».
+O teste de audição toca sons baixos num ouvido de cada vez. É preciso auscultadores, silêncio e a música em pausa.
+Em «Definições», ligue «Segundo dispositivo» e escolha para onde mais enviar o som.
+Em «Definições», escolha «Guardar a cena num ficheiro» ou clique com o botão direito numa cena do «Estúdio».
+No «Estúdio», na lista de dispositivos e no widget
+O ficheiro só contém som: espacialidade, equalizador e efeitos. Não inclui os seus dados nem nomes de dispositivos.
+Liga-se em «Definições», secção «Som à sua medida». A intensidade está lá também.
+Liga-se na página «Microfone» ou em «Definições», secção «Chamadas».
+Ligue em «Definições», secção «Chamadas». Enquanto um programa ouve o microfone, os outros tocam mais baixo; depois o volume volta.
+Liga quando o dispositivo for ligado
+Segundo dispositivo
+Escolha o dispositivo abaixo
+Desligado
+Desliga-se em «Definições», secção «Auscultadores Bluetooth».
+A voz da outra pessoa não baixa: o programa que ouve o microfone não é alterado.
+Cristas
+Volume durante a chamada
+Volume do segundo
+##500
+Dez comparações com a sua música e terá a sua própria curva de equalizador
+Para «{n}»
+Ainda não há teste para este dispositivo
+Adicionar uma cena de um ficheiro
+Parte do volume principal
+A outra pessoa abre o ficheiro com «Adicionar uma cena de um ficheiro» e fica com a cena.
+Se a carga não aparece, os auscultadores não a comunicam ao computador.
+Se a chamada e a música estiverem no mesmo navegador, não dá para as separar e o volume fica igual.
+Se um dispositivo se ouvir antes do outro
+Gravar a voz também conta como conversa.
+A carga dos auscultadores Bluetooth aparece no «Estúdio», na lista de dispositivos e no widget. Aos 15 % surge um aviso.
+A carga aparece se os auscultadores a comunicarem ao computador.
+Carga dos auscultadores
+Chamadas
+O som vai para os dois dispositivos
+Som em dois dispositivos
+Som em dois dispositivos ao mesmo tempo
+Som à sua medida
+Faíscas
+As teclas de volume mudam os dois dispositivos em conjunto.
+##520
+Para onde mais
+Ouvido esquerdo
+Com o volume baixo o ouvido ouve pior os graves e os agudos. O Auralis acrescenta-os conforme o volume. No máximo nada muda
+No volume máximo não muda nada, por isso pode ficar sempre ligada.
+Por exemplo, auscultadores e colunas. O Auralis sincroniza-os sozinho.
+Por escolher
+Uma imagem funde-se na seguinte em vez de saltar
+Uma imagem funde-se na seguinte. Se não quiser, desligue «Mudança suave da imagem».
+Uma cena num ficheiro pequeno. Pode enviá-lo a um amigo ou levá-lo para outro computador.
+Nos primeiros segundos o programa aprende a sala e depois o eco desaparece. Uma pausa na conversa ou na música não apaga isso. Se mover o portátil, volta a adaptar-se.
+Mudança suave da imagem
+Procura do som e teste de audição
+Encontre o seu som
+Partilhar uma cena
+Procurar…
+Enquanto um programa ouve o microfone, a música e os vídeos dos outros tocam mais baixo. Depois o volume volta
+Mostrar a carga
+Lembra-se da sala: não recomeça após uma pausa na música
+Correção do teste de audição
+Depois o Auralis sobe um pouco as frequências que ouve pior: 8 dB no máximo e em separado para cada ouvido.
+##540
+Aparece entre as cenas e liga-se logo. As outras definições não mudam
+Botão direito: guardar num ficheiro ou eliminar
+Ouvido direito
+Avisar quando estiver fraca
+Testar…
+Teste de audição
+Resultado eliminado
+O resultado fica só no seu computador e vale para o dispositivo testado. Não é um teste médico.
+Desvio do segundo
+Aurora boreal
+Escolhida agora: {n}
+De momento desligado
+Intensidade da correção
+Ligue primeiro «O Auralis controla o som» em «Definições»
+Ligue primeiro o processamento na página «Microfone»
+Guarde primeiro o seu som como cena no «Estúdio»
+Um aviso no ecrã aos 15 %
+Guardar num ficheiro…
+Guardar a cena num ficheiro
+Cena «{n}» adicionada e ligada
+##560
+Cena «{n}» guardada num ficheiro
+Sons baixos em cada ouvido, cerca de três minutos com auscultadores. Não substitui um médico
+Baixo mas cheio
+Mais baixo durante a chamada
+Eliminar o resultado
+Os dispositivos sincronizam-se sozinhos. Se um ainda se ouvir antes, mova «Desvio do segundo».
+Quanto mais baixa a música, pior o ouvido ouve os graves e os agudos. O Auralis recupera-os conforme o volume do dispositivo.
+Clique nela no «Estúdio», na minijanela ou no widget e ela muda: onda, barras, órbita, cristas, aurora boreal, faíscas.
+Não é um ficheiro de cena do Auralis
+Este é agora o dispositivo principal, escolha outro
+bateria {n} %
+ms
+mais baixo: em chamada
+A
+B
+O seu som
+Ponha a tocar uma música que conheça bem e deixe-a continuar.
+Ouve todas as frequências por igual, quase não é preciso correção
+Vai ouvir duas versões, A e B. Alterne quanto quiser e escolha a mais agradável.
+Pronto. Este é o seu som
+##580
+Recomeçar
+Como antes
+«O meu som» está ligada
+A curva aparece na página «Equalizador», em «Minhas». A anterior é substituída.
+O meu som
+Ponha auscultadores e procure um local calmo. Com colunas não funciona.
+Carregue assim que ouvir o som
+Vamos encontrar o som de que gosta
+Não noto diferença
+Só atua neste dispositivo. Em «Definições» pode mudar a intensidade, desligá-la ou eliminá-la.
+Correção ligada para este dispositivo
+Correção pronta: até +{n} dB onde ouve pior
+Ponha a música em pausa, escolha um volume médio e não o mude até ao fim.
+Vai surgir um som baixo. Carregue em «Ouço» ou na barra de espaço assim que o notar. Demora cerca de três minutos.
+Vejamos que frequências ouve pior
+Repetir o teste
+Cedo demais: ainda não havia som. Espere até o ouvir
+Está a tocar música. Ponha-a em pausa e carregue em «Começar».
+Não está a tocar nada. Ponha música.
+Ouço
+##600
+Guardar e ligar
+Comparação {a} de {b}
+Após dez comparações terá a sua curva de equalizador. As duas versões têm o mesmo volume.
+Não é um teste médico. Se a audição o preocupa, consulte um médico. O resultado fica só neste computador.
+Esta é melhor
+a tocar
+ouvir

@@ -119,6 +119,41 @@ class Skew(Gtk.Box):
         self.set_visible(bool(t))
 
 
+def bat(v):
+    """Заряд наушников для подписи."""
+    return "" if v is None else tr("заряд {n} %").format(n=v)
+
+
+def scene_save(win, sid, name):
+    def got(data):
+        def done(d, res):
+            try:
+                with open(d.save_finish(res).get_path(), "w", encoding="utf-8") as f:
+                    json.dump(data, f, ensure_ascii=False, indent=1)
+                win.toast(tr("Сцена «{n}» сохранена в файл", n=name))
+            except GLib.Error:
+                pass
+            except OSError as e:
+                win.toast(str(e))
+        Gtk.FileDialog(initial_name="".join(c if c.isalnum() or c in " -_" else "-" for c in name).strip() + ".auralis.json").save(win, None, done)
+    win.cl.call("scene_export", cb=got, id=sid)
+
+
+def scene_open(win):
+    def done(d, res):
+        try:
+            p = d.open_finish(res).get_path()
+            if os.path.getsize(p) > 200000:
+                raise ValueError
+            with open(p, encoding="utf-8") as f:
+                win.cl.call("scene_import", cb=lambda r: win.toast(tr("Сцена «{n}» добавлена и включена", n=r["id"][2:]), undo=True), data=json.load(f))
+        except GLib.Error:
+            pass
+        except (OSError, ValueError):
+            win.toast(tr("Это не файл сцены Auralis"))
+    Gtk.FileDialog().open(win, None, done)
+
+
 class SceneCard(Gtk.ToggleButton):
     def __init__(self, page, s):
         super().__init__(css_classes=["au-scene", "flat"])
@@ -130,9 +165,21 @@ class SceneCard(Gtk.ToggleButton):
         self.set_tooltip_text(tr(s["text"]))
         self.connect("clicked", lambda _b: page.cl.call("scene", id=self.sid))
         if s["user"]:
-            g = Gtk.GestureClick(button=3)
-            g.connect("pressed", lambda *_: page.del_scene(s))
-            self.add_controller(g)
+            self.set_tooltip_text(tr("Правая кнопка мыши - сохранить в файл или удалить"))
+        g = Gtk.GestureClick(button=3)
+        g.connect("pressed", lambda *_: self.menu(page, s))
+        self.add_controller(g)
+
+    def menu(self, page, s):
+        b = box(V, 2)
+        po = Gtk.Popover(child=b)
+        for t, f in [(tr("Сохранить в файл…"), lambda: scene_save(page.win, s["id"], s["name"] if s["user"] else tr(s["name"])))] + ([(tr("Удалить"), lambda: page.del_scene(s))] if s["user"] else []):
+            x = Gtk.Button(child=lbl(t), css_classes=["flat"])
+            x.connect("clicked", lambda _b, f=f: (po.popdown(), f()))
+            b.append(x)
+        po.set_parent(self)
+        po.connect("closed", lambda *_: GLib.idle_add(po.unparent))
+        po.popup()
 
 
 class Studio(Page):
@@ -211,10 +258,10 @@ class Studio(Page):
         if keys & {"scenes", "scene"}:
             for c in self.cards:
                 c.set_active(c.sid == s["scene"])
-        if keys & {"scene", "device", "params", "scenes", "auto", "compare"}:
+        if keys & {"scene", "device", "params", "scenes", "auto", "compare", "duck"}:
             self.t1.set_label(self.cl.title())
             au = s.get("auto")
-            self.t2.set_label(tr("та же громкость, без обработки") if s.get("compare") else (s["device"]["name"] or tr("нет устройства вывода")) + (" · " + tr("включила программа {a}", a=au["app"]) if au else ""))
+            self.t2.set_label(tr("та же громкость, без обработки") if s.get("compare") else " · ".join(x for x in (s["device"]["name"] or tr("нет устройства вывода"), bat(s["device"].get("bat"))) if x) + (" · " + tr("тише: идёт разговор") if s.get("duck") else "") + (" · " + tr("включила программа {a}", a=au["app"]) if au else ""))
         if "params" in keys:
             if self.cl.p("boost") != self.boost.v:
                 self.boost.set(self.cl.p("boost"))
@@ -657,7 +704,7 @@ class Mixer(Page):
                 b = Gtk.ToggleButton(css_classes=["au-scene", "flat"], active=d["active"])
                 ic = Gtk.CenterBox(css_classes=["au-disc"])
                 ic.set_center_widget(Gtk.Image(icon_name="auralis-bluetooth-symbolic" if d["bt"] else "auralis-screen-symbolic" if d["hdmi"] else "auralis-headphones-symbolic" if "head" in d["port"].lower() or "наушн" in d["port"].lower() else "auralis-speaker-symbolic", pixel_size=20))
-                b.set_child(box(H, 12, ic, box(V, 1, lbl(d["desc"], "heading", ellipsize=Pango.EllipsizeMode.END), lbl(d["port"], "au-soft", "caption", visible=bool(d["port"])), valign=Gtk.Align.CENTER, hexpand=True)))
+                b.set_child(box(H, 12, ic, box(V, 1, lbl(d["desc"], "heading", ellipsize=Pango.EllipsizeMode.END), lbl(" · ".join(x for x in (d["port"], bat(d.get("bat"))) if x), "au-soft", "caption", visible=bool(d["port"] or d.get("bat") is not None)), valign=Gtk.Align.CENTER, hexpand=True)))
                 b.connect("clicked", lambda _b, n=d["name"]: (_b.set_active(True), self.cl.call("output", name=n)))
                 self.devs.append(b)
             if not s["devices"]:
@@ -817,6 +864,44 @@ class Settings(Page):
             r.connect("notify::selected", lambda w, _p: self._lock or (cb or (lambda v: cl.option(k, v)))(r.ids[w.get_selected()]))
             self.combo[k] = r
             g.add(r)
+        def slide(g, k, t, d, lo, hi, step, f, put=None):
+            r = Adw.ActionRow(title=t, subtitle=d)
+            w = Gtk.Scale.new_with_range(H, lo, hi, step)
+            w.set_size_request(190, -1)
+            w.set_valign(Gtk.Align.CENTER)
+            w.update_property([Gtk.AccessibleProperty.LABEL], [t])
+            n = lbl(f(lo), "au-num", width_chars=7, x=1)
+            if lo < 0:
+                w.add_mark(0, Gtk.PositionType.BOTTOM, None)
+            w.connect("value-changed", lambda w: (n.set_label(f(w.get_value())), self._lock or (put or cl.set)(k, w.get_value())))
+            r.add_suffix(w)
+            r.add_suffix(n)
+            g.add(r)
+            self.sl[k] = (r, w)
+            return r
+
+        def psw(g, k, t, d):
+            """Переключатель параметра звука, а не настройки программы."""
+            r = Adw.SwitchRow(title=t, subtitle=d)
+            r.connect("notify::active", lambda w, _p: self._lock or cl.set(k, w.get_active()))
+            self.par[k] = r
+            g.add(r)
+
+        def act(g, t, d, *bs):
+            r = Adw.ActionRow(title=t, subtitle=d)
+            for b in bs:
+                r.add_suffix(b)
+            g.add(r)
+            return r
+
+        def late(k, v):
+            """Ползунок настройки: службе сообщаем, когда рука остановилась."""
+            cl.s["options"][k] = v
+            if self.lt.get(k):
+                GLib.source_remove(self.lt[k])
+            self.lt[k] = GLib.timeout_add(150, lambda: (self.lt.pop(k, None), cl.option(k, round(v))) and False)
+        self.sl, self.par, self.lt = {}, {}, {}
+        proc = lambda v: f"{v * 100:.0f} %"                                              # noqa: E731
         g = group(tr("Запуск и закрытие"))
         sw(g, "autostart", tr("Автозапуск"), tr("Auralis включается при входе в систему и работает без открытого окна"))
         r = Adw.ActionRow(title=tr("Закрыть Auralis полностью"), subtitle=tr("Исчезнут окно и значок в панели, звук пойдёт на устройство напрямую. Музыка не остановится"))
@@ -834,8 +919,9 @@ class Settings(Page):
         self.own.add_suffix(btn("", lambda *_: self.put_colors(palettes.derive(cl.opt("colors")[1])), "flat", "circular", icon="auralis-effects-symbolic", tip=tr("Подобрать края к середине"), valign=Gtk.Align.CENTER))
         g.add(self.own)
         combo(g, "theme", tr("Тема"), [("dark", tr("Тёмная")), ("light", tr("Светлая")), ("system", tr("Как в системе"))])
-        pics = [("wave", tr("Волна")), ("bars", tr("Столбики")), ("orbit", tr("Орбита"))]
+        pics = [("wave", tr("Волна")), ("bars", tr("Столбики")), ("orbit", tr("Орбита")), ("ridge", tr("Гребни")), ("lights", tr("Северный свет")), ("sparks", tr("Искры"))]
         combo(g, "visual", tr("Живая картина"), pics, d=tr("Меняется и щелчком по самой картине"))
+        sw(g, "visual_fade", tr("Плавная смена картины"), tr("Одна картина перетекает в другую, а не сменяется рывком"))
         sw(g, "effects", tr("Визуальные эффекты"), tr("Живая картина, свечение и плавные движения. Без них окно почти не нагружает компьютер"))
         sw(g, "saver", tr("Экономия от батареи"), "")
         combo(g, "lang", tr("Язык"), [("auto", tr("Как в системе"))] + list(NAMES.items()))
@@ -843,6 +929,26 @@ class Settings(Page):
         sw(g, "enabled", tr("Auralis управляет звуком"), tr("Если выключить, звук идёт на устройство напрямую"))
         sw(g, "autoswitch", tr("Переходить на новое устройство"), tr("Подключили наушники - звук сразу в них"))
         combo(g, "bind", tr("Сцена для этого устройства"), [("", tr("Не менять"))], lambda v: cl.call("bind", scene=v))
+        g = group(tr("Звук под вас"))
+        psw(g, "loud.on", tr("Тихо, но полно"), tr("На малой громкости ухо хуже слышит бас и верх. Auralis добавляет их ровно настолько, насколько тихо играет. На полной громкости ничего не меняется"))
+        slide(g, "loud.amt", tr("Сила"), "", 0, 1, .05, proc)
+        act(g, tr("Подбор звука под вас"), tr("Десять сравнений на вашей музыке, и получится своя кривая эквалайзера"), btn(tr("Подобрать…"), lambda *_: self.dialog("Tuner"), "au-pill", valign=Gtk.Align.CENTER))
+        act(g, tr("Проверка слуха"), tr("Тихие звуки в каждое ухо, около трёх минут в наушниках. Не заменяет врача"), btn(tr("Проверить…"), lambda *_: self.dialog("Hearing"), "au-pill", valign=Gtk.Align.CENTER))
+        psw(g, "ear.on", tr("Поправка по проверке слуха"), "")
+        slide(g, "ear.amt", tr("Сила поправки"), "", 0, 1, .05, proc)
+        self.eard = act(g, tr("Удалить результат проверки"), "", btn(tr("Удалить"), lambda *_: cl.call("hearing", cb=lambda _r: self.win.toast(tr("Результат проверки удалён"))), "au-pill", valign=Gtk.Align.CENTER))
+        g = group(tr("Звонки"))
+        sw(g, "duck", tr("Тише во время звонка"), tr("Пока программа слушает микрофон, музыка и видео в остальных играют тише. Потом громкость вернётся"))
+        slide(g, "duck_to", tr("Громкость во время звонка"), "", 0, 100, 5, lambda v: f"{v:.0f} %", late)
+        psw(g, "mic.echo", tr("Подавление эха"), "")
+        g = group(tr("Звук на два устройства сразу"), tr("Например, в наушники и в колонки. Auralis сам выравнивает их по времени."))
+        sw(g, "second_on", tr("Второе устройство"), "")
+        combo(g, "second", tr("Куда ещё"), [("", tr("Не выбрано"))])
+        slide(g, "second_vol", tr("Громкость второго"), tr("Доля от основной громкости"), 0, 100, 5, lambda v: f"{v:.0f} %", late)
+        slide(g, "second_delay", tr("Сдвиг второго"), tr("Если одно устройство слышно раньше другого"), -200, 200, 5, lambda v: f"{v:+.0f} " + tr("мс") if v else "0 " + tr("мс"), late)
+        g = group(tr("Bluetooth-наушники"), tr("Заряд виден, если наушники сами сообщают его компьютеру."))
+        sw(g, "bt_battery", tr("Показывать заряд"), tr("В «Студии», в списке устройств и в виджете"))
+        sw(g, "bt_warn", tr("Предупреждать о разряде"), tr("Сообщение на экране, когда осталось 15 %"))
         g = group(tr("Виджет в верхней панели"), tr("Спектр, сцены, объём и усиление - не открывая окно."))
         self.ext = Adw.ActionRow(title=tr("Виджет GNOME"))
         self.extb = Gtk.Button(valign=Gtk.Align.CENTER, css_classes=["au-pill", "suggested-action"])
@@ -853,6 +959,10 @@ class Settings(Page):
         sw(g, "panel_spectrum", tr("Живой спектр в панели"), tr("Выключите, чтобы показывать только значок"))
         sw(g, "panel_effects", tr("Визуальные эффекты виджета"), tr("Без них виджет не двигается и не тратит процессор"))
         self.keys_group(group)
+        g = group(tr("Поделиться сценой"), tr("Одна сцена в маленьком файле. Его можно отправить другу или перенести на другой компьютер."))
+        self.shb = btn(tr("Сохранить…"), lambda *_: scene_save(self.win, cl.s["scene"], cl.title()), "au-pill", valign=Gtk.Align.CENTER)
+        self.shr = act(g, tr("Сохранить сцену в файл"), "", self.shb)
+        act(g, tr("Добавить сцену из файла"), tr("Появится среди сцен и сразу включится. Остальные настройки не изменятся"), btn(tr("Открыть…"), lambda *_: scene_open(self.win), "au-pill", valign=Gtk.Align.CENTER))
         g = group(tr("Настройки и копии"))
         for t, d, b, f in ((tr("Сохранить в файл"), tr("Все сцены, кривые, наушники и параметры"), tr("Сохранить…"), self.export), (tr("Загрузить из файла"), tr("Заменит текущие настройки"), tr("Открыть…"), self.imp), (tr("Начать с чистого листа"), tr("Удалит свои сцены и кривые"), tr("Сбросить…"), self.reset)):
             r = Adw.ActionRow(title=t, subtitle=d)
@@ -860,6 +970,10 @@ class Settings(Page):
             g.add(r)
         self.shell = Gio.bus_get_sync(Gio.BusType.SESSION)
         self.connect("map", lambda *_: self.ext_state())
+
+    def dialog(self, name):
+        from . import tune
+        getattr(tune, name)(self.win).present(self.win)
 
     # ───────── палитра ─────────
     def pick_palette(self, v):
@@ -1048,6 +1162,44 @@ class Settings(Page):
                 sv = s.get("save") or {}
                 self.sw["saver"].set_visible(sv.get("has", False))
                 self.sw["saver"].set_subtitle(tr("Сейчас ноутбук работает от батареи: живая картина, свечение и движение отключены, в окне и в виджете") if sv.get("on") else tr("Без зарядки живая картина, свечение и движение отключаются сами, в окне и в виджете. На звук это не влияет"))
+            if keys & {"devices", "options"}:
+                r, cur = self.combo["second"], s["options"]["second"]
+                it = [("", tr("Не выбрано"))] + [(d["name"], d["desc"]) for d in s["devices"] if not d["active"] or d["name"] == cur]
+                if cur and cur not in [i for i, _n in it]:
+                    it.append((cur, tr("Сейчас не подключено")))
+                if it != getattr(r, "was", None):
+                    r.was, r.ids = it, [i for i, _n in it]
+                    r.set_model(Gtk.StringList.new([n for _i, n in it]))
+                r.set_selected(r.ids.index(cur) if cur in r.ids else 0)
+            if keys & {"second", "devices", "options"}:
+                o, on = s["options"], (s.get("second") or {}).get("on")
+                self.sw["second_on"].set_subtitle(tr("Звук идёт на оба устройства") if on else tr("Выключено") if not o["second_on"] else tr("Выберите устройство ниже") if not o["second"] else tr("Это устройство сейчас основное, выберите другое") if o["second"] == next((d["name"] for d in s["devices"] if d["active"]), "") else tr("Включится, когда устройство подключат"))
+                for w in (self.combo["second"], self.sl["second_vol"][0], self.sl["second_delay"][0]):
+                    w.set_sensitive(o["second_on"])
+            if keys & {"scene", "scenes", "params", "compare"}:
+                own = any(x["id"] == s["scene"] for x in s["scenes"])
+                self.shb.set_sensitive(own)
+                self.shr.set_subtitle(tr("Сейчас выбрана: {n}").format(n=next(x["name"] if x["user"] else tr(x["name"]) for x in s["scenes"] if x["id"] == s["scene"])) if own else tr("Сначала сохраните свою настройку как сцену в «Студии»"))
+            if keys & {"params", "options", "ear", "device"}:
+                has, o = (s.get("ear") or {}).get("has", False), s["options"]
+                for k, w in self.par.items():
+                    w.set_active(self.cl.p(k) > .5 and (k != "mic.echo" or o["mic_on"]) and (k != "ear.on" or has))
+                self.par["ear.on"].set_sensitive(has)
+                self.par["ear.on"].set_subtitle(tr("Для устройства «{n}»").format(n=s["device"]["name"]) if has else tr("Для этого устройства проверки ещё не было"))
+                self.par["mic.echo"].set_sensitive(o["mic_on"])
+                self.par["mic.echo"].set_subtitle(tr("Помнит комнату: после паузы в музыке не подстраивается заново") if o["mic_on"] else tr("Сначала включите обработку на странице «Микрофон»"))
+                self.eard.set_visible(has)
+                self.sl["ear.amt"][0].set_visible(has)
+                self.sl["loud.amt"][0].set_sensitive(self.cl.p("loud.on") > .5)
+                self.sl["ear.amt"][0].set_sensitive(self.cl.p("ear.on") > .5)
+                self.sl["duck_to"][0].set_sensitive(o["duck"])
+                self.sw["bt_warn"].set_sensitive(o["bt_battery"])
+                self.combo["visual"].set_sensitive(o["effects"])
+                self.sw["visual_fade"].set_sensitive(o["effects"] or o["panel_effects"])
+                for k, (_r, w) in self.sl.items():
+                    v = o[k] if k in o else self.cl.p(k)
+                    if k not in self.lt and abs(w.get_value() - v) > 1e-3:
+                        w.set_value(v)
             if "options" in keys:
                 for k, w in self.sw.items():
                     w.set_active(bool(s["options"][k]))
@@ -1084,8 +1236,14 @@ HELP = [
     ("Удобные мелочи", None, None, ["Сбили настройку? Стрелка назад вверху окна или Ctrl+Z вернёт как было, шаг за шагом. Отменяется даже полный сброс.", "Кнопка «Было» уравнивает громкость: слышно, что меняет обработка, а не насколько стало громче.", "Таймер сна (часы вверху) плавно убавит музыку и поставит её на паузу.", "Мини-окно остаётся в углу поверх других окон. Оно же открывается из меню значка программы."]),
     ("Автозапуск и полное закрытие", None, None, ["Крестик закрывает только окно: звук продолжает улучшаться, значок остаётся в панели.", "Чтобы закрыть всё, нажмите «Закрыть полностью» в виджете или кнопку вверху «Настроек». Музыка не остановится, звук пойдёт на устройство напрямую.", "Снова запустить Auralis можно значком программы. Сцены и настройки сохранятся.", "Автозапуск включается и выключается вверху «Настроек». Если он выключен, программа работает только после того, как вы её откроете."]),
     ("Микрофон для звонков", "conv", .7, ["На странице «Микрофон» включите обработку. В системе появится «Auralis Mic».", "Нажмите «Проверить», скажите пару фраз и сравните запись до и после.", "Если голос звучит неестественно, убавьте шумоподавление до 50-60 %.", "Для разговора через динамики включите «Подавление эха», в наушниках оно не нужно.", "В программах со своим шумоподавлением выключите одно из двух."]),
-    ("Подавление эха", None, None, ["Нужно, когда вы говорите через динамики. Включено сразу, вместе с обработкой микрофона.", "Первые несколько секунд программа изучает комнату, потом эхо пропадает. Если передвинуть ноутбук, она подстроится заново.", "Убирается звук, который идёт через Auralis. Звук программ с пометкой «Без обработки» остаётся в микрофоне.", "Если в программе для звонков есть своё подавление эха и голос пропадает, выключите одно из двух."]),
-    ("Живая картина", None, None, ["Щёлкните по ней в «Студии», в мини-окне или в виджете, и она сменится: волна, столбики, орбита.", "Виджет повторяет картину окна, пока вы не сменили её в самом виджете. Вернуть это можно в «Настройках»: «Картина в виджете», «Как в программе».", "Когда визуальные эффекты выключены, картины нет, и щелчок ничего не меняет."]),
+    ("Подавление эха", None, None, ["Нужно, когда вы говорите через динамики. Включено сразу, вместе с обработкой микрофона.", "Первые несколько секунд программа изучает комнату, потом эхо пропадает. Пауза в разговоре или в музыке этого не сбрасывает. Если передвинуть ноутбук, она подстроится заново.", "Включается на странице «Микрофон» или в «Настройках», раздел «Звонки».", "Убирается звук, который идёт через Auralis. Звук программ с пометкой «Без обработки» остаётся в микрофоне.", "Если в программе для звонков есть своё подавление эха и голос пропадает, выключите одно из двух."]),
+    ("Живая картина", None, None, ["Щёлкните по ней в «Студии», в мини-окне или в виджете, и она сменится: волна, столбики, орбита, гребни, северный свет, искры.", "Виджет повторяет картину окна, пока вы не сменили её в самом виджете. Вернуть это можно в «Настройках»: «Картина в виджете», «Как в программе».", "Одна картина перетекает в другую. Если это не нужно, выключите «Плавная смена картины».", "Когда визуальные эффекты выключены, картины нет, и щелчок ничего не меняет."]),
+    ("Тихо, но полно", "bass", .5, ["Чем тише играет музыка, тем хуже ухо слышит бас и верх. Auralis возвращает их, глядя на громкость устройства.", "На полной громкости функция ничего не меняет, поэтому её можно держать включённой всегда.", "Включается в «Настройках», раздел «Звук под вас». Там же сила."]),
+    ("Подбор звука и проверка слуха", "voice", .6, ["«Подбор звука» играет вашу музыку в двух вариантах, а вы выбираете лучший. Через десять сравнений получается кривая «Мой звук» на странице «Эквалайзер».", "«Проверка слуха» подаёт тихие звуки по очереди в каждое ухо. Нужны наушники, тишина и музыка на паузе.", "После проверки Auralis немного поднимает частоты, которые вы слышите хуже: не больше чем на 8 дБ и отдельно для каждого уха.", "Результат хранится только на вашем компьютере и действует для того устройства, на котором проверяли. Это не медицинский тест."]),
+    ("Тише во время звонка", None, None, ["Включите в «Настройках», раздел «Звонки». Пока какая-нибудь программа слушает микрофон, остальные играют тише, а после разговора громкость вернётся.", "Голос собеседника тише не станет: программа, которая слушает микрофон, не меняется.", "Если звонок и музыка открыты в одном браузере, разделить их нельзя, и громкость останется прежней.", "Запись голоса тоже считается разговором."]),
+    ("Звук на два устройства", None, None, ["В «Настройках» включите «Второе устройство» и выберите, куда ещё отправить звук.", "Устройства выравниваются по времени сами. Если одно всё же слышно раньше, подвиньте «Сдвиг второго».", "Bluetooth звучит с задержкой, и второе устройство ждёт его. Поэтому в видео звук может немного отставать от картинки.", "Кнопки громкости меняют оба устройства вместе."]),
+    ("Поделиться сценой", None, None, ["В «Настройках» нажмите «Сохранить сцену в файл» или щёлкните по сцене в «Студии» правой кнопкой.", "Другой человек откроет файл через «Добавить сцену из файла», и сцена появится у него.", "В файле только звук: объём, эквалайзер и эффекты. Ваших данных и названий устройств в нём нет."]),
+    ("Заряд наушников", None, None, ["Заряд Bluetooth-наушников виден в «Студии», в списке устройств и в виджете. Когда останется 15 %, появится сообщение.", "Если заряда нет, наушники не передают его компьютеру.", "Выключить можно в «Настройках», раздел «Bluetooth-наушники»."]),
     ("Экономия от батареи", None, None, ["Без зарядки живая картина, свечение и движение отключаются сами, в окне и в виджете. Подключите зарядку, и они вернутся.", "На звук это не влияет.", "Выключить можно в «Настройках», раздел «Вид». На компьютере без батареи этого пункта нет."]),
     ("Если что-то не так", "voice", .6, ["Нет звука: на странице «Микшер» проверьте, выбрано ли нужное устройство.", "Звук странный: выберите сцену «Чистый звук». Если стало хорошо, включайте эффекты по одному.", "Вместе с другой программой улучшения звука он обрабатывается дважды. Оставьте одну.", "Работаете со звуком профессионально? Для сведения выключайте Auralis в настройках."]),
 ]

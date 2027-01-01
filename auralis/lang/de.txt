@@ -484,7 +484,6 @@ Der Laptop läuft gerade im Akkubetrieb: Livebild, Leuchten und Bewegung sind im
 ##460
 Ohne Netzteil schalten sich Livebild, Leuchten und Bewegung im Fenster und im Widget von selbst aus. Der Klang bleibt gleich
 Nötig, wenn Sie über Lautsprecher sprechen. Zusammen mit der Mikrofonbearbeitung von Anfang an eingeschaltet.
-In den ersten Sekunden lernt das Programm den Raum kennen, dann verschwindet das Echo. Wenn Sie den Laptop bewegen, passt es sich neu an.
 Entfernt wird der Ton, der durch Auralis läuft. Programme ohne Bearbeitung bleiben im Mikrofon hörbar.
 Hat Ihr Anrufprogramm eine eigene Echounterdrückung und die Stimme setzt aus, schalten Sie eine von beiden aus.
 Ohne Netzteil schalten sich Livebild, Leuchten und Bewegung im Fenster und im Widget von selbst aus. Mit Netzteil kommen sie zurück.
@@ -501,7 +500,139 @@ Solange die Bearbeitung aus ist, wirkt nichts darunter. Ihre Einstellungen bleib
 Für Gespräche über Lautsprecher die Echounterdrückung einschalten; mit Kopfhörern ist sie unnötig.
 Livebild. Klick wechselt es
 Wechselt auch per Klick auf das Bild
-Klicken Sie im Studio, im Minifenster oder im Widget darauf, und es wechselt: Welle, Balken, Orbit.
-##480
 Das Widget übernimmt das Bild des Fensters, bis Sie es im Widget selbst wechseln. Zurückstellen können Sie das in den Einstellungen beim Bild des Widgets.
 Sind die visuellen Effekte aus, gibt es kein Bild, und ein Klick ändert nichts.
+##480
+Bluetooth spielt verzögert, und das andere Gerät wartet darauf. Bei Videos kann der Ton deshalb etwas hinter dem Bild liegen.
+Bluetooth-Kopfhörer
+Die Klangsuche spielt Ihre Musik in zwei Varianten, und Sie wählen die bessere. Nach zehn Vergleichen entsteht die Kurve „Mein Klang“ auf der Seite „Equalizer“.
+Der Hörtest spielt leise Töne abwechselnd auf jedem Ohr. Nötig sind Kopfhörer, Ruhe und pausierte Musik.
+Schalten Sie in den Einstellungen „Zweites Gerät“ ein und wählen Sie, wohin der Ton noch gehen soll.
+Wählen Sie in den Einstellungen „Szene in Datei speichern“ oder klicken Sie im Studio mit rechts auf eine Szene.
+Im Studio, in der Geräteliste und im Widget
+Die Datei enthält nur Klang: Raumklang, Equalizer und Effekte. Persönliche Daten und Gerätenamen sind nicht dabei.
+Einschalten in den Einstellungen unter „Klang für Sie“. Dort steht auch die Stärke.
+Einschalten auf der Seite „Mikrofon“ oder in den Einstellungen unter „Anrufe“.
+Einschalten in den Einstellungen unter „Anrufe“. Solange ein Programm das Mikrofon nutzt, spielen die anderen leiser; nach dem Gespräch kehrt die Lautstärke zurück.
+Startet, sobald das Gerät verbunden ist
+Zweites Gerät
+Wählen Sie unten ein Gerät
+Aus
+Ausschalten in den Einstellungen unter „Bluetooth-Kopfhörer“.
+Die Stimme des Gegenübers wird nicht leiser: Das Programm, das das Mikrofon nutzt, bleibt unverändert.
+Bergkämme
+Lautstärke beim Anruf
+Lautstärke des zweiten
+##500
+Zehn Vergleiche mit Ihrer Musik ergeben eine eigene Equalizer-Kurve
+Für „{n}“
+Für dieses Gerät gibt es noch keinen Test
+Szene aus Datei hinzufügen
+Anteil der Hauptlautstärke
+Die andere Person öffnet die Datei über „Szene aus Datei hinzufügen“ und hat die Szene.
+Fehlt der Ladestand, melden die Kopfhörer ihn nicht an den Computer.
+Laufen Anruf und Musik im selben Browser, lassen sie sich nicht trennen, und die Lautstärke bleibt gleich.
+Falls ein Gerät vor dem anderen zu hören ist
+Auch eine Sprachaufnahme zählt als Gespräch.
+Der Ladestand der Bluetooth-Kopfhörer steht im Studio, in der Geräteliste und im Widget. Bei 15 % erscheint eine Meldung.
+Der Ladestand ist sichtbar, wenn die Kopfhörer ihn melden.
+Ladestand der Kopfhörer
+Anrufe
+Der Ton läuft auf beiden Geräten
+Ton auf zwei Geräten
+Ton auf zwei Geräten gleichzeitig
+Klang für Sie
+Funken
+Die Lautstärketasten ändern beide Geräte zusammen.
+##520
+Wohin noch
+Linkes Ohr
+Bei geringer Lautstärke hört das Ohr Bässe und Höhen schlechter. Auralis ergänzt sie passend zur Lautstärke. Bei voller Lautstärke ändert sich nichts
+Bei voller Lautstärke ändert die Funktion nichts, Sie können sie also immer eingeschaltet lassen.
+Zum Beispiel Kopfhörer und Lautsprecher. Auralis gleicht sie zeitlich selbst ab.
+Nicht gewählt
+Ein Bild geht weich in das nächste über
+Ein Bild geht in das nächste über. Wer das nicht möchte, schaltet „Weicher Bildwechsel“ aus.
+Eine Szene in einer kleinen Datei: für Freunde oder einen anderen Computer.
+In den ersten Sekunden lernt das Programm den Raum kennen, dann verschwindet das Echo. Eine Pause im Gespräch oder in der Musik setzt das nicht zurück. Wird der Laptop verschoben, passt es sich neu an.
+Weicher Bildwechsel
+Klangsuche und Hörtest
+Ihren Klang finden
+Szene teilen
+Suchen…
+Solange ein Programm das Mikrofon nutzt, spielen Musik und Videos in anderen leiser. Danach kehrt die Lautstärke zurück
+Ladestand anzeigen
+Merkt sich den Raum: nach einer Musikpause beginnt es nicht von vorn
+Korrektur nach dem Hörtest
+Danach hebt Auralis Frequenzen, die Sie schlechter hören, leicht an: höchstens um 8 dB und für jedes Ohr getrennt.
+##540
+Erscheint bei den Szenen und wird sofort aktiv. Andere Einstellungen bleiben
+Rechtsklick: in Datei speichern oder löschen
+Rechtes Ohr
+Bei niedrigem Stand warnen
+Testen…
+Hörtest
+Testergebnis gelöscht
+Das Ergebnis bleibt nur auf Ihrem Computer und gilt für das getestete Gerät. Dies ist kein medizinischer Test.
+Versatz des zweiten
+Nordlicht
+Jetzt gewählt: {n}
+Zurzeit nicht verbunden
+Stärke der Korrektur
+Schalten Sie zuerst „Auralis steuert den Ton“ in den Einstellungen ein
+Schalten Sie zuerst die Bearbeitung auf der Seite „Mikrofon“ ein
+Speichern Sie Ihren Klang zuerst im Studio als Szene
+Meldung auf dem Bildschirm bei 15 %
+In Datei speichern…
+Szene in Datei speichern
+Szene „{n}“ hinzugefügt und aktiv
+##560
+Szene „{n}“ in Datei gespeichert
+Leise Töne für jedes Ohr, etwa drei Minuten mit Kopfhörern. Ersetzt keinen Arzt
+Leise, aber voll
+Leiser beim Anruf
+Testergebnis löschen
+Die Geräte gleichen sich zeitlich selbst ab. Ist eines dennoch früher zu hören, verschieben Sie „Versatz des zweiten“.
+Je leiser die Musik, desto schlechter hört das Ohr Bässe und Höhen. Auralis bringt sie je nach Gerätelautstärke zurück.
+Klicken Sie im Studio, im Mini-Fenster oder im Widget darauf, und es wechselt: Welle, Balken, Orbit, Bergkämme, Nordlicht, Funken.
+Das ist keine Auralis-Szenendatei
+Das ist gerade das Hauptgerät, wählen Sie ein anderes
+Akku {n} %
+ms
+leiser: Gespräch läuft
+A
+B
+Ihr Klang
+Spielen Sie ein Lied, das Sie gut kennen, und lassen Sie es laufen.
+Sie hören alle Frequenzen gleichmäßig, eine Korrektur ist kaum nötig
+Sie hören zwei Varianten, A und B. Wechseln Sie beliebig oft und wählen Sie die angenehmere.
+Fertig. Das ist Ihr Klang
+##580
+Von vorn
+Wie vorher
+„Mein Klang“ ist aktiv
+Die Kurve erscheint auf der Seite „Equalizer“ unter „Eigene“. Eine frühere wird ersetzt.
+Mein Klang
+Setzen Sie Kopfhörer auf und suchen Sie einen ruhigen Ort. Über Lautsprecher geht es nicht.
+Drücken Sie, sobald Sie den Ton hören
+Finden wir den Klang, der Ihnen gefällt
+Kein Unterschied
+Sie gilt nur für dieses Gerät. In den Einstellungen lässt sie sich anpassen, ausschalten oder löschen.
+Korrektur für dieses Gerät aktiv
+Korrektur fertig: bis +{n} dB, wo Sie schlechter hören
+Pausieren Sie die Musik, stellen Sie mittlere Lautstärke ein und ändern Sie sie bis zum Ende nicht.
+Ein leiser Ton erscheint. Drücken Sie „Ich höre“ oder die Leertaste, sobald Sie ihn bemerken. Das dauert etwa drei Minuten.
+Prüfen wir, welche Frequenzen Sie schlechter hören
+Erneut testen
+Zu früh: Es kam noch kein Ton. Warten Sie, bis Sie ihn hören
+Gerade läuft Musik. Pausieren Sie sie und drücken Sie „Los geht’s“.
+Gerade spielt nichts. Starten Sie Musik.
+Ich höre
+##600
+Speichern und einschalten
+Vergleich {a} von {b}
+Nach zehn Vergleichen entsteht Ihre Equalizer-Kurve. Beide Varianten sind gleich laut.
+Dies ist kein medizinischer Test. Bei Hörproblemen gehen Sie bitte zum Arzt. Das Ergebnis bleibt nur auf diesem Computer.
+Diese ist besser
+spielt
+anhören

@@ -3,7 +3,7 @@
 import ast, os, re, sys
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "auralis"); need = set()
 SKIP = re.compile(r"наушн\||колонк\|")
-for f in ("app.py", "pages.py", "draw.py", "presets.py", "service.py", "hotkeys.py", "palettes.py", "base.py", "mini.py", "client.py"):
+for f in ("app.py", "pages.py", "draw.py", "presets.py", "service.py", "hotkeys.py", "palettes.py", "base.py", "mini.py", "client.py", "tune.py"):
     t = ast.parse(open(os.path.join(root, f), encoding="utf-8").read()); docs, logs = set(), set()
     for n in ast.walk(t):
         if isinstance(n, (ast.FunctionDef, ast.ClassDef, ast.Module)) and n.body and isinstance(n.body[0], ast.Expr) and isinstance(n.body[0].value, ast.Constant): docs.add(id(n.body[0].value))

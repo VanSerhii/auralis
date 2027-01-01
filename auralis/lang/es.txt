@@ -484,7 +484,6 @@ El portátil funciona ahora con batería: la imagen viva, el brillo y el movimie
 ##460
 Sin el cargador, la imagen viva, el brillo y el movimiento se apagan solos en la ventana y el widget. El sonido no cambia
 Hace falta cuando habla por los altavoces. Está activada desde el principio, junto con el procesamiento del micrófono.
-Los primeros segundos el programa aprende la sala y luego el eco desaparece. Si mueve el portátil, se adapta de nuevo.
 Se elimina el sonido que pasa por Auralis. El de los programas marcados sin procesar queda en el micrófono.
 Si el programa de llamadas tiene su propia cancelación de eco y la voz se corta, apague una de las dos.
 Sin el cargador, la imagen viva, el brillo y el movimiento se apagan solos en la ventana y el widget. Conéctelo y volverán.
@@ -501,7 +500,139 @@ Con el procesamiento apagado, nada de lo de abajo funciona. Sus ajustes se conse
 Para hablar por los altavoces active la cancelación de eco; con auriculares no hace falta.
 Imagen viva. Un clic la cambia
 También cambia con un clic en la imagen
-Haga clic en ella en el estudio, la miniventana o el widget y cambiará: onda, barras, órbita.
-##480
 El widget sigue a la ventana hasta que cambie la imagen en el propio widget. Puede volver atrás en Ajustes, en la imagen del widget.
 Con los efectos visuales apagados no hay imagen y el clic no cambia nada.
+##480
+El Bluetooth suena con retardo y el otro dispositivo lo espera. Por eso en los vídeos el sonido puede ir algo por detrás de la imagen.
+Auriculares Bluetooth
+La búsqueda de sonido reproduce su música en dos versiones y usted elige la mejor. Tras diez comparaciones obtiene la curva «Mi sonido» en la página «Ecualizador».
+La prueba de oído emite sonidos suaves en un oído cada vez. Hacen falta auriculares, silencio y la música en pausa.
+En «Ajustes» active «Segundo dispositivo» y elija adónde más enviar el sonido.
+En «Ajustes» pulse «Guardar la escena en un archivo» o haga clic derecho en una escena del «Estudio».
+En el «Estudio», en la lista de dispositivos y en el widget
+El archivo solo contiene sonido: envolvente, ecualizador y efectos. No incluye sus datos ni los nombres de sus dispositivos.
+Se activa en «Ajustes», sección «Sonido a su medida». Ahí está también la intensidad.
+Se activa en la página «Micrófono» o en «Ajustes», sección «Llamadas».
+Actívelo en «Ajustes», sección «Llamadas». Mientras un programa escucha el micrófono, los demás suenan más bajo; al terminar vuelve el volumen.
+Se activará al conectar el dispositivo
+Segundo dispositivo
+Elija el dispositivo abajo
+Desactivado
+Se desactiva en «Ajustes», sección «Auriculares Bluetooth».
+La voz de la otra persona no baja: el programa que escucha el micrófono no se toca.
+Crestas
+Volumen durante la llamada
+Volumen del segundo
+##500
+Diez comparaciones con su música y tendrá su propia curva de ecualizador
+Para «{n}»
+Aún no hay prueba para este dispositivo
+Añadir una escena desde un archivo
+Parte del volumen principal
+La otra persona abre el archivo con «Añadir una escena desde un archivo» y ya tiene la escena.
+Si no aparece la carga, los auriculares no la comunican al ordenador.
+Si la llamada y la música están en el mismo navegador no se pueden separar y el volumen no cambia.
+Si un dispositivo se oye antes que el otro
+Grabar la voz también cuenta como conversación.
+La carga de los auriculares Bluetooth se ve en el «Estudio», en la lista de dispositivos y en el widget. Con un 15 % aparece un aviso.
+La carga se ve si los auriculares la comunican al ordenador.
+Carga de los auriculares
+Llamadas
+El sonido va a los dos dispositivos
+Sonido en dos dispositivos
+Sonido en dos dispositivos a la vez
+Sonido a su medida
+Chispas
+Las teclas de volumen cambian los dos dispositivos a la vez.
+##520
+Adónde más
+Oído izquierdo
+A bajo volumen el oído percibe peor los graves y los agudos. Auralis los añade según lo bajo que suene. A todo volumen no cambia nada
+A todo volumen no cambia nada, así que puede dejarla siempre activada.
+Por ejemplo, auriculares y altavoces. Auralis los sincroniza solo.
+Sin elegir
+Una imagen se funde con la siguiente en lugar de saltar
+Una imagen se funde con la siguiente. Si no lo quiere, desactive «Cambio suave de imagen».
+Una escena en un archivo pequeño. Puede enviarlo a un amigo o llevarlo a otro ordenador.
+Los primeros segundos el programa aprende la sala y luego el eco desaparece. Una pausa en la conversación o la música no lo reinicia. Si mueve el portátil, se adapta de nuevo.
+Cambio suave de imagen
+Búsqueda de sonido y prueba de oído
+Encuentre su sonido
+Compartir una escena
+Buscar…
+Mientras un programa escucha el micrófono, la música y los vídeos de los demás suenan más bajo. Luego vuelve el volumen
+Mostrar la carga
+Recuerda la sala: no empieza de nuevo tras una pausa en la música
+Corrección según la prueba de oído
+Después Auralis sube un poco las frecuencias que oye peor: 8 dB como máximo y por separado en cada oído.
+##540
+Aparece entre las escenas y se activa al momento. Los demás ajustes no cambian
+Clic derecho: guardar en un archivo o eliminar
+Oído derecho
+Avisar cuando quede poca
+Probar…
+Prueba de oído
+Resultado eliminado
+El resultado se guarda solo en su ordenador y vale para el dispositivo usado en la prueba. No es una prueba médica.
+Desfase del segundo
+Aurora boreal
+Elegida ahora: {n}
+Ahora no conectado
+Intensidad de la corrección
+Active antes «Auralis controla el sonido» en «Ajustes»
+Active antes el procesado en la página «Micrófono»
+Guarde antes su sonido como escena en el «Estudio»
+Un aviso en pantalla al quedar un 15 %
+Guardar en un archivo…
+Guardar la escena en un archivo
+Escena «{n}» añadida y activada
+##560
+Escena «{n}» guardada en un archivo
+Sonidos suaves en cada oído, unos tres minutos con auriculares. No sustituye al médico
+Bajo pero completo
+Más bajo durante la llamada
+Eliminar el resultado
+Los dispositivos se sincronizan solos. Si uno se oye antes, mueva «Desfase del segundo».
+Cuanto más baja suena la música, peor se oyen los graves y los agudos. Auralis los recupera según el volumen del dispositivo.
+Haga clic en ella en el «Estudio», la miniventana o el widget y cambiará: onda, barras, órbita, crestas, aurora boreal, chispas.
+No es un archivo de escena de Auralis
+Este es ahora el dispositivo principal, elija otro
+batería {n} %
+ms
+más bajo: en llamada
+A
+B
+Su sonido
+Ponga una canción que conozca bien y déjela sonar.
+Oye todas las frecuencias por igual, casi no hace falta corrección
+Oirá dos versiones, A y B. Cambie entre ellas cuanto quiera y elija la más agradable.
+Listo. Este es su sonido
+##580
+Empezar de nuevo
+Como antes
+«Mi sonido» está activada
+La curva aparece en la página «Ecualizador», en «Mías». La anterior se sustituye.
+Mi sonido
+Póngase auriculares y busque un lugar tranquilo. Con altavoces no funciona.
+Pulse en cuanto oiga el sonido
+Busquemos el sonido que le gusta a usted
+No noto diferencia
+Solo actúa en este dispositivo. En «Ajustes» puede cambiar la intensidad, desactivarla o eliminarla.
+Corrección activada para este dispositivo
+Corrección lista: hasta +{n} dB donde oye peor
+Pause la música, ponga un volumen medio y no lo cambie hasta el final.
+Aparecerá un sonido suave. Pulse «Lo oigo» o la barra espaciadora en cuanto lo note. Dura unos tres minutos.
+Veamos qué frecuencias oye peor
+Repetir la prueba
+Demasiado pronto: aún no había sonido. Espere a oírlo
+Está sonando música. Póngala en pausa y pulse «Empezar».
+No suena nada. Ponga música.
+Lo oigo
+##600
+Guardar y activar
+Comparación {a} de {b}
+Tras diez comparaciones tendrá su curva de ecualizador. Ambas versiones suenan igual de fuerte.
+No es una prueba médica. Si le preocupa su oído, acuda al médico. El resultado se guarda solo en este ordenador.
+Esta es mejor
+suena
+escuchar

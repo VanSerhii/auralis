@@ -484,7 +484,6 @@ Dizüstü şu anda pille çalışıyor: canlı görüntü, parıltı ve hareket 
 ##460
 Şarj takılı değilken canlı görüntü, parıltı ve hareket pencerede ve widget'ta kendiliğinden kapanır. Sesi etkilemez
 Hoparlörden konuşurken gerekir. Mikrofon işlemeyle birlikte baştan açıktır.
-İlk birkaç saniye program odayı tanır, sonra yankı kaybolur. Dizüstünü oynatırsanız yeniden uyum sağlar.
 Auralis'ten geçen ses giderilir. İşlenmeyen programların sesi mikrofonda kalır.
 Arama programının kendi yankı gidermesi varsa ve sesiniz kesiliyorsa ikisinden birini kapatın.
 Şarj takılı değilken canlı görüntü, parıltı ve hareket pencerede ve widget'ta kendiliğinden kapanır. Şarjı takınca geri gelir.
@@ -501,7 +500,139 @@ Mikrofona yaklaştıkça veya uzaklaştıkça kendiliğinden ayarlanır.
 Hoparlörden konuşmak için yankı gidermeyi açın; kulaklıkta gerekmez.
 Canlı görüntü. Tıklayınca değişir
 Görüntüye tıklayınca da değişir
-Stüdyoda, mini pencerede veya widget'ta tıklayın, değişir: dalga, çubuklar, yörünge.
-##480
 Widget, görüntüyü kendisinde değiştirene kadar pencereyi izler. Ayarlar'daki widget görüntüsünden geri alabilirsiniz.
 Görsel efektler kapalıyken görüntü yoktur, tıklama bir şey değiştirmez.
+##480
+Bluetooth gecikmeli çalar ve diğer aygıt onu bekler. Bu yüzden videolarda ses görüntünün biraz gerisinde kalabilir.
+Bluetooth kulaklık
+Ses bulma, müziğinizi iki farklı şekilde çalar, siz iyi olanı seçersiniz. On karşılaştırmadan sonra “Ekolayzer” sayfasında “Benim sesim” eğrisi oluşur.
+İşitme denemesi her kulağa sırayla kısık sesler verir. Kulaklık, sessizlik ve duraklatılmış müzik gerekir.
+“Ayarlar”da “İkinci aygıt”ı açın ve sesin başka nereye gideceğini seçin.
+“Ayarlar”da “Sahneyi dosyaya kaydet”i seçin ya da “Stüdyo”da bir sahneye sağ tıklayın.
+“Stüdyo”da, aygıt listesinde ve araçta
+Dosyada yalnızca ses vardır: surround, ekolayzer ve efektler. Verileriniz ve aygıt adlarınız içinde yoktur.
+“Ayarlar”da “Size göre ses” bölümünden açılır. Gücü de oradadır.
+“Mikrofon” sayfasından ya da “Ayarlar”daki “Görüşmeler” bölümünden açılır.
+“Ayarlar”daki “Görüşmeler” bölümünden açın. Bir program mikrofonu dinlerken diğerleri daha kısık çalar, konuşma bitince ses eski düzeyine döner.
+Aygıt bağlanınca başlar
+İkinci aygıt
+Aşağıdan aygıtı seçin
+Kapalı
+“Ayarlar”daki “Bluetooth kulaklık” bölümünden kapatılabilir.
+Karşınızdakinin sesi kısılmaz: mikrofonu dinleyen programa dokunulmaz.
+Sırtlar
+Görüşme sırasındaki ses
+İkincinin sesi
+##500
+Kendi müziğinizle on karşılaştırma yapın, size özel ekolayzer eğrisi oluşsun
+“{n}” için
+Bu aygıt için henüz deneme yapılmadı
+Dosyadan sahne ekle
+Ana sesin oranı
+Karşıdaki kişi dosyayı “Dosyadan sahne ekle” ile açar ve sahne onda da görünür.
+Şarj görünmüyorsa kulaklık bunu bilgisayara bildirmiyordur.
+Görüşme ve müzik aynı tarayıcıda açıksa ayrılamazlar ve ses düzeyi değişmez.
+Bir aygıt diğerinden önce duyuluyorsa
+Ses kaydı da konuşma sayılır.
+Bluetooth kulaklığın şarjı “Stüdyo”da, aygıt listesinde ve araçta görünür. %15 kaldığında bir ileti çıkar.
+Kulaklık bilgisayara bildiriyorsa şarj görünür.
+Kulaklık şarjı
+Görüşmeler
+Ses iki aygıta da gidiyor
+İki aygıtta ses
+Aynı anda iki aygıtta ses
+Size göre ses
+Kıvılcımlar
+Ses tuşları iki aygıtı birlikte değiştirir.
+##520
+Başka nereye
+Sol kulak
+Kısık seste kulak basları ve tizleri daha az duyar. Auralis ses ne kadar kısıksa o kadar ekler. Tam seste hiçbir şey değişmez
+Tam seste hiçbir şeyi değiştirmez, bu yüzden hep açık kalabilir.
+Örneğin kulaklık ve hoparlör. Auralis ikisini kendisi eşzamanlar.
+Seçilmedi
+Bir görüntü diğerine aniden değil, yumuşakça geçer
+Bir görüntü diğerine yumuşakça geçer. İstemiyorsanız “Yumuşak görüntü geçişi”ni kapatın.
+Küçük bir dosyada tek sahne. Arkadaşınıza gönderebilir ya da başka bilgisayara taşıyabilirsiniz.
+Program ilk birkaç saniyede odayı öğrenir, sonra yankı kaybolur. Konuşmaya ya da müziğe ara vermek bunu sıfırlamaz. Dizüstünü yerinden oynatırsanız yeniden uyum sağlar.
+Yumuşak görüntü geçişi
+Ses bulma ve işitme denemesi
+Sesinizi bulun
+Sahne paylaş
+Bul…
+Bir program mikrofonu dinlerken diğerlerindeki müzik ve videolar kısılır. Sonra ses geri gelir
+Şarjı göster
+Odayı hatırlar: müziğe ara verince baştan başlamaz
+İşitme denemesine göre düzeltme
+Denemeden sonra Auralis az duyduğunuz frekansları biraz yükseltir: en çok 8 dB ve her kulak için ayrı.
+##540
+Sahneler arasında görünür ve hemen açılır. Diğer ayarlar değişmez
+Sağ tık: dosyaya kaydet ya da sil
+Sağ kulak
+Azalınca uyar
+Dene…
+İşitme denemesi
+Sonuç silindi
+Sonuç yalnızca bilgisayarınızda kalır ve denemenin yapıldığı aygıt için geçerlidir. Bu tıbbi bir test değildir.
+İkincinin kayması
+Kuzey ışıkları
+Şu an seçili: {n}
+Şu an bağlı değil
+Düzeltmenin gücü
+Önce “Ayarlar”da “Sesi Auralis yönetsin”i açın
+Önce “Mikrofon” sayfasında işlemeyi açın
+Önce sesinizi “Stüdyo”da sahne olarak kaydedin
+%15 kaldığında ekranda ileti
+Dosyaya kaydet…
+Sahneyi dosyaya kaydet
+“{n}” sahnesi eklendi ve açıldı
+##560
+“{n}” sahnesi dosyaya kaydedildi
+Her kulağa kısık sesler, kulaklıkla yaklaşık üç dakika. Doktorun yerini tutmaz
+Kısık ama dolgun
+Görüşmede daha kısık
+Sonucu sil
+Aygıtlar kendiliğinden eşzamanlanır. Biri yine de önce duyuluyorsa “İkincinin kayması”nı oynatın.
+Müzik ne kadar kısıksa kulak basları ve tizleri o kadar az duyar. Auralis aygıtın ses düzeyine bakarak onları geri getirir.
+“Stüdyo”da, mini pencerede ya da araçta üzerine tıklayın, değişsin: dalga, çubuklar, yörünge, sırtlar, kuzey ışıkları, kıvılcımlar.
+Bu bir Auralis sahne dosyası değil
+Bu şu an ana aygıt, başka birini seçin
+şarj %{n}
+ms
+kısık: görüşme sürüyor
+A
+B
+Sizin sesiniz
+İyi bildiğiniz bir şarkıyı açın, hep çalsın.
+Tüm frekansları eşit duyuyorsunuz, düzeltmeye neredeyse gerek yok
+İki seçenek duyacaksınız: A ve B. Aralarında istediğiniz kadar geçin ve hoşunuza gideni seçin.
+Hazır. Sizin sesiniz bu
+##580
+Baştan
+Önceki gibi
+“Benim sesim” açık
+Eğri “Ekolayzer” sayfasında “Benimkiler” altında görünür. Öncekinin yerini alır.
+Benim sesim
+Kulaklık takın ve sessiz bir yer bulun. Hoparlörle olmaz.
+Sesi duyar duymaz basın
+Sevdiğiniz sesi bulalım
+Fark duymuyorum
+Yalnızca bu aygıtta çalışır. “Ayarlar”da gücünü değiştirebilir, kapatabilir ya da silebilirsiniz.
+Düzeltme bu aygıt için açık
+Düzeltme hazır: az duyduğunuz yerde en çok +{n} dB
+Müziği duraklatın, sesi orta düzeye getirin ve sonuna kadar değiştirmeyin.
+Kısık bir ses çıkacak. Fark eder etmez “Duyuyorum” düğmesine ya da boşluk tuşuna basın. Yaklaşık üç dakika sürer.
+Hangi frekansları az duyduğunuza bakalım
+Yeniden dene
+Erken bastınız: henüz ses yoktu. Duyana kadar bekleyin
+Şu an müzik çalıyor. Duraklatın ve “Başla”ya basın.
+Şu an bir şey çalmıyor. Müzik açın.
+Duyuyorum
+##600
+Kaydet ve aç
+Karşılaştırma {a} / {b}
+On karşılaştırmadan sonra ekolayzer eğriniz oluşur. İki seçeneğin sesi eşit yüksekliktedir.
+Bu tıbbi bir test değildir. İşitmeniz sizi kaygılandırıyorsa doktora başvurun. Sonuç yalnızca bu bilgisayarda kalır.
+Bu daha iyi
+çalıyor
+dinle

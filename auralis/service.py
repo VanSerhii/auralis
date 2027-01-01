@@ -240,7 +240,7 @@ class Service:
         """Подписи для виджета: перевод живёт в одном месте, расширение GNOME берёт готовые строки."""
         t = {x["id"]: x["name"] if x["user"] else tr(x["name"]) for x in self.scene_list()}
         return {"scenes": t, "ui": {"on": tr("Улучшение включено"), "off": tr("Обработка выключена"), "custom": tr("Моя настройка"), "boost": tr("Усиление"), "volume": tr("Громкость"), "open": tr("Открыть Auralis"), "db": tr("дБ"),
-                                    "space": {"off": tr("Стерео"), "3d": "3D", "51": "5.1", "71": "7.1"}, "fx": {"bass": "Bass", "fid": "Fidelity", "amb": "Ambience", "night": "Night", "voice": tr("Голос")}, "sleep": tr("Таймер сна"), "min": tr("мин"), "stop": tr("Выключить"), "undo": tr("Вернуть как было"), "quit": tr("Закрыть полностью"), "nosvc": tr("Служба не запущена"), "nodev": tr("Нет устройства"), "scenes": tr("Сцены")}}
+                                    "space": {"off": tr("Стерео"), "3d": "3D", "51": "5.1", "71": "7.1"}, "fx": {"bass": "Bass", "fid": "Fidelity", "amb": "Ambience", "night": "Night", "voice": tr("Голос")}, "sleep": tr("Таймер сна"), "min": tr("мин"), "calm": tr("тише: идёт разговор"), "stop": tr("Выключить"), "undo": tr("Вернуть как было"), "quit": tr("Закрыть полностью"), "nosvc": tr("Служба не запущена"), "nodev": tr("Нет устройства"), "scenes": tr("Сцены")}}
 
     def state(self):
         hp = self.hpmap.get(self.devkey) or {}

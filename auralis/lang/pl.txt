@@ -484,7 +484,6 @@ Laptop działa teraz na baterii: żywy obraz, poświata i ruch są wyłączone w
 ##460
 Bez ładowarki żywy obraz, poświata i ruch wyłączają się same w oknie i w widżecie. Na dźwięk to nie wpływa
 Potrzebne, gdy rozmawiasz przez głośniki. Włączone od razu razem z obróbką mikrofonu.
-Przez pierwsze sekundy program poznaje pokój, potem echo znika. Po przestawieniu laptopa dostroi się ponownie.
 Usuwany jest dźwięk, który idzie przez Auralis. Dźwięk programów bez obróbki zostaje w mikrofonie.
 Jeśli program do rozmów ma własne tłumienie echa i głos zanika, wyłącz jedno z nich.
 Bez ładowarki żywy obraz, poświata i ruch wyłączają się same w oknie i w widżecie. Podłącz ją, a wrócą.
@@ -501,7 +500,139 @@ Gdy obróbka jest wyłączona, nic poniżej nie działa. Twoje ustawienia są za
 Do rozmowy przez głośniki włącz tłumienie echa; w słuchawkach nie jest potrzebne.
 Żywy obraz. Kliknięcie go zmienia
 Zmienia się też po kliknięciu obrazu
-Kliknij go w studiu, w mini oknie lub w widżecie, a się zmieni: fala, słupki, orbita.
-##480
 Widżet powtarza obraz okna, dopóki nie zmienisz go w samym widżecie. Można to cofnąć w Ustawieniach, przy obrazie widżetu.
 Gdy efekty wizualne są wyłączone, obrazu nie ma i kliknięcie nic nie zmienia.
+##480
+Bluetooth gra z opóźnieniem, a drugie urządzenie na niego czeka. Dlatego w filmach dźwięk może lekko spóźniać się za obrazem.
+Słuchawki Bluetooth
+Dobór dźwięku odtwarza muzykę w dwóch wersjach, a Ty wybierasz lepszą. Po dziesięciu porównaniach powstaje krzywa „Mój dźwięk” na stronie „Korektor”.
+Test słuchu podaje ciche dźwięki po kolei do każdego ucha. Potrzebne są słuchawki, cisza i wstrzymana muzyka.
+W „Ustawieniach” włącz „Drugie urządzenie” i wybierz, dokąd jeszcze wysyłać dźwięk.
+W „Ustawieniach” wybierz „Zapisz scenę do pliku” albo kliknij scenę w „Studiu” prawym przyciskiem.
+W „Studiu”, na liście urządzeń i w widżecie
+W pliku jest tylko dźwięk: przestrzeń, korektor i efekty. Nie ma w nim Twoich danych ani nazw urządzeń.
+Włącza się w „Ustawieniach”, w sekcji „Dźwięk dla Ciebie”. Tam jest też siła.
+Włącza się na stronie „Mikrofon” albo w „Ustawieniach”, w sekcji „Rozmowy”.
+Włącz w „Ustawieniach”, w sekcji „Rozmowy”. Gdy jakiś program słucha mikrofonu, pozostałe grają ciszej, a po rozmowie głośność wraca.
+Włączy się po podłączeniu urządzenia
+Drugie urządzenie
+Wybierz urządzenie poniżej
+Wyłączone
+Wyłączyć można w „Ustawieniach”, w sekcji „Słuchawki Bluetooth”.
+Głos rozmówcy nie cichnie: program, który słucha mikrofonu, się nie zmienia.
+Grzbiety
+Głośność podczas rozmowy
+Głośność drugiego
+##500
+Dziesięć porównań na Twojej muzyce i powstanie własna krzywa korektora
+Dla „{n}”
+Dla tego urządzenia nie było jeszcze testu
+Dodaj scenę z pliku
+Część głównej głośności
+Druga osoba otwiera plik przez „Dodaj scenę z pliku” i ma tę scenę u siebie.
+Jeśli nie widać poziomu baterii, słuchawki nie przekazują go komputerowi.
+Jeśli rozmowa i muzyka są w tej samej przeglądarce, nie da się ich rozdzielić i głośność się nie zmieni.
+Jeśli jedno urządzenie słychać wcześniej
+Nagrywanie głosu też liczy się jako rozmowa.
+Poziom baterii słuchawek Bluetooth widać w „Studiu”, na liście urządzeń i w widżecie. Przy 15 % pojawi się komunikat.
+Poziom baterii widać, jeśli słuchawki podają go komputerowi.
+Bateria słuchawek
+Rozmowy
+Dźwięk trafia na oba urządzenia
+Dźwięk na dwóch urządzeniach
+Dźwięk na dwóch urządzeniach naraz
+Dźwięk dla Ciebie
+Iskry
+Klawisze głośności zmieniają oba urządzenia razem.
+##520
+Dokąd jeszcze
+Lewe ucho
+Przy małej głośności ucho gorzej słyszy bas i górę. Auralis dodaje ich tyle, ile trzeba przy danej głośności. Przy pełnej nic się nie zmienia
+Przy pełnej głośności nic nie zmienia, więc może być włączona zawsze.
+Na przykład słuchawki i głośniki. Auralis sam wyrównuje je w czasie.
+Nie wybrano
+Jeden obraz płynnie przechodzi w drugi, bez skoku
+Jeden obraz przechodzi w drugi. Jeśli tego nie chcesz, wyłącz „Płynna zmiana obrazu”.
+Jedna scena w małym pliku. Można go wysłać znajomemu albo przenieść na inny komputer.
+Przez pierwsze sekundy program uczy się pokoju, potem echo znika. Przerwa w rozmowie lub muzyce tego nie kasuje. Po przesunięciu laptopa dostroi się od nowa.
+Płynna zmiana obrazu
+Dobór dźwięku i test słuchu
+Znajdź swój dźwięk
+Udostępnij scenę
+Znajdź…
+Gdy program słucha mikrofonu, muzyka i filmy w pozostałych grają ciszej. Potem głośność wraca
+Pokazuj poziom baterii
+Pamięta pokój: po przerwie w muzyce nie zaczyna od nowa
+Korekta według testu słuchu
+Po teście Auralis lekko podnosi częstotliwości, które słyszysz gorzej: najwyżej o 8 dB i osobno dla każdego ucha.
+##540
+Pojawi się wśród scen i od razu się włączy. Inne ustawienia się nie zmienią
+Prawy przycisk myszy: zapisz do pliku lub usuń
+Prawe ucho
+Ostrzegaj o niskim poziomie
+Sprawdź…
+Test słuchu
+Wynik testu usunięty
+Wynik pozostaje tylko na Twoim komputerze i dotyczy urządzenia, na którym był test. To nie jest badanie lekarskie.
+Przesunięcie drugiego
+Zorza polarna
+Teraz wybrana: {n}
+Teraz niepodłączone
+Siła korekty
+Najpierw włącz „Auralis steruje dźwiękiem” w „Ustawieniach”
+Najpierw włącz obróbkę na stronie „Mikrofon”
+Najpierw zapisz swój dźwięk jako scenę w „Studiu”
+Komunikat na ekranie przy 15 %
+Zapisz do pliku…
+Zapisz scenę do pliku
+Scena „{n}” dodana i włączona
+##560
+Scena „{n}” zapisana do pliku
+Ciche dźwięki w każdym uchu, około trzech minut w słuchawkach. Nie zastępuje lekarza
+Cicho, ale pełno
+Ciszej podczas rozmowy
+Usuń wynik testu
+Urządzenia same wyrównują się w czasie. Jeśli jedno słychać wcześniej, przesuń „Przesunięcie drugiego”.
+Im ciszej gra muzyka, tym gorzej ucho słyszy bas i górę. Auralis przywraca je, patrząc na głośność urządzenia.
+Kliknij go w „Studiu”, w mini-oknie lub w widżecie, a się zmieni: fala, słupki, orbita, grzbiety, zorza polarna, iskry.
+To nie jest plik sceny Auralis
+To teraz główne urządzenie, wybierz inne
+bateria {n} %
+ms
+ciszej: trwa rozmowa
+A
+B
+Twój dźwięk
+Włącz piosenkę, którą dobrze znasz, i niech cały czas gra.
+Słyszysz wszystkie częstotliwości równo, korekta jest prawie zbędna
+Usłyszysz dwie wersje, A i B. Przełączaj je do woli i wybierz przyjemniejszą.
+Gotowe. To Twój dźwięk
+##580
+Od nowa
+Jak było
+„Mój dźwięk” włączony
+Krzywa pojawi się na stronie „Korektor” w grupie „Moje”. Poprzednia zostanie zastąpiona.
+Mój dźwięk
+Załóż słuchawki i znajdź ciche miejsce. Przez głośniki test się nie uda.
+Naciśnij, gdy tylko usłyszysz dźwięk
+Znajdźmy dźwięk, który Ci się podoba
+Nie słyszę różnicy
+Działa tylko na tym urządzeniu. W „Ustawieniach” można zmienić siłę, wyłączyć ją lub usunąć.
+Korekta włączona dla tego urządzenia
+Korekta gotowa: do +{n} dB tam, gdzie słyszysz gorzej
+Wstrzymaj muzykę, ustaw średnią głośność i nie zmieniaj jej do końca.
+Pojawi się cichy dźwięk. Naciśnij „Słyszę” lub spację, gdy tylko go zauważysz. Zajmie to około trzech minut.
+Sprawdźmy, które częstotliwości słyszysz gorzej
+Powtórz test
+Za wcześnie: dźwięku jeszcze nie było. Poczekaj, aż go usłyszysz
+Teraz gra muzyka. Wstrzymaj ją i naciśnij „Zaczynamy”.
+Nic teraz nie gra. Włącz muzykę.
+Słyszę
+##600
+Zapisz i włącz
+Porównanie {a} z {b}
+Po dziesięciu porównaniach powstanie Twoja krzywa korektora. Obie wersje są równie głośne.
+To nie jest badanie lekarskie. Jeśli słuch Cię niepokoi, idź do lekarza. Wynik pozostaje tylko na tym komputerze.
+Ta jest lepsza
+gra
+posłuchaj
