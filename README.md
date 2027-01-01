@@ -261,6 +261,8 @@ make test                       # замеры движка, нужен python3-
 
 Перевод: `auralis/lang_en.py` и `auralis/lang/*.txt`, проверка `python3 tools/strings.py`.
 
+Если программа пригодилась, поставьте звезду или [напишите, чего не хватает](https://github.com/VanSerhii/auralis/issues).
+
 ## Лицензия
 
 [GPL-3.0](LICENSE), автор [VanSerhii](https://github.com/VanSerhii), канал на [YouTube](https://www.youtube.com/@VanSerhii). Лицензии всех частей программы: [packaging/copyright](packaging/copyright).

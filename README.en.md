@@ -261,6 +261,8 @@ make test                       # engine measurements, needs python3-numpy
 
 Translations: `auralis/lang_en.py` and `auralis/lang/*.txt`, checked with `python3 tools/strings.py`.
 
+If you find the program useful, star the repository or [tell me what is missing](https://github.com/VanSerhii/auralis/issues).
+
 ## Licence
 
 [GPL-3.0](LICENSE), author [VanSerhii](https://github.com/VanSerhii), [YouTube channel](https://www.youtube.com/@VanSerhii). Licences of all parts: [packaging/copyright](packaging/copyright).
