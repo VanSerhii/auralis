@@ -499,3 +499,9 @@ Her zaman aynı miktarda artırır veya azaltır.
 Mikrofona yaklaştıkça veya uzaklaştıkça kendiliğinden ayarlanır.
 İşleme kapalıyken aşağıdakilerin hiçbiri çalışmaz. Ayarlarınız saklanır.
 Hoparlörden konuşmak için yankı gidermeyi açın; kulaklıkta gerekmez.
+Canlı görüntü. Tıklayınca değişir
+Görüntüye tıklayınca da değişir
+Stüdyoda, mini pencerede veya widget'ta tıklayın, değişir: dalga, çubuklar, yörünge.
+##480
+Widget, görüntüyü kendisinde değiştirene kadar pencereyi izler. Ayarlar'daki widget görüntüsünden geri alabilirsiniz.
+Görsel efektler kapalıyken görüntü yoktur, tıklama bir şey değiştirmez.

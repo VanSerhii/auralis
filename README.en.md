@@ -178,7 +178,7 @@ The real microphone is on only while some app is listening to it. The only thing
 
 - Five ready palettes, the system colour or three colours of your own. The app can pick the ends of the gradient for you.
 - Dark theme, light theme or the same as the system.
-- Live picture in the Studio: wave, bars or orbit.
+- Live picture in the Studio: wave, bars or orbit. Click the picture to change it, in the main window and in the mini window.
 
 ![Live pictures: wave, bars, orbit](docs/visuals-en.webp)
 

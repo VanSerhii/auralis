@@ -174,7 +174,8 @@ void au_bars(Vis *v, const Pic *p, const float *bands, const float *peaks, uint8
   for (int y = 0; y < H; y++) for (int x = 0; x < W; x++) { float *q = m + 4 * ((size_t)y * W + x); uint8_t *o = out + (size_t)y * stride + 4 * x; o[0] = (uint8_t)(q[2] * 255 + .5f); o[1] = (uint8_t)(q[1] * 255 + .5f); o[2] = (uint8_t)(q[0] * 255 + .5f); o[3] = (uint8_t)(q[3] * 255 + .5f); }
 }
 void au_orbit(Vis *v, const Pic *p, const float *bands, uint8_t *out, int stride) {
-  int W = p->pw, H = p->ph; float val[48], s = p->scale, h = p->h, cx = p->w / 2, cy = h / 2, r = h * .23f, bass = 0, c[3], *m = need(v, (size_t)W * H * 4 + 16); values(v, bands, p, 48, val); memset(m, 0, (size_t)W * H * 16); Buf B = {m, W, H}; for (int i = 0; i < 10; i++) bass += val[i] / 10;
+  int W = p->pw, H = p->ph; float val[48], s = p->scale, h = p->h, cx = p->w / 2, cy = h / 2; if (p->clear > 0 && p->w < 420) { cx = (p->w - p->clear) / 2; cy = h - 60; h *= .62f; }      /* в мини-окне - под названием, слева от ручки */
+  float r = h * .23f, bass = 0, c[3], *m = need(v, (size_t)W * H * 4 + 16); values(v, bands, p, 48, val); memset(m, 0, (size_t)W * H * 16); Buf B = {m, W, H}; for (int i = 0; i < 10; i++) bass += val[i] / 10;
   float R = h * (.5f + .25f * bass), ga = .32f + .4f * bass; pal3(p, .45f, c);
   for (int y = 0; y < H; y++) for (int x = 0; x < W; x++) { float X = (x + .5f) / s - cx, Y = (y + .5f) / s - cy, d = sqrtf(X * X + Y * Y) / R; if (d < 1) dot(m + 4 * ((size_t)y * W + x), c, ga * (d < .45f ? 1 - .65f * d / .45f : .35f * (1 - d) / .55f)); }
   for (int i = 0; i < 96; i++) { float x = val[i < 48 ? i : 95 - i], a = 2 * PIf * i / 96 + PIf / 2, r0 = r * (1 + .12f * bass), r1 = r0 + 3 + x * h * .27f; pal3(p, minf(1, x * 1.3f), c); capsule(&B, s, cx + r0 * cosf(a), cy + r0 * sinf(a), cx + r1 * cosf(a), cy + r1 * sinf(a), 1.5f, c, 1); }

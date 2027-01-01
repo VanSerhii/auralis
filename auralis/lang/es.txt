@@ -499,3 +499,9 @@ Sube o baja siempre lo mismo.
 Se ajusta sola si está más cerca o más lejos del micrófono.
 Con el procesamiento apagado, nada de lo de abajo funciona. Sus ajustes se conservan.
 Para hablar por los altavoces active la cancelación de eco; con auriculares no hace falta.
+Imagen viva. Un clic la cambia
+También cambia con un clic en la imagen
+Haga clic en ella en el estudio, la miniventana o el widget y cambiará: onda, barras, órbita.
+##480
+El widget sigue a la ventana hasta que cambie la imagen en el propio widget. Puede volver atrás en Ajustes, en la imagen del widget.
+Con los efectos visuales apagados no hay imagen y el clic no cambia nada.

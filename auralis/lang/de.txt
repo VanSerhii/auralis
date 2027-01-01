@@ -499,3 +499,9 @@ Hebt oder senkt immer um denselben Wert.
 Passt sich selbst an, wenn Sie näher am Mikrofon oder weiter weg sind.
 Solange die Bearbeitung aus ist, wirkt nichts darunter. Ihre Einstellungen bleiben erhalten.
 Für Gespräche über Lautsprecher die Echounterdrückung einschalten; mit Kopfhörern ist sie unnötig.
+Livebild. Klick wechselt es
+Wechselt auch per Klick auf das Bild
+Klicken Sie im Studio, im Minifenster oder im Widget darauf, und es wechselt: Welle, Balken, Orbit.
+##480
+Das Widget übernimmt das Bild des Fensters, bis Sie es im Widget selbst wechseln. Zurückstellen können Sie das in den Einstellungen beim Bild des Widgets.
+Sind die visuellen Effekte aus, gibt es kein Bild, und ein Klick ändert nichts.

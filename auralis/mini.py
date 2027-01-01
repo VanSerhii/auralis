@@ -27,7 +27,9 @@ class Mini(Live, Adw.ApplicationWindow):
         hb.pack_end(Undo(cl))
 
         ov = Gtk.Overlay(css_classes=["au-hero"], overflow=Gtk.Overflow.HIDDEN)
-        ov.set_child(D.Visual(cl, clear=136, low=148, h=176, hexpand=True))
+        vis = D.Visual(cl, clear=136, low=148, h=176, hexpand=True)
+        ov.set_child(vis)
+        D.turn(ov, vis)
         self.power = Gtk.Button(child=D.PowerOrb(cl), css_classes=["flat", "circular"], valign=Gtk.Align.CENTER, tooltip_text=tr("Включить или выключить обработку"))
         self.power.connect("clicked", lambda _b: cl.set("power", 0 if cl.p("power") > .5 else 1))
         self.t1, self.t2 = lbl("", "au-h", ellipsize=Pango.EllipsizeMode.END, max_width_chars=13), lbl("", "au-soft", "caption", ellipsize=Pango.EllipsizeMode.END, max_width_chars=14)

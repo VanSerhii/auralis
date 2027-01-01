@@ -264,4 +264,9 @@ EN = {
     'Сама подстраивается, если вы ближе к микрофону или дальше.': 'Adjusts by itself as you move closer to the microphone or away from it.',
     'Пока обработка выключена, всё ниже не работает. Ваши настройки сохранены.': 'While processing is off, nothing below is active. Your settings are kept.',
     'Для разговора через динамики включите «Подавление эха», в наушниках оно не нужно.': 'Turn on echo cancellation to talk over speakers; with headphones it is not needed.',
+    'Живая картина. Щелчок меняет её': 'Live picture. Click to change it',
+    'Меняется и щелчком по самой картине': 'Clicking the picture changes it too',
+    'Щёлкните по ней в «Студии», в мини-окне или в виджете, и она сменится: волна, столбики, орбита.': 'Click it in the Studio, the mini window or the widget to switch it: wave, bars, orbit.',
+    'Виджет повторяет картину окна, пока вы не сменили её в самом виджете. Вернуть это можно в «Настройках»: «Картина в виджете», «Как в программе».': 'The widget follows the window until you change the picture in the widget itself. To go back, set the widget picture in Settings to match the app.',
+    'Когда визуальные эффекты выключены, картины нет, и щелчок ничего не меняет.': 'With visual effects off there is no picture, so a click changes nothing.',
 }

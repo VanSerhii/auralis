@@ -499,3 +499,9 @@ Augmente ou baisse toujours d'autant.
 S'adapte seule quand vous êtes plus près ou plus loin du micro.
 Tant que le traitement est coupé, rien de ce qui suit n'agit. Vos réglages sont conservés.
 Pour parler sur haut-parleurs, activez la suppression de l'écho ; au casque, elle est inutile.
+Image animée. Un clic la change
+Change aussi d'un clic sur l'image
+Cliquez dessus dans le studio, la mini-fenêtre ou le widget pour en changer : onde, barres, orbite.
+##480
+Le widget suit la fenêtre tant que vous n'y changez pas l'image. Pour revenir en arrière, réglez l'image du widget dans les Réglages.
+Sans effets visuels, il n'y a pas d'image et le clic ne change rien.

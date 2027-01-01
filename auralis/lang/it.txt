@@ -499,3 +499,9 @@ Alza o abbassa sempre della stessa quantità.
 Si regola da sola se siete più vicini o più lontani dal microfono.
 Con l'elaborazione spenta, ciò che segue non agisce. Le vostre impostazioni restano salvate.
 Per parlare dagli altoparlanti attivate la cancellazione dell'eco; in cuffia non serve.
+Immagine viva. Un clic la cambia
+Cambia anche con un clic sull'immagine
+Fate clic nello studio, nella mini finestra o nel widget e cambierà: onda, barre, orbita.
+##480
+Il widget segue la finestra finché non cambiate l'immagine nel widget stesso. Per tornare indietro usate l'immagine del widget nelle Impostazioni.
+Con gli effetti visivi spenti non c'è immagine e il clic non cambia nulla.

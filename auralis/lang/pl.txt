@@ -499,3 +499,9 @@ Zawsze podnosi lub obniża tak samo.
 Sama się dostosowuje, gdy jesteś bliżej mikrofonu lub dalej.
 Gdy obróbka jest wyłączona, nic poniżej nie działa. Twoje ustawienia są zachowane.
 Do rozmowy przez głośniki włącz tłumienie echa; w słuchawkach nie jest potrzebne.
+Żywy obraz. Kliknięcie go zmienia
+Zmienia się też po kliknięciu obrazu
+Kliknij go w studiu, w mini oknie lub w widżecie, a się zmieni: fala, słupki, orbita.
+##480
+Widżet powtarza obraz okna, dopóki nie zmienisz go w samym widżecie. Można to cofnąć w Ustawieniach, przy obrazie widżetu.
+Gdy efekty wizualne są wyłączone, obrazu nie ma i kliknięcie nic nie zmienia.

@@ -244,6 +244,39 @@ class Canvas(Gtk.Widget):
 
 
 # ───────── главный экран ─────────
+PICS = ("wave", "bars", "orbit")
+
+
+def turn(ov, vis):
+    """Щелчок по картине (или пробел, когда она выбрана с клавиатуры) меняет её на следующую, как в виджете. Кнопки и ручки поверх неё живут своей жизнью."""
+    cl = vis.cl
+
+    def go():
+        if PAL["fx"]:
+            k = cl.opt("visual")
+            cl.option("visual", PICS[(PICS.index(k) + 1) % 3 if k in PICS else 1])
+
+    def up(g, _n, x, y):
+        w = ov.pick(x, y, Gtk.PickFlags.DEFAULT)
+        while w and w != ov:
+            if isinstance(w, (Gtk.Button, Gtk.Scale)) or isinstance(w, Canvas) and w is not vis:
+                return
+            w = w.get_parent()
+        if w:
+            g.set_state(Gtk.EventSequenceState.CLAIMED)
+            go()
+    c = Gtk.GestureClick()
+    c.connect("released", up)
+    ov.add_controller(c)
+    k = Gtk.EventControllerKey()
+    k.connect("key-pressed", lambda _k, v, *_: v in (Gdk.KEY_space, Gdk.KEY_Return, Gdk.KEY_KP_Enter) and (go() or True))
+    vis.add_controller(k)
+    vis.set_focusable(True)
+    vis.add_css_class("au-pic")
+    vis.set_cursor_from_name("pointer")
+    vis.update_property([Gtk.AccessibleProperty.LABEL], [tr("Живая картина. Щелчок меняет её")])
+
+
 class Visual(Canvas):
     """Живая картина звука: волна, столбики или орбита."""
     __gtype_name__ = "AuVisual"

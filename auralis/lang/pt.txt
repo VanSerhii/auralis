@@ -499,3 +499,9 @@ Aumenta ou reduz sempre o mesmo.
 Ajusta-se sozinho se estiver mais perto ou mais longe do microfone.
 Com o processamento desligado, nada do que está abaixo atua. As suas definições mantêm-se.
 Para falar pelos altifalantes ligue o cancelamento de eco; com auscultadores não é preciso.
+Imagem viva. Um clique muda-a
+Também muda com um clique na imagem
+Clique nela no estúdio, na mini janela ou no widget e ela muda: onda, barras, órbita.
+##480
+O widget segue a janela até mudar a imagem no próprio widget. Pode voltar atrás nas Definições, na imagem do widget.
+Com os efeitos visuais desligados não há imagem e o clique não muda nada.
