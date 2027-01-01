@@ -3,6 +3,7 @@
 """Фоновая служба Auralis: держит движок, настройки, устройства и приложения. Окно и виджет общаются с ней по D-Bus."""
 import array
 import json
+import math
 import os
 import re
 import signal
@@ -34,7 +35,8 @@ XML = f"""<node><interface name="{IFACE}">
 CONF = os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"), "auralis")
 OPTS = {"enabled": True, "output": "", "autoswitch": True, "autostart": True, "lang": "auto", "palette": "aurora", "theme": "dark", "visual": "wave", "effects": True, "panel_visual": "same", "panel_effects": True,
         "spout": "auto", "welcome": False, "panel_spectrum": True, "direct": [], "visual_fps": 60, "appscenes": {}, "mic_on": False, "mic_input": "",
-        "colors": ["#1c9bff", "#2ee6a6", "#d9ff7a"], "mini": False, "mini_top": True, "saver": True}
+        "colors": ["#1c9bff", "#2ee6a6", "#d9ff7a"], "mini": False, "mini_top": True, "saver": True,
+        "second_on": False, "second": "", "second_vol": 100, "second_delay": 0, "duck": False, "duck_to": 35, "bt_battery": True, "bt_warn": True, "visual_fade": True}
 # режим: (sp.mode, sp.lay, каналов в проверке колонок). Само устройство всегда восьмиканальное: если пересоздавать его при смене
 # режима, WirePlumber ставит музыку на паузу.
 SPACES = {"off": (0, 0, 2), "3d": (1, 0, 2), "51": (2, 0, 6), "71": (2, 1, 8)}
@@ -138,8 +140,15 @@ class Service:
         self.sl, self.sl_t, self.sl_fade = None, 0, False               # таймер сна
         self.accent = None
         self.bat, self.ups = (False, False), []                          # есть ли батарея и работает ли компьютер от неё
+        self.earmap = {}                                                 # поправка по слуху: своя у каждого устройства, на котором её измеряли
+        self.sec, self.sec_err = "", 0                                   # второе устройство, на которое сейчас идёт звук
+        self.ducked, self.duck_left, self.duck_t, self.duck_off, self.callers = {}, {}, 0, 0, []
+        self.bt, self.bt_low = {}, set()                                 # заряд Bluetooth-устройств: адрес -> проценты
+        self.try_t = self.tone_t = 0
+        self.waker, self.glides = None, {}
         self.load()
         self.watch_accent()
+        self.watch_bt()
         self.watch_battery()
         set_lang(self.opt["lang"])
         for k, v in self.par.items():
@@ -173,10 +182,11 @@ class Service:
         if d.get("version", 1) < 2:           # до 1.1.3 баланс мог сбиться прокруткой страницы, и заметить это было негде
             self.par["balance"] = self.par["mono"] = 0.0
         self.opt.update({k: v for k, v in d.get("options", {}).items() if k in OPTS and isinstance(v, type(OPTS[k])) and (k != "colors" or palettes.valid(v))})
-        for a in ("user_eq", "user_scenes", "bind", "hpmap"):
+        for a in ("user_eq", "user_scenes", "bind", "hpmap", "earmap"):
             if isinstance(d.get(a), dict):
                 setattr(self, a, d[a])
         self.eqid, self.scene, self.ir = str(d.get("eq", "flat")), str(d.get("scene", "")), str(d.get("ir", ""))
+        self.duck_left = {k: v for k, v in (d.get("duck") or {}).items() if isinstance(v, (int, float))} if isinstance(d.get("duck"), dict) else {}
         self.space = d.get("space") if d.get("space") in SPACES else "off"
         self.par["sp.mode"], self.par["sp.lay"] = SPACES[self.space][:2]
         back = d.get("back")
@@ -187,7 +197,7 @@ class Service:
 
     def dump(self):
         return {"version": 2, "params": self.par, "options": self.opt, "user_eq": self.user_eq, "user_scenes": self.user_scenes, "bind": self.bind,
-                "hpmap": self.hpmap, "eq": self.eqid, "scene": self.scene, "ir": self.ir, "space": self.space, "back": self.auto["back"] if self.auto else None}
+                "hpmap": self.hpmap, "earmap": self.earmap, "duck": {x["name"]: x["was"] for x in self.ducked.values()} | self.duck_left, "eq": self.eqid, "scene": self.scene, "ir": self.ir, "space": self.space, "back": self.auto["back"] if self.auto else None}
 
     def save(self):
         self._save_t = 0
@@ -206,7 +216,7 @@ class Service:
         self._dirty.update(what)
         if not self._emit_t:
             self._emit_t = GLib.timeout_add(25, self.emit)
-        if not self._save_t and any(w not in ("devices", "apps", "volume", "mic", "auto", "testch", "undo", "compare", "sleep", "save") for w in what):
+        if not self._save_t and any(w not in ("devices", "apps", "volume", "mic", "auto", "testch", "undo", "compare", "sleep", "save", "second", "duck") for w in what):
             self._save_t = GLib.timeout_add(1200, self.save)
 
     def emit(self):
@@ -237,7 +247,8 @@ class Service:
         return {"params": self.par, "options": self.opt, "eq": self.eqid, "scene": self.scene, "space": self.space, "ir": os.path.basename(self.ir),
                 "eqs": self.eq_list(), "scenes": self.scene_list(), "devices": self.devices(), "apps": self.apps,
                 "volume": {"v": round(self.vol), "mute": self.mute}, "headphone": {"name": hp.get("name", ""), "filters": hp.get("f", []), "pre": hp.get("pre", 0)},
-                "bind": self.bind, "device": {"key": self.devkey, "name": self.dev_name(), "kind": self.kind()}, "version": VERSION, "engine": self.eng.state(), "auto": {"app": self.auto["app"], "scene": self.auto["scene"]} if self.auto else None,
+                "bind": self.bind, "device": {"key": self.devkey, "name": self.dev_name(), "kind": self.kind(), "bat": self.charge(self.out)}, "ear": {"has": self.devkey in self.earmap, "any": bool(self.earmap)}, "duck": self.callers if self.ducked else [],
+                "second": {"on": bool(self.sec), "name": self.opt["second"], "wait": self.eng.second_info()["wait"]}, "version": VERSION, "engine": self.eng.state(), "auto": {"app": self.auto["app"], "scene": self.auto["scene"]} if self.auto else None,
                 "mic": {"device": self.min, "sources": self.sources, "active": self.eng.mic_state() == 2, "test": self.mictest}, "testch": self.testch, "labels": self.labels(),
                 "colors": palettes.resolve(self.opt["palette"], self.opt["colors"], self.accent.get_string("accent-color") if self.accent else "blue"),
                 "undo": [len(self.undos), len(self.redos)], "compare": self.cmp, "save": {"has": self.bat[0], "on": self.bat[0] and self.bat[1] and self.opt["saver"]}, "sleep": {"left": max(0, round(self.sl["end"] - boot())), "min": self.sl["min"]} if self.sl else None}
@@ -277,7 +288,7 @@ class Service:
     # ───────── отмена ─────────
     def moment(self, full=False):
         """Всё, что человек настраивает руками. full - ещё и вид программы: нужно перед полным сбросом."""
-        return {"params": {k: v for k, v in self.par.items() if k != "power" and not k.startswith("hp.")}, "space": self.space, "eq": self.eqid, "scene": self.scene, "ir": self.ir,
+        return {"params": {k: v for k, v in self.par.items() if k != "power" and not k.startswith(("hp.", "ear."))}, "space": self.space, "eq": self.eqid, "scene": self.scene, "ir": self.ir,
                 "hpmap": {k: dict(v) for k, v in self.hpmap.items()}, "user_eq": dict(self.user_eq), "user_scenes": dict(self.user_scenes), "bind": dict(self.bind), "opt": dict(self.opt) if full else None}
 
     def remember(self, before, tag):
@@ -416,6 +427,8 @@ class Service:
                     self.touch("scene")
                 if k in ("hp.on", "hp.amt") and self.devkey in self.hpmap:
                     self.hpmap[self.devkey]["on" if k == "hp.on" else "amt"] = v
+                if k in ("ear.on", "ear.amt") and self.devkey in self.earmap:
+                    self.earmap[self.devkey]["on" if k == "ear.on" else "amt"] = v
         if ch:
             self.touch("params")
 
@@ -666,7 +679,7 @@ class Service:
         return "speakers" if not s["name"].startswith("bluez") or re.search(r"speaker|car|soundbar|колонк", t) else "headphones"
 
     def devices(self):
-        return [{"name": s["name"], "desc": s["desc"], "port": s["portdesc"], "active": s["name"] == self.out, "bt": s["name"].startswith("bluez"),
+        return [{"name": s["name"], "desc": s["desc"], "port": s["portdesc"], "active": s["name"] == self.out, "bat": self.charge(s["name"]), "bt": s["name"].startswith("bluez"),
                  "hdmi": "hdmi" in s["name"].lower() or "hdmi" in s["port"].lower()} for s in self.sinks]
 
     def subscribe(self):
@@ -719,7 +732,7 @@ class Service:
         def one(key):
             def cb(out):
                 got[key] = out if key == "info" or out is None else parse(out)
-                if len(got) == 4:
+                if len(got) == 5:
                     self.busy = False
                     try:
                         self.digest(got)
@@ -734,6 +747,7 @@ class Service:
         pactl("list", "sinks", cb=one("sinks"))
         pactl("list", "sink-inputs", cb=one("inputs"))
         pactl("list", "sources", cb=one("sources"))
+        pactl("list", "source-outputs", cb=one("outs"))
         pactl("info", cb=one("info"))
         return False
 
@@ -792,6 +806,7 @@ class Service:
         if key != self.devkey:
             self.devkey = key
             self.load_hp()
+            self.load_ear()
             if key in self.bind and not self.auto:
                 self.apply_scene(self.bind[key])
             self.touch("device", "headphone", "devices")
@@ -807,6 +822,7 @@ class Service:
             if self.claim or old != self.out:
                 self.vol, self.mute = cur["vol"], cur["mute"]
                 self.hwset, self.hwt = self.vol, now
+                self.second_vol()
                 self.touch("volume")
                 pactl("set-sink-volume", SINK, f"{self.vol:.0f}%", cb=lambda _o: None)
                 pactl("set-sink-mute", SINK, "1" if self.mute else "0", cb=lambda _o: None)
@@ -821,6 +837,8 @@ class Service:
         if not mine and cur and not self.opt["enabled"]:
             self.vol, self.mute = cur["vol"], cur["mute"]
             self.touch("volume")
+
+        self.second_sync()
 
         # ── приложения ──
         apps, my_idx = [], mine["index"] if mine else None
@@ -849,6 +867,7 @@ class Service:
         if apps != self.apps:
             self.apps = apps
             self.touch("apps")
+        self.duck(got)
         if self.opt["enabled"] and mine:
             self.autoscene()
         d = json.dumps(self.devices())
@@ -871,6 +890,7 @@ class Service:
         self.claim = True
         self.t_start = time.monotonic()
         ok = self.eng.start(CHANNELS, self.out, NAME)
+        self.sec = ""
         log("движок:", "запущен" if ok else "не запустился")
         self.kick(250 if ok else 3000)
 
@@ -888,6 +908,7 @@ class Service:
                 time.sleep(.1)
             time.sleep(.15)
         self.eng.stop()
+        self.sec = ""
 
     def on_volume(self, fd, *_a):
         try:
@@ -904,6 +925,7 @@ class Service:
                 pactl("set-sink-mute", self.out, "1" if m else "0", cb=lambda _o: None)
             self.vol, self.mute = v, m
             self.hwset, self.hwt = min(v, 100), time.monotonic()
+            self.second_vol()
             self.touch("volume")
         return True
 
@@ -916,6 +938,220 @@ class Service:
             for i, f in enumerate(h.get("f", [])[:10]):
                 vals |= {f"hp.{i}.t": f[0], f"hp.{i}.f": f[1], f"hp.{i}.g": f[2], f"hp.{i}.q": f[3]}
         self.set(vals, keep=True)
+
+    def load_ear(self):
+        h = self.earmap.get(self.devkey) or {}
+        g = (h.get("l") or [0] * 6) + (h.get("r") or [0] * 6)
+        self.set({"ear.on": h.get("on", 0), "ear.amt": h.get("amt", .7)} | {f"ear.{'lr'[i // 6]}{i % 6}": v for i, v in enumerate(g)}, keep=True)
+
+    # ───────── второе устройство ─────────
+    def second_sync(self):
+        """Звук идёт ещё на одно устройство, пока оно подключено и не совпадает с основным."""
+        want = self.opt["second"] if self.opt["second_on"] and self.opt["enabled"] and self.eng.state() > 0 and self.opt["second"] != self.out and self.sink(self.opt["second"]) else ""
+        st = self.eng.second_info()["state"]
+        if want == self.sec and (not want or st > 0):
+            return
+        if want and want == self.sec and time.monotonic() - self.sec_err < 3:
+            return
+        self.sec, self.sec_err = want, time.monotonic()
+        ok = self.eng.second(want, NAME, -self.opt["second_delay"])
+        log("второе устройство:", want or "выключено", "" if ok else "- не запустилось")
+        self.second_vol()
+        self.touch("second")
+
+    def second_vol(self):
+        """Громкость второго устройства идёт за основным: с той же кнопки, но со своей долей."""
+        if self.opt["second_on"] and self.sink(self.opt["second"]) and self.opt["second"] != self.out:
+            pactl("set-sink-volume", self.opt["second"], f"{min(100, min(self.vol, 100) * self.opt['second_vol'] / 100):.0f}%", cb=lambda _o: None)
+            pactl("set-sink-mute", self.opt["second"], "1" if self.mute else "0", cb=lambda _o: None)
+
+    # ───────── тише во время звонка ─────────
+    def duck(self, got):
+        """Кто-то слушает микрофон - остальные программы стихают. Голос самой программы звонка не трогаем."""
+        real = {s["index"] for s in got["sources"] or [] if not s.get("Name", "").endswith(".monitor") and s.get("Monitor of Sink", "n/a") == "n/a"}
+        who = {}
+        for o in got["outs"] or []:
+            pr = o["properties"]
+            if o.get("Corked") == "yes" or pr.get("node.name", "").startswith("auralis") or "peak" in pr.get("media.name", "").lower() or pr.get("stream.monitor") == "true" or int(o.get("Source") or -1) not in real:
+                continue
+            b = pr.get("application.process.binary", "")
+            who[b if b not in ("", "pacat", "pw-cat") and not b.startswith("python") else "=" + pr.get("application.name", "?")] = pr.get("application.name") or "?"      # у общих запускалок имя файла ни о чём не говорит
+        names = sorted(set(who.values())) if self.opt["duck"] else []
+        ids = {a["id"]: a for a in self.apps}
+        self.ducked = {k: v for k, v in self.ducked.items() if k in ids}
+        if self.duck_left and self.apps:                       # служба закрылась посреди звонка: громкость возвращаем сейчас
+            for a in self.apps:
+                if a["name"] in self.duck_left and a["id"] not in self.ducked:
+                    was = self.duck_left.pop(a["name"])
+                    if a["vol"] < was - 3:
+                        self.glide(a["id"], a["vol"], was)
+        now = time.monotonic()
+        if names:
+            self.duck_off = 0
+            for a in self.apps:
+                if a["id"] not in self.ducked and a["name"] not in names and a["bin"] not in who and a["vol"] > 3:
+                    to = max(1, round(a["vol"] * self.opt["duck_to"] / 100))
+                    self.ducked[a["id"]] = {"name": a["name"], "was": a["vol"], "to": to, "t": now}
+                    self.glide(a["id"], a["vol"], to)
+        elif self.ducked:
+            if self.opt["duck"] and not self.duck_off:         # программа звонка могла просто переключить микрофон
+                self.duck_off = now + 1.2
+                GLib.timeout_add(1300, lambda: self.kick(0) or False)
+            elif not self.opt["duck"] or now >= self.duck_off:
+                for i, x in self.ducked.items():
+                    v = ids[i]["vol"]
+                    if abs(v - x["to"]) <= 3 or now - x["t"] < 1:     # громкость во время звонка не меняли руками
+                        self.glide(i, v, x["was"])
+                self.ducked, self.duck_off = {}, 0
+        st = (names if self.ducked else [])
+        if st != self.callers:
+            self.callers = st
+            self.touch("duck")
+            self.save()
+
+    def glide(self, idx, a, b):
+        """Плавно перевести громкость программы: десять шагов за полсекунды."""
+        n = [0]
+        mine = self.glides[idx] = object()
+
+        def step():
+            if self.glides.get(idx) is not mine:
+                return False
+            n[0] += 1
+            pactl("set-sink-input-volume", str(idx), f"{a + (b - a) * n[0] / 10:.0f}%", cb=lambda _o: None)
+            return n[0] < 10
+        GLib.timeout_add(50, step)
+
+    # ───────── заряд Bluetooth ─────────
+    def watch_bt(self):
+        def scan(*_a):
+            new = {}
+            for o in self.bzm.get_objects():
+                b, d = o.get_interface("org.bluez.Battery1"), o.get_interface("org.bluez.Device1")
+                if b and d:
+                    p, a = b.get_cached_property("Percentage"), d.get_cached_property("Address")
+                    if p and a:
+                        new[a.unpack().replace(":", "_").upper()] = int(p.unpack())
+            if new != self.bt:
+                self.bt = new
+                self.touch("devices", "device")
+                self.bt_check()
+
+        def ready(_s, res):
+            try:
+                self.bzm = Gio.DBusObjectManagerClient.new_for_bus_finish(res)
+            except GLib.Error as e:
+                log("bluez:", e.message)
+                return
+            for sig in ("object-added", "object-removed", "interface-added", "interface-removed", "interface-proxy-properties-changed", "notify::name-owner"):
+                self.bzm.connect(sig, lambda *_a: GLib.idle_add(lambda: scan() or False))
+            scan()
+        Gio.DBusObjectManagerClient.new_for_bus(Gio.BusType.SYSTEM, Gio.DBusObjectManagerClientFlags.DO_NOT_AUTO_START, "org.bluez", "/", None, None, None, ready)
+
+    def charge(self, name):
+        if not self.opt["bt_battery"] or not name.startswith("bluez"):
+            return None
+        n = name.replace(":", "_").upper()
+        return next((v for k, v in self.bt.items() if k in n), None)
+
+    def bt_check(self):
+        """Одно предупреждение на разряд: снова - только после зарядки."""
+        for s in self.sinks:
+            v = self.charge(s["name"])
+            if v is None:
+                continue
+            if v > 25:
+                self.bt_low.discard(s["name"])
+            elif v <= 15 and s["name"] not in self.bt_low:
+                self.bt_low.add(s["name"])
+                if self.opt["bt_warn"]:
+                    self.osd("auralis-headphones-symbolic", f"{s['desc']}: {v} %", v / 100)
+
+    # ───────── подбор звука и проверка слуха ─────────
+    def try_eq(self, g):
+        """Дать послушать кривую, ничего не меняя в настройках. Окно пропало - звук вернётся сам."""
+        keys = ["eq.on", "eq.mode", "eq.auto", "preamp", "power"] + [k for k in PARAMS if k.startswith("eq.b")]
+        if self.try_t:
+            GLib.source_remove(self.try_t)
+            self.try_t = 0
+        if g is None:
+            for k in keys:
+                self.eng.set(k, self.par[k])
+            return
+        g = [max(-12, min(12, float(x))) for x in g[:10]]
+        # обе кривые звучат одинаково громко: иначе выберут просто ту, что громче
+        w = (.03, .07, .12, .14, .15, .16, .15, .11, .05, .02)
+        off = 10 * math.log10(sum(a * 10 ** (x / 10) for a, x in zip(w, g)))
+        for k, v in {"eq.on": 1, "eq.mode": 0, "eq.auto": 0, "power": 1, "preamp": self.par["preamp"] - 3 - off, **{f"eq.b{i}": x for i, x in enumerate(g)}}.items():
+            self.eng.set(k, v)
+
+        def end():
+            self.try_t = 0
+            self.try_eq(None)
+            return False
+        self.try_t = GLib.timeout_add(180000, end)
+
+    def tone(self, a):
+        if self.tone_t:
+            GLib.source_remove(self.tone_t)
+            self.tone_t = 0
+        if a.get("ear") is None:
+            self.eng.tone(-1, 0, 0)
+            if self.waker:
+                self.waker.force_exit()
+                self.waker = None
+            return
+        if self.eng.state() < 1:
+            raise ValueError("Сначала включите «Auralis управляет звуком» в «Настройках»")
+        if not self.waker:                                     # устройство без музыки спит
+            self.waker = self.wake(600)
+        self.eng.tone(int(a["ear"]), max(100, min(12000, float(a["freq"]))), 10 ** (max(-110, min(-20, float(a["db"]))) / 20) if a.get("db") is not None else 0)
+
+        def end():
+            self.tone_t = 0
+            self.tone({})
+            return False
+        self.tone_t = GLib.timeout_add(20000, end)
+
+    def wake(self, sec):
+        try:
+            la = Gio.SubprocessLauncher.new(Gio.SubprocessFlags.STDOUT_SILENCE | Gio.SubprocessFlags.STDERR_SILENCE)
+            la.setenv("LC_ALL", "C.UTF-8", True)
+            return la.spawnv(["timeout", str(sec), "pacat", "-d", SINK, "--client-name=auralis-test", "--property=node.name=auralis-test", "--latency-msec=60", "--format=s16le", "--channels=2", "--rate=48000", "/dev/zero"])
+        except GLib.Error as e:
+            log("pacat:", e.message)
+            return None
+
+    # ───────── поделиться сценой ─────────
+    def scene_out(self, sid):
+        if sid in self.user_scenes:
+            s = self.user_scenes[sid]
+            name, space, eq, vals = sid[2:], s["space"], s.get("eq", ""), dict(s["params"])
+        elif sid in P.SCENES:
+            name, _t, _i, space, par, eq = P.SCENES[sid]
+            vals = {k: PARAMS[k][3] for k in P.SCENE_KEYS} | par
+            vals |= {f"eq.b{i}": x for i, x in enumerate(P.fit(P.EQ[eq][2], int(vals["eq.mode"])))} | {"eq.on": 1}
+            name = tr(name)
+        else:
+            raise ValueError(sid)
+        return {"auralis": "scene", "version": 1, "name": name, "space": space, "eq": eq if eq in P.EQ else "", "params": vals}
+
+    def scene_in(self, d):
+        if not isinstance(d, dict) or d.get("auralis") != "scene" or d.get("space") not in SPACES or not isinstance(d.get("params"), dict):
+            raise ValueError("Это не файл сцены Auralis")
+        base = re.sub(r"[\x00-\x1f]", "", str(d.get("name", ""))).strip()[:36] or "Auralis"
+        n, i = "u:" + base, 2
+        while n in self.user_scenes:
+            n, i = f"u:{base} {i}", i + 1
+        vals = {k: PARAMS[k][3] for k in P.SCENE_KEYS}
+        for k, v in d["params"].items():
+            if k in vals and isinstance(v, (int, float)) and v == v:
+                vals[k] = min(PARAMS[k][2], max(PARAMS[k][1], float(v)))
+        self.user_scenes[n] = {"space": d["space"], "eq": d.get("eq") if d.get("eq") in P.EQ else "", "params": vals}
+        self.manual()
+        self.apply_scene(n)
+        self.touch("scenes", "scene", "labels")
+        return n
 
     def load_ir(self, path, quiet=False):
         try:
@@ -964,6 +1200,29 @@ class Service:
             if self.scene == a["id"]:
                 self.scene = ""
             self.touch("scenes", "scene", "bind")
+        elif cmd == "scene_export":
+            return self.scene_out(a["id"])
+        elif cmd == "scene_import":
+            return {"id": self.scene_in(a.get("data"))}
+        elif cmd == "try":
+            self.try_eq(a.get("gains"))
+        elif cmd == "eq_put":
+            self.try_eq(None)
+            n = "u:" + a["name"].strip()[:40]
+            self.user_eq[n] = [max(-12, min(12, round(float(x), 1))) for x in a["gains"][:10]]
+            self.manual()
+            self.apply_eq(n)
+            self.touch("eqs", "eq")
+        elif cmd == "tone":
+            self.tone(a)
+        elif cmd == "hearing":
+            self.tone({})
+            if a.get("l"):
+                self.earmap[self.devkey] = {"l": [float(x) for x in a["l"][:6]], "r": [float(x) for x in a["r"][:6]], "on": 1, "amt": .7}
+            else:
+                self.earmap.pop(self.devkey, None)
+            self.load_ear()
+            self.touch("ear", "params")
         elif cmd == "bind":
             if a.get("scene"):
                 self.bind[self.devkey] = a["scene"]
@@ -1037,6 +1296,15 @@ class Service:
                 self.touch("device")
             elif k == "autostart":
                 self.autostart(v)
+            elif k in ("second_on", "second", "second_delay"):
+                self.sec, self.sec_err = self.sec if k != "second_delay" else "-", 0
+                self.kick(0)
+            elif k == "second_vol":
+                self.second_vol()
+            elif k in ("duck", "duck_to"):
+                self.kick(0)
+            elif k == "bt_battery":
+                self.touch("devices", "device")
             elif k in ("palette", "colors"):
                 self.touch("colors")
             self.touch("options")
@@ -1069,12 +1337,13 @@ class Service:
             for k, v in self.par.items():
                 self.eng.set(k, v)
             self.load_hp()
+            self.load_ear()
             self.touch(*[k for k in self.state() if k != "version"])
         elif cmd == "reset":
             self.par = {k: v[3] for k, v in PARAMS.items()}
             for k, v in self.par.items():
                 self.eng.set(k, v)
-            self.user_eq, self.user_scenes, self.bind, self.hpmap, self.ir = {}, {}, {}, {}, ""
+            self.user_eq, self.user_scenes, self.bind, self.hpmap, self.earmap, self.ir = {}, {}, {}, {}, {}, ""
             keep = {k: self.opt[k] for k in ("lang", "palette", "colors", "theme", "welcome", "autostart", "mini")}
             self.auto = None
             if self.opt["mic_on"]:
@@ -1143,17 +1412,22 @@ class Service:
         m = self.eng.meters()
         return {"service": VERSION, "pipewire": pw_version(), "engine": self.eng.state(), "space": self.space, "dropouts": self.eng.dropouts(), "mic": self.eng.mic_state(), "mic_engine": self.eng.mic_info(), "mic_test": self.micres, "autoscene": bool(self.auto), "cpu": round(m[8] * 100, 1), "kind": self.kind(),
                 "outputs": [hide(s["name"]) + (" *" if s["name"] == self.out else "") for s in self.sinks], "volume": round(self.vol),
-                "on": sorted(k for k, v in self.par.items() if k.endswith(".on") and v), "boost": self.par["boost"], "log": [hide(x) for x in list(LOG)[-40:]]}
+                "on": sorted(k for k, v in self.par.items() if k.endswith(".on") and v and k != "ear.on"), "second": self.eng.second_info(), "boost": self.par["boost"], "log": [hide(x) for x in list(LOG)[-40:]]}
 
 
 LOOP = GLib.MainLoop()
-RECORD = ("scene", "eq", "space", "eq_save", "eq_delete", "scene_save", "scene_delete", "bind", "headphone", "ir", "reset", "import")          # что можно отменить
+RECORD = ("scene", "eq", "space", "eq_save", "eq_delete", "scene_save", "scene_delete", "scene_import", "eq_put", "bind", "headphone", "ir", "reset", "import")          # что можно отменить
 SVC = None
 
 
 def quit_service(*_a):
     if SVC:
         if SVC._save_t:
+            SVC.save()
+        for i, x in SVC.ducked.items():
+            pactl("set-sink-input-volume", str(i), f"{x['was']:.0f}%")
+        if SVC.ducked:
+            SVC.ducked = {}
             SVC.save()
         if SVC.opt["mic_on"]:
             SVC.mic_stop()

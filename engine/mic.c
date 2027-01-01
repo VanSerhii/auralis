@@ -4,6 +4,7 @@
  * В системе появляется устройство записи «Auralis Mic». Настоящий микрофон работает, только пока его кто-то слушает. */
 #include "auralis.h"
 #include "blocks.h"
+#include "far.h"
 #include "denoise/nsr.h"
 #include <pipewire/pipewire.h>
 #include <spa/param/audio/format-utils.h>
@@ -78,6 +79,7 @@ static void frame(Mic *m) {
   if (atomic_exchange(&m->dirty, 0)) { float c = G(MIC_CLAR);
     biq_target(&m->low, c > .01f ? design(F_PK, 260, -5 * c, .8, SR) : IDENT); biq_target(&m->pres, c > .01f ? design(F_PK, 3300, 6 * c, .8, SR) : IDENT); biq_target(&m->air, c > .01f ? design(F_HS, 9000, 4 * c, .7, SR) : IDENT); }
   float pi = 0; for (int i = 0; i < FR; i++) { if (!(fabsf(x[i]) < 8)) x[i] = 0; pi = fmaxf(pi, fabsf(x[i])); }
+  if (fabs(m->far.shift) >= 1) { aec_shift(&m->aec, &m->den.fft, (int)lrint(m->far.shift)); m->far.shift = 0; }
   if (G(MIC_ECHO) > .5f) { memcpy(z, x, sizeof z); aec_run(&m->aec, &m->den.fft, z, m->fm, m->fs, x, eh); }
   for (int o = 0; o < FR; o += AU_BLOCK) { biq_run(&m->hp, x + o, eh + o, AU_BLOCK); biq_run(&m->hp2, x + o, eh + o, AU_BLOCK); }
   /* нейросеть отдаёт результат с задержкой в один кадр: исходный звук придерживаем на столько же, чтобы их можно было смешивать */
@@ -187,9 +189,9 @@ int mic_start(Mic *m, const char *target, const char *desc) {
 void mic_info(Mic *m, float *o) { o[0] = m->cyc; o[1] = m->under; o[2] = m->over; o[3] = m->quant; o[4] = m->corr; o[5] = m->far.live; o[6] = m->far.lead; o[7] = m->far.avg; o[8] = m->far.intg; }
 /* проверка без звуковой карты: колонки и микрофон со своими часами (ppm) и ошибкой в сообщаемой задержке, как в настоящей системе */
 void mic_sim(Mic *m, const float *in, const float *L, const float *R, float *out, int n, int qs, int qm, float ppm, float skew_ms, float jit_us) {
-  int o = 0, p = 0; unsigned rnd = 1; float fm[256], fs[256];
+  int o = 0, p = 0; unsigned rnd = 1; float fm[256], fs[256]; static const float nil[8192];
   while (o < n) { double tm = o / 48000.0, tp = p / (48000.0 * (1 + ppm * 1e-6));
-    if (tp <= tm + qm / 48000.0 + .001 && p + qs <= n) { rnd = rnd * 1103515245u + 12345; float j = ((rnd >> 16 & 1023) / 512.f - 1) * jit_us * 1e-6f; far_put(&m->far, L + p, R + p, qs, (int64_t)((tp + j + skew_ms * 1e-3 + 1) * 1e9)); p += qs; continue; }
+    if (tp <= tm + qm / 48000.0 + .001) { rnd = rnd * 1103515245u + 12345; float j = ((rnd >> 16 & 1023) / 512.f - 1) * jit_us * 1e-6f; far_put(&m->far, p + qs <= n ? L + p : nil, p + qs <= n ? R + p : nil, qs, (int64_t)((tp + j + skew_ms * 1e-3 + 1) * 1e9)); p += qs; continue; }
     for (int k = 0; k < qm && o < n; k += 256) { int z = SPA_MIN(SPA_MIN(256, qm - k), n - o); rnd = rnd * 1103515245u + 12345; float j = ((rnd >> 16 & 1023) / 512.f - 1) * jit_us * 1e-6f;
       far_get(&m->far, fm, fs, z, z, (int64_t)((o / 48000.0 + j + 1) * 1e9)); mic_process(m, in + o, fm, fs, out + o, z); o += z; } }
 }

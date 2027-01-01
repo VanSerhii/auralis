@@ -37,6 +37,12 @@ ok("после разговора эхо не вернулось", erle(E + nn, 
 z = np.zeros(N); a, b = run(nn + noise, z, z), run(nn + noise, z, z, echo=0); ok("колонки молчат: голос не меняется", np.abs(a - b).max() < 1e-6)
 a, b = run(nn + noise, F, F), run(nn + noise, z, z); ok("наушники: звук играет, но в микрофон не попадает", abs(db(rms(a[D:][S]) / rms(b[D:][S]))) < .5 and sim(a[D:][S], b[D:][S]) > .97, f"громкость {db(rms(a[D:][S])/rms(b[D:][S])):+.2f} дБ, похожесть {sim(a[D:][S], b[D:][S]):.3f}")
 m = np.concatenate([E[:SR * 10], echo(F, F, seed=9, gain=.8)[SR * 10:] + noise[SR * 10:]]); y = run(m, F, F); ok("ноутбук передвинули: подстроился", erle(m, y, 13, 20) > 18, f"{erle(m, y, 13, 20):.0f} дБ")
+def order():                            # система поменяла порядок потоков: звук колонок приходит позже, комната та же
+    h = lib.au_new(); [lib.au_set(h, PARAMS["mic." + k][0], 0) for k in ("nr", "clar", "soft", "level")]; out = []; H = SR * 10
+    for s, (qs, qm) in ((slice(0, H), (256, 256)), (slice(H, N), (256, 2048))):
+        a = [np.ascontiguousarray(v[s], np.float32) for v in (E, F, F)]; o = np.zeros(H, np.float32); lib.au_echo_offline(h, *[v.ctypes.data_as(FP) for v in a], o.ctypes.data_as(FP), H, qs, qm, 0, 0, 30); out.append(o)
+    lib.au_free(h); return np.concatenate(out).astype(float)
+y = order(); ok("порядок потоков поменялся: эхо не возвращается", erle(E, y, 11, 13) > 25, f"до {erle(E, y, 7, 10):.0f} дБ, сразу после {erle(E, y, 10, 11):.0f}, через секунду {erle(E, y, 11, 13):.0f}")
 y = run(E, F, F, nr=.85, clar=.4, soft=.4, level=1); ok("обычные настройки: собеседник себя не слышит", erle(E, y, 6, 20) > 22, f"на {erle(E, y, 6, 20):.0f} дБ"); full = run(E + nn, F, F, nr=.85, clar=.4, soft=.4, level=1); cl = run(nn + noise, z, z, nr=.85, clar=.4, soft=.4, level=1); print("    голос при обычных настройках:", f"{db(rms(full[D:][S][g]) / rms(cl[D:][S][g])):+.1f} дБ, похожесть {sim(full[D:][S], cl[D:][S]):.2f}")
 t0 = time.time(); run(E, F, F); t1 = time.time() - t0; t0 = time.time(); run(E, F, F, echo=0); t2 = time.time() - t0; ok("нагрузка", (t1 - t2) / 20 < .06, f"{(t1 - t2) * 5:.1f} % ядра")
 if "-w" in sys.argv:

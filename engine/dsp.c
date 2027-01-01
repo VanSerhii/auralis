@@ -175,6 +175,7 @@ struct Dsp {
   Spk spk[7]; Verb rv, av; Delay decL, decR, rL, rR, pL, pR, mid, sid; float midd; Sm sep, rfr, duck; atomic_int treq; int tch, tpos; float tlp, tlp2; unsigned trnd; float bpow, trF, trS; float pph; float nenv, ngain; double lms; float lgain;
   float rlp[2]; float rear, plr, pfc; Sm cen; Lim lim; Conv *_Atomic pend, *cv, *_Atomic trash; int cf, lay7;
   Biq kw1, kw2, kd1, kd2; double wms, dms; Lim lim2; atomic_int creq; int cst, cw; float cg; Sm cx;  /* сравнение «было» на равной громкости */
+  Biq low, high, ear[2][6]; atomic_int te; _Atomic float tf, tg; Sm tm, ta[2]; double tph; float tfr;      /* тихо, но полно; поправка для каждого уха; тон проверки слуха */
   _Atomic float fto, fsec; float fpos;                                                                /* плавное затихание */
   float ringL[AU_RING]; atomic_uint rw; _Atomic float met[M_COUNT]; Fft fft; float byL[LK], byR[LK]; int byp;
 };
@@ -185,6 +186,7 @@ Dsp *dsp_new(float sr) {
   for (Biq *b2 = d->eq; b2 < d->eq + AU_BANDS; b2++) biq_init(b2);
   for (int i = 0; i < AU_HPF; i++) biq_init(&d->hp[i]);
   Biq *id[] = {&d->bshelf, &d->fshelf, &d->vpk, &d->vcut, &d->nbass}; for (int i = 0; i < 5; i++) biq_init(id[i]);
+  biq_init(&d->low); biq_init(&d->high); for (int i = 0; i < 12; i++) biq_init(&d->ear[i / 6][i % 6]); d->te = -1; d->tm.v = d->tm.t = 1;
   biq_jump(&d->fhp, design(F_HP, 4500, 0, 0.7, sr)); biq_jump(&d->fhp2, design(F_HP, 6500, 0, 0.7, sr));
   biq_jump(&d->xlp, design(F_LP, 700, 0, 0.5, sr)); biq_jump(&d->dcb, design(F_HP, 8, 0, 0.7, sr));
   biq_jump(&d->k1, design(F_HS, 1500, 4, 0.7, sr)); biq_jump(&d->k2, design(F_HP, 38, 0, 0.5, sr));
@@ -206,7 +208,7 @@ void dsp_free(Dsp *d) {
   free(d->decL.b); free(d->decR.b); free(d->rL.b); free(d->rR.b); free(d->pL.b); free(d->pR.b); free(d->mid.b); free(d->sid.b); free(d);
 }
 void dsp_channels(Dsp *d, int ch) { atomic_store(&d->nch, ch); atomic_store(&d->dirty, 1); }
-void dsp_volume(Dsp *d, float v) { atomic_store(&d->vol, v); }
+void dsp_volume(Dsp *d, float v) { if (atomic_exchange(&d->vol, v) != v && atomic_load(&d->p[P_LOUD_ON]) > .5f) atomic_store(&d->dirty, 1); }
 void dsp_set(Dsp *d, int i, float v) {
   char nm[32]; float a, b, df; if (au_param_info(i, nm, &a, &b, &df) || !(v == v)) return;
   atomic_store(&d->p[i], clampf(v, a, b)); atomic_store(&d->dirty, 1);
@@ -225,7 +227,12 @@ static void refresh(Dsp *d) {
   /* запас под подъём эквалайзера, чтобы не гонять ограничитель зря */
   float head = 0;
   if (eqon && G(EQ_AUTO) > .5f) for (int j = 0; j < 48; j++) { double f = 22 * pow(2, j * 0.2), s = 0; if (f > sr * .48) break; for (int b = 0; b < AU_BANDS; b++) if (c[b].b0 != 1) s += resp_db(&c[b], f, sr); if (s > head) head = s; }
-  d->pre.t = db2lin(G(PREAMP) - head * 0.75f); d->boost.t = db2lin(G(BOOST)); d->bal.t = G(BALANCE); d->mono.t = G(MONO); d->on.t = G(POWER);
+  /* тихо, но полно: чем тише, тем хуже ухо слышит края. Добавляем столько, сколько оно теряет, а запас под это берём наполовину из общей громкости */
+  float qv = d->vol, qt = G(LOUD_ON) > .5f ? clampf(-lin2db(fmaxf(qv, .01f)), 0, 40) * G(LOUD_AMT) : 0, lb = fminf(.35f * qt, 11), lh = fminf(.10f * qt, 4);
+  biq_target(&d->low, lb > .05f ? design(F_LS, 110, lb, .6, sr) : IDENT); biq_target(&d->high, lh > .05f ? design(F_HS, 8000, lh, .7, sr) : IDENT);
+  static const float ef[6] = {250, 500, 1000, 2000, 4000, 8000}; float eh = 0; int eo = G(EAR_ON) > .5f;
+  for (int k = 0; k < 12; k++) { float g = eo ? atomic_load(&d->p[P_EAR_L0 + k]) * G(EAR_AMT) : 0; eh = fmaxf(eh, g); biq_target(&d->ear[k / 6][k % 6], g > .05f ? design(k % 6 == 5 ? F_HS : F_PK, k % 6 == 5 ? 6500 : ef[k % 6], g, k % 6 == 5 ? .7 : 1.1, sr) : IDENT); }
+  d->pre.t = db2lin(G(PREAMP) - head * 0.75f - lb * .5f - eh * .4f); d->boost.t = db2lin(G(BOOST)); d->bal.t = G(BALANCE); d->mono.t = G(MONO); d->on.t = G(POWER);
 
   float mo = G(SP_MODE); int m = mo < .5f ? 0 : mo < 1.5f ? 1 : 2, spk = G(SP_OUT) > .5f; float amt = G(SP_AMT);
   d->spA.t = m == 1 ? 1 : 0; d->spB.t = m == 2 ? 1 : 0; d->room.t = m ? G(SP_ROOM) * (m == 1 ? amt : 1) * (spk ? .5f : 1) : 0; d->lfe.t = G(SP_LFE); d->race.t = m && spk ? 0.3f + 0.25f * amt : 0;
@@ -363,6 +370,7 @@ static void solo_run(Dsp *d, float in[AU_MAXCH][AU_BLOCK], int nch, float *pk, i
   }
   if (d->tpos >= TN + TT) { d->tch = -1; d->dirty = 1; }
 }
+void dsp_tone(Dsp *d, int ear, float f, float g) { atomic_store(&d->tf, f); atomic_store(&d->tg, clampf(g, 0, .5f)); atomic_store(&d->te, ear); }
 void dsp_compare(Dsp *d, int on) { atomic_store(&d->creq, on != 0); }
 void dsp_fade(Dsp *d, float to, float sec) { atomic_store(&d->fsec, fmaxf(sec, .05f)); atomic_store(&d->fto, clampf(to, 0, 1)); }
 void dsp_test(Dsp *d, int ch) { atomic_store(&d->treq, ch < 0 ? -1 : ch + 1); }
@@ -392,6 +400,8 @@ static void block(Dsp *d, const float *const *src, int off, int nch, float *outL
   for (int i = 0; i < n; i++) { float k = g0 + st * i; L[i] *= k; R[i] *= k; }
   for (int i = 0; i < AU_HPF; i++) biq_run(&d->hp[i], L, R, n);
   for (int i = 0; i < AU_BANDS; i++) biq_run(&d->eq[i], L, R, n);
+  biq_run(&d->low, L, R, n); biq_run(&d->high, L, R, n);
+  for (int k = 0; k < 6; k++) { float z[AU_BLOCK] = {0}; biq_run(&d->ear[0][k], L, z, n); memset(z, 0, sizeof z); biq_run(&d->ear[1][k], z, R, n); }
   effects(d, L, R, n);
 
   /* измерение громкости (K-взвешивание) и выравнивание */
@@ -419,6 +429,16 @@ static void block(Dsp *d, const float *const *src, int off, int nch, float *outL
     if (!cq && (d->on.v >= 1 || d->cx.v < 1e-4f)) { d->cst = 0; d->cx.v = 0; } }
   d->on.t = cq && d->cw <= 0 ? 0 : G(POWER);
   float on = d->on.v; sm(&d->on); st = (d->on.v - on) / n; if (on < 1 || d->on.v < 1) for (int i = 0; i < n; i++) { float k = on + st * i; L[i] = tL[i] + (L[i] - tL[i]) * k; R[i] = tR[i] + (R[i] - tR[i]) * k; }
+
+  /* проверка слуха: музыка стихает, тон идёт мимо всей обработки */
+  int te = atomic_load_explicit(&d->te, memory_order_relaxed); d->tm.t = te < 0;
+  if (te >= 0 || d->tm.v < 1 || d->ta[0].v > 0 || d->ta[1].v > 0) {
+    float tg = atomic_load_explicit(&d->tg, memory_order_relaxed), tf = atomic_load_explicit(&d->tf, memory_order_relaxed), a0 = d->ta[0].v, a1 = d->ta[1].v, m0 = d->tm.v;
+    if (tf != d->tfr && a0 + a1 < 1e-6f) d->tfr = tf;                     /* частота меняется только в тишине */
+    d->ta[0].t = te == 0 && tf == d->tfr ? tg : 0; d->ta[1].t = te == 1 && tf == d->tfr ? tg : 0;
+    for (int c = 0; c < 2; c++) { Sm *s = &d->ta[c]; s->v += (s->t - s->v) * .03f; if (s->t == 0 && s->v < 1e-7f) s->v = 0; } sm(&d->tm);
+    for (int i = 0; i < n; i++) { float k = (float)i / n, s = sinf((float)d->tph), q = m0 + (d->tm.v - m0) * k; d->tph += 2 * PI * d->tfr / sr; if (d->tph > 2 * PI) d->tph -= 2 * PI;
+      L[i] = L[i] * q + s * (a0 + (d->ta[0].v - a0) * k); R[i] = R[i] * q + s * (a1 + (d->ta[1].v - a1) * k); } }
 
   /* таймер сна: по квадрату, на слух это ровное убывание */
   float ft = atomic_load_explicit(&d->fto, memory_order_relaxed);

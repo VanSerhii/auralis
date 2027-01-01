@@ -28,6 +28,7 @@ for _f, _a in {
     "au_free": [C.c_void_p], "au_start": [C.c_void_p, C.c_int, C.c_char_p, C.c_char_p], "au_stop": [C.c_void_p], "au_state": [C.c_void_p],
     "au_set": [C.c_void_p, C.c_int, C.c_float], "au_get": [C.c_void_p, C.c_int], "au_meters": [C.c_void_p, FP], "au_spectrum": [C.c_void_p, FP, C.c_int],
     "au_set_ir": [C.c_void_p, FP, FP, C.c_int, C.c_float], "au_test": [C.c_void_p, C.c_int], "au_compare": [C.c_void_p, C.c_int], "au_fade": [C.c_void_p, C.c_float, C.c_float], "au_fd": [C.c_void_p], "au_dropouts": [C.c_void_p], "au_mic_start": [C.c_void_p, C.c_char_p, C.c_char_p], "au_mic_stop": [C.c_void_p], "au_mic_state": [C.c_void_p], "au_mic_info": [C.c_void_p, FP], "au_volume": [C.c_void_p, C.POINTER(C.c_int)],
+    "au_second": [C.c_void_p, C.c_char_p, C.c_char_p, C.c_float], "au_second_info": [C.c_void_p, FP], "au_tone": [C.c_void_p, C.c_int, C.c_float, C.c_float],
     "au_eq_curve": [C.c_int, FP, DP, DP, C.c_int], "au_hp_curve": [FP, C.c_int, DP, DP, C.c_int],
 }.items():
     getattr(lib, _f).argtypes = _a
@@ -105,6 +106,18 @@ class Engine:
 
     def compare(self, on):
         lib.au_compare(self.h, int(on))
+
+    def second(self, target, desc, trim=0):
+        """Звук ещё и на второе устройство. Пустое имя - выключить. trim, мс: опережать (+) или отставать (-)."""
+        return lib.au_second(self.h, (target or "").encode(), desc.encode(), float(trim)) == 0
+
+    def second_info(self):
+        a = (C.c_float * 4)()
+        lib.au_second_info(self.h, a)
+        return {"state": int(a[0]), "wait": round(a[1]), "drift": round(a[2], 2), "lead": int(a[3])}
+
+    def tone(self, ear, freq, gain):
+        lib.au_tone(self.h, int(ear), float(freq), float(gain))
 
     def fade(self, to, seconds):
         lib.au_fade(self.h, float(to), float(seconds))

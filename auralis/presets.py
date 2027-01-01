@@ -64,7 +64,7 @@ SCENES = {
 }
 
 # параметры, из которых складывается сцена (коррекция наушников относится к устройству, а не к сцене)
-SCENE_KEYS = [k for k in PARAMS if not k.startswith(("hp.", "mic.")) and k not in ("power", "balance", "mono", "sp.mode", "sp.lay", "sp.head", "limiter.ceiling")]
+SCENE_KEYS = [k for k in PARAMS if not k.startswith(("hp.", "mic.", "loud.", "ear.")) and k not in ("power", "balance", "mono", "sp.mode", "sp.lay", "sp.head", "limiter.ceiling")]
 
 
 def interp(src_f, src_g, dst_f):

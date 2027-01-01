@@ -32,6 +32,9 @@ typedef struct { const char *name; float min, max, def; } AuParam;
   X(LEV_ON,"level.on",0,1,0) X(LEV_TGT,"level.target",-30,-8,-16) \
   X(PITCH_ON,"pitch.on",0,1,0) X(PITCH_ST,"pitch.semi",-12,12,0) \
   X(CONV_ON,"conv.on",0,1,0) X(CONV_MIX,"conv.mix",0,1,1) \
+  X(LOUD_ON,"loud.on",0,1,0) X(LOUD_AMT,"loud.amt",0,1,0.7f) X(EAR_ON,"ear.on",0,1,0) X(EAR_AMT,"ear.amt",0,1,0.7f) \
+  X(EAR_L0,"ear.l0",0,12,0) X(EAR_L1,"ear.l1",0,12,0) X(EAR_L2,"ear.l2",0,12,0) X(EAR_L3,"ear.l3",0,12,0) X(EAR_L4,"ear.l4",0,12,0) X(EAR_L5,"ear.l5",0,12,0) \
+  X(EAR_R0,"ear.r0",0,12,0) X(EAR_R1,"ear.r1",0,12,0) X(EAR_R2,"ear.r2",0,12,0) X(EAR_R3,"ear.r3",0,12,0) X(EAR_R4,"ear.r4",0,12,0) X(EAR_R5,"ear.r5",0,12,0) \
   X(CEIL,"limiter.ceiling",-6,-0.1f,-1) \
   X(MIC_NR,"mic.nr",0,1,0.85f) X(MIC_CLAR,"mic.clar",0,1,0.4f) X(MIC_SOFT,"mic.soft",0,1,0.4f) X(MIC_LEV,"mic.level",0,1,1) X(MIC_GAIN,"mic.gain",-12,24,0) X(MIC_ECHO,"mic.echo",0,1,1)
 
@@ -56,6 +59,7 @@ float dsp_get(Dsp *, int id);
 void  dsp_test(Dsp *, int ch);           /* проверить одну колонку; -1 - прекратить */
 void  dsp_compare(Dsp *, int on);        /* звучит исходный звук, подведённый к громкости обработанного */
 void  dsp_fade(Dsp *, float to, float seconds);
+void  dsp_tone(Dsp *, int ear, float freq, float gain);   /* проверка слуха: тон в одно ухо (0 или 1), музыка молчит; ear < 0 - конец */
 void  dsp_volume(Dsp *, float v);        /* громкость, уже применённая к входу системой */
 void  dsp_process(Dsp *, const float *const *in, float *L, float *R, int n);
 void  dsp_meters(Dsp *, float *out);

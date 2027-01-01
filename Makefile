@@ -6,7 +6,7 @@ ALL_CFLAGS = $(CFLAGS) $(CPPFLAGS) -std=gnu11 -ffast-math -fno-finite-math-only 
 RN = $(patsubst %.c,%.o,$(wildcard engine/denoise/*.c))
 engine/denoise/%.o: engine/denoise/%.c
 	$(CC) $(CFLAGS) $(CPPFLAGS) -w -fPIC -fvisibility=hidden -DNSR_BUILD -Iengine/denoise -c $< -o $@
-engine/libauralis.so: engine/dsp.c engine/mic.c engine/stream.c engine/paint.c engine/auralis.h engine/blocks.h engine/echo.h $(RN)
+engine/libauralis.so: engine/dsp.c engine/mic.c engine/stream.c engine/paint.c engine/auralis.h engine/blocks.h engine/echo.h engine/far.h $(RN)
 	$(CC) $(ALL_CFLAGS) $(LDFLAGS) -shared engine/dsp.c engine/mic.c engine/stream.c engine/paint.c $(RN) -o $@ $(shell pkg-config --libs libpipewire-0.3) -lm
 .PHONY: clean test install
 clean:

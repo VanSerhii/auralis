@@ -2,6 +2,7 @@
  * Copyright (C) 2026 VanSerhii <https://github.com/VanSerhii>
  * Auralis - связь с PipeWire: виртуальное устройство «Auralis» и поток на настоящее устройство вывода. */
 #include "auralis.h"
+#include "far.h"
 #include <pipewire/pipewire.h>
 #include <spa/param/audio/format-utils.h>
 #include <spa/param/props.h>
@@ -16,7 +17,11 @@ typedef struct Au {
   Dsp *dsp; Mic *mic; struct pw_thread_loop *loop; struct pw_stream *cap, *play; struct spa_hook lcap, lplay;
   int ch; atomic_int cs, ps, frames; _Atomic float vol; atomic_int mute; atomic_uint xr; int efd;
   struct pw_context *ctx; struct pw_core *core; struct pw_registry *reg; struct spa_hook lreg; uint32_t set[64]; int nset;
+  /* второе устройство: свой поток со своими часами. Если оно отвечает позже первого, первое ждёт его (line) */
+  struct pw_stream *two; struct spa_hook ltwo; Far *far; atomic_int tws, play2, dreq, dnow; int dlast, trim; float tg, *line[2]; unsigned lw; int dcur;
 } Au;
+#define LINE 32768
+#define DMAX 19200                 /* ждём не дольше 0,4 с */
 
 int  au_param_count(void);
 int  au_param_info(int, char *, float *, float *, float *);
@@ -24,6 +29,21 @@ int  au_param_info(int, char *, float *, float *, float *);
 /* новая громкость сразу идёт в обработку, а служба получает сигнал и выставляет её на устройстве */
 static void apply_volume(Au *a) { dsp_volume(a->dsp, a->mute ? 0 : a->vol); uint64_t one = 1; if (write(a->efd, &one, 8) < 0) {} }
 
+/* когда порция, которую мы отдаём сейчас, выйдет из устройства, нс */
+static int64_t when(struct pw_stream *s) { struct pw_time t = {0}; pw_stream_get_time_n(s, &t, sizeof t); return t.now + (t.rate.denom ? (int64_t)(t.delay + (int64_t)t.buffered) * 1000000000LL * t.rate.num / t.rate.denom : 0); }
+static void two_process(void *u) {
+  Au *a = u; struct pw_buffer *b = pw_stream_dequeue_buffer(a->two); if (!b) return;
+  struct spa_data *d = b->buffer->datas; int n = b->requested ? (int)b->requested : 1024; n = SPA_MIN(n, (int)(d[0].maxsize / 4)); float *L = d[0].data, *R = d[1].data, m[256], s[256]; Far *f = a->far;
+  if (L && R) {
+    int now = atomic_load(&a->dnow); if (now != a->dlast) { a->dlast = now; f->lead = a->trim; f->live = 0; }          /* первое устройство подождало: возвращаемся к точному совпадению */
+    int64_t t = when(a->two);
+    for (int p = 0; p < n; p += 256) { int z = SPA_MIN(256, n - p); far_get(f, m, s, z, n - p, t + (int64_t)p * 1000000000LL / 48000); if (!f->live) a->tg = 0;
+      for (int i = 0; i < z; i++) { a->tg = fminf(1, a->tg + 1 / 960.f); L[p + i] = (m[i] + s[i]) * a->tg; R[p + i] = (m[i] - s[i]) * a->tg; } }
+    int miss = (int)(a->trim - f->lead); if (f->live && miss > 32 && now == atomic_load(&a->dreq)) atomic_store(&a->dreq, SPA_MIN(now + miss + 64, DMAX));
+  }
+  for (int c = 0; c < 2; c++) { d[c].chunk->offset = 0; d[c].chunk->stride = 4; d[c].chunk->size = n * 4; } pw_stream_queue_buffer(a->two, b);
+}
+static void two_state(void *u, enum pw_stream_state o, enum pw_stream_state s, const char *e) { Au *a = u; a->tws = s; a->play2 = s == PW_STREAM_STATE_STREAMING; }
 static void cap_process(void *u) {
   Au *a = u; int r = pw_stream_trigger_process(a->play);
   if (r < 0) { struct pw_buffer *b, *t = NULL; while ((b = pw_stream_dequeue_buffer(a->cap))) { if (t) pw_stream_queue_buffer(a->cap, t); t = b; } if (t) pw_stream_queue_buffer(a->cap, t); }
@@ -38,8 +58,14 @@ static void play_process(void *u) {
       uint32_t off = SPA_MIN(d->chunk->offset, d->maxsize), sz = SPA_MIN(d->chunk->size, d->maxsize - off); src[c] = SPA_PTROFF(d->data, off, float); n = SPA_MIN(n, sz / 4); }
     for (uint32_t c = 0; c < ob->n_datas; c++) n = SPA_MIN(n, ob->datas[c].maxsize / 4);
     if (n != UINT32_MAX && ob->n_datas >= 2 && ob->datas[0].data && ob->datas[1].data) dsp_process(a->dsp, src, ob->datas[0].data, ob->datas[1].data, n); else n = 0;
-    if (n && mic_wants(a->mic)) { struct pw_time tm = {0}; pw_stream_get_time_n(a->play, &tm, sizeof tm);
-      mic_far(a->mic, ob->datas[0].data, ob->datas[1].data, n, tm.now + (tm.rate.denom ? (int64_t)(tm.delay + (int64_t)tm.buffered) * 1000000000LL * tm.rate.num / tm.rate.denom : 0)); }
+    int both = atomic_load_explicit(&a->play2, memory_order_relaxed), ear = mic_wants(a->mic);
+    if (n && (both || a->dcur || ear)) { int64_t t = when(a->play); float *o[2] = {ob->datas[0].data, ob->datas[1].data};
+      if (both || a->dcur) {
+        int want = both ? atomic_load(&a->dreq) : 0, d0 = a->dcur; if (both) far_put(a->far, o[0], o[1], n, t + (int64_t)want * 1000000000LL / 48000);
+        for (int c = 0; c < 2; c++) for (uint32_t i = 0; i < n; i++) { unsigned w = a->lw + i; a->line[c][w & (LINE - 1)] = o[c][i]; float x = a->line[c][(w - want) & (LINE - 1)];
+          if (want != d0) { float k = (float)i / n; x = a->line[c][(w - d0) & (LINE - 1)] * (1 - k) + x * k; } o[c][i] = x; }
+        a->lw += n; a->dcur = want; atomic_store(&a->dnow, want); }
+      if (ear) mic_far(a->mic, o[0], o[1], n, t); }
     for (uint32_t c = 0; c < ob->n_datas; c++) { ob->datas[c].chunk->offset = 0; ob->datas[c].chunk->stride = 4; ob->datas[c].chunk->size = n * 4; }
     a->frames = n; clock_gettime(CLOCK_MONOTONIC, &t1);
     if (n) dsp_cpu(a->dsp, (float)(((t1.tv_sec - t0.tv_sec) + (t1.tv_nsec - t0.tv_nsec) * 1e-9) * 48000.0 / n));
@@ -47,7 +73,7 @@ static void play_process(void *u) {
   if (in) pw_stream_queue_buffer(a->cap, in);
   if (out) pw_stream_queue_buffer(a->play, out);
 }
-static void cap_state(void *u, enum pw_stream_state o, enum pw_stream_state s, const char *e) { Au *a = u; a->cs = s; if (s == PW_STREAM_STATE_PAUSED) pw_stream_flush(a->play, false); }
+static void cap_state(void *u, enum pw_stream_state o, enum pw_stream_state s, const char *e) { Au *a = u; a->cs = s; if (s == PW_STREAM_STATE_PAUSED) pw_stream_flush(a->play, false); if (a->two) pw_stream_set_active(a->two, s == PW_STREAM_STATE_STREAMING); }          /* музыки нет - второе устройство тоже спит */
 static void play_state(void *u, enum pw_stream_state o, enum pw_stream_state s, const char *e) { Au *a = u; a->ps = s; }
 static void cap_control(void *u, uint32_t id, const struct pw_stream_control *c) {
   Au *a = u;
@@ -76,6 +102,7 @@ static const struct pw_registry_events reg_ev = {PW_VERSION_REGISTRY_EVENTS, .gl
 
 static const struct pw_stream_events cap_ev = {PW_VERSION_STREAM_EVENTS, .process = cap_process, .state_changed = cap_state, .control_info = cap_control};
 static const struct pw_stream_events play_ev = {PW_VERSION_STREAM_EVENTS, .process = play_process, .state_changed = play_state};
+static const struct pw_stream_events two_ev = {PW_VERSION_STREAM_EVENTS, .process = two_process, .state_changed = two_state};
 
 Au *au_new(void) { Au *a = calloc(1, sizeof *a); a->dsp = dsp_new(48000); a->mic = mic_new(a->dsp); a->vol = 1; a->efd = eventfd(0, EFD_NONBLOCK | EFD_CLOEXEC); a->cs = a->ps = PW_STREAM_STATE_UNCONNECTED; return a; }
 
@@ -84,6 +111,8 @@ void au_stop(Au *a) {
   pw_thread_loop_lock(a->loop);
   if (a->reg) { spa_hook_remove(&a->lreg); pw_proxy_destroy((struct pw_proxy *)a->reg); } if (a->core) pw_core_disconnect(a->core); if (a->ctx) pw_context_destroy(a->ctx);
   a->reg = NULL; a->core = NULL; a->ctx = NULL; a->nset = 0;
+  if (a->two) { pw_stream_destroy(a->two); }
+  a->two = NULL; a->play2 = 0; a->tws = 0;
   if (a->play) pw_stream_destroy(a->play);
   if (a->cap) pw_stream_destroy(a->cap);
   a->cap = a->play = NULL; pw_thread_loop_unlock(a->loop); pw_thread_loop_stop(a->loop); pw_thread_loop_destroy(a->loop); a->loop = NULL; a->cs = a->ps = PW_STREAM_STATE_UNCONNECTED;
@@ -121,7 +150,29 @@ int au_start(Au *a, int ch, const char *target, const char *desc) {
   if (r < 0 || pw_thread_loop_start(a->loop) < 0) { au_stop(a); return -1; }
   return 0;
 }
-void  au_free(Au *a) { au_stop(a); mic_free(a->mic); dsp_free(a->dsp); close(a->efd); free(a); }
+/* target пустой - выключить. trim: на сколько миллисекунд второе устройство должно опережать (+) или отставать (-) */
+int au_second(Au *a, const char *target, const char *desc, float trim) {
+  if (!a->loop) return -1;
+  if (!a->far) { a->far = calloc(1, sizeof *a->far); for (int c = 0; c < 2; c++) a->line[c] = calloc(LINE, 4); }
+  pw_thread_loop_lock(a->loop); int r = 0;
+  if (a->two) { pw_stream_destroy(a->two); }
+  a->two = NULL; a->play2 = 0; a->tws = 0;
+  if (target && *target) {
+    char group[64]; snprintf(group, sizeof group, "auralis-%d", (int)getpid());
+    /* та же LINK_GROUP, что у «Auralis», и DONT_RECONNECT: поток никогда не попадёт в наше же устройство, даже если второе отключат */
+    struct pw_properties *p = pw_properties_new(PW_KEY_MEDIA_TYPE, "Audio", PW_KEY_MEDIA_CATEGORY, "Playback", PW_KEY_MEDIA_ROLE, "DSP", PW_KEY_NODE_NAME, "auralis.second", PW_KEY_NODE_DESCRIPTION, desc, PW_KEY_APP_NAME, "Auralis",
+        PW_KEY_APP_ID, "io.github.vanserhii.Auralis", PW_KEY_NODE_LINK_GROUP, group, PW_KEY_NODE_DONT_RECONNECT, "true", "node.dont-fallback", "true", "state.restore-props", "false", "state.restore-target", "false", "channelmix.upmix", "false", PW_KEY_TARGET_OBJECT, target, NULL);
+    a->trim = (int)(trim * 48); atomic_store(&a->dreq, 0); atomic_store(&a->dnow, 0); a->dlast = 0; a->tg = 0; a->far->lead = a->trim; a->far->live = 0; a->far->at = 0; a->far->intg = a->far->avg = 0;
+    a->two = pw_stream_new_simple(pw_thread_loop_get_loop(a->loop), "Auralis second", p, &two_ev, a); r = -1;
+    if (a->two) { uint8_t buf[1024]; struct spa_pod_builder b = SPA_POD_BUILDER_INIT(buf, sizeof buf); const struct spa_pod *q = fmt(&b, 2);
+      r = pw_stream_connect(a->two, PW_DIRECTION_OUTPUT, PW_ID_ANY, PW_STREAM_FLAG_AUTOCONNECT | PW_STREAM_FLAG_MAP_BUFFERS | PW_STREAM_FLAG_RT_PROCESS | (a->cs == PW_STREAM_STATE_STREAMING ? 0 : PW_STREAM_FLAG_INACTIVE), &q, 1); }
+  }
+  pw_thread_loop_unlock(a->loop); return r;
+}
+/* состояние, ожидание первого устройства (мс), расхождение часов, запас */
+void  au_second_info(Au *a, float *o) { o[0] = a->two ? a->tws < 0 ? -1 : a->play2 ? 2 : 1 : 0; o[1] = a->dnow / 48.f; o[2] = a->far ? a->far->intg : 0; o[3] = a->far ? a->far->lead : 0; }
+void  au_tone(Au *a, int ear, float f, float g) { dsp_tone(a->dsp, ear, f, g); }
+void  au_free(Au *a) { au_stop(a); free(a->far); free(a->line[0]); free(a->line[1]); mic_free(a->mic); dsp_free(a->dsp); close(a->efd); free(a); }
 int   au_fd(Au *a) { return a->efd; }
 /* громкость виртуального устройства в процентах, как её показывает система */
 float au_volume(Au *a, int *mute) { *mute = a->mute; return cbrtf(a->vol) * 100; }
