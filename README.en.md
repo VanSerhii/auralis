@@ -107,6 +107,8 @@ Music keeps playing when you switch scenes.
 
 ## Sound made for you
 
+![Sound finder, hearing check and the finished correction](docs/foryou-en.webp)
+
 Everything is in Settings, under “Sound made for you”.
 
 - **Quiet but full.** At low volume the ear hears bass and treble less, and Auralis brings them back. At full volume nothing changes.
@@ -193,7 +195,7 @@ The real microphone is on only while some app is listening to it. The only thing
 - Dark theme, light theme or the same as the system.
 - Live picture in the Studio: wave, bars, orbit, piano, strings, vinyl record, notes or sparks. One flows smoothly into the next. Click the picture to change it, in the main window and in the mini window.
 
-![Live pictures: wave, bars, orbit](docs/visuals-en.webp)
+![Eight live pictures: wave, bars, orbit, piano, strings, vinyl record, notes, sparks](docs/visuals-en.webp)
 
 - Visual effects can be turned off separately in the app and in the widget. Without them there is no motion or glow, and they use almost no processor time.
 - Battery saving: without the charger visual effects turn off by themselves and come back when it is plugged in. Shown only on computers with a battery.
