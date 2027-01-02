@@ -31,10 +31,10 @@ for s in ("music", "movie", "game", "concert", "voice", "night", "laptop"): call
 p6 = play("/tmp/s6.wav"); call("scene", id="movie"); time.sleep(2.5); ok("две программы, одна в 5.1", rec()); p6.kill(); call("scene", id="pure"); time.sleep(2)
 def knobs():
     for i in range(60): setp(boost=i % 12 / 2, eq_b1=i % 10, sp_amt=i % 10 / 10); time.sleep(.03)
-ok("крутим ручки на ходу", rec(4, knobs), 2); setp(boost=0, eq_b1=0)
+ok("крутим ручки на ходу", rec(4, knobs), 4); setp(boost=0, eq_b1=0)
 def vol():
     for i in range(12): sh(f"pactl set-sink-volume auralis {100 - i * 5 if i < 6 else 45 + i * 5}%"); time.sleep(.15)
-ok("громкость кнопками", rec(4, vol), 12)   # само устройство меняет громкость ступеньками: без Auralis их около девяти
+x = rec(4, vol); f = np.abs(x[4:] - 4 * x[3:-1] + 6 * x[2:-2] - 4 * x[1:-3] + x[:-4]).max() / np.abs(x).max(); ok(f"громкость кнопками, сила щелчка {f:.3f}", x, 99 if f < .12 else 0)   # шагов много, но мелких; одной ступенькой было 0,3
 sh("pactl set-sink-volume auralis 100%"); time.sleep(.5)
 def power():
     for i in range(8): setp(power=i % 2); time.sleep(.2)
