@@ -169,7 +169,7 @@ typedef struct { float v, t; } Sm;                       /* сглаженная
 static inline float sm(Sm *s) { s->v += (s->t - s->v) * 0.06f; if (fabsf(s->t - s->v) < 1e-5f) s->v = s->t; return s->v; }
 
 struct Dsp {
-  float sr; _Atomic float p[P_COUNT]; atomic_int dirty; atomic_int nch; _Atomic float vol;
+  float sr; _Atomic float p[P_COUNT]; atomic_int dirty; atomic_int nch; _Atomic float vol; float heard;
   Sm on, pre, hppre, boost, bal, mono, comp, spA, spB, room, lfe, race, up, bh, fid, amb, night, voice, wide, xf, warm, lev, pit, conv, post;
   Biq eq[AU_BANDS], hp[AU_HPF], bshelf, blp, bhp2, blp2, fhp, fhp2, fshelf, vpk, vcut, xlp, dcb, k1, k2, lfelp, ndet, nbass, rband, rband2;
   Spk spk[7]; Verb rv, av; Delay decL, decR, rL, rR, pL, pR, mid, sid; float midd; Sm sep, rfr, duck; atomic_int treq; int tch, tpos; float tlp, tlp2; unsigned trnd; float bpow, trF, trS; float pph; float nenv, ngain; double lms; float lgain;
@@ -198,7 +198,7 @@ Dsp *dsp_new(float sr) {
   for (int i = 0; i < 7; i++) { dl_init(&d->spk[i].line, 1024); biq_init(&d->spk[i].ear); }
   verb_init(&d->rv, sr, 0.42f); verb_init(&d->av, sr, 1.0f);
   dl_init(&d->decL, sr * 0.03f); dl_init(&d->decR, sr * 0.03f); dl_init(&d->rL, 64); dl_init(&d->rR, 64); dl_init(&d->mid, 1024); dl_init(&d->sid, 1024); d->tch = -1; d->trnd = 22222; d->duck.v = d->duck.t = 1; dl_init(&d->pL, 8192); dl_init(&d->pR, 8192);
-  lim_init(&d->lim); fft_init(&d->fft, 8192); d->lgain = 1; d->ngain = 1; d->nch = 2; d->vol = 1; d->comp.v = d->comp.t = 1;
+  lim_init(&d->lim); fft_init(&d->fft, 8192); d->lgain = 1; d->ngain = 1; d->nch = 2; d->vol = d->heard = 1; d->comp.v = d->comp.t = 1;
   d->cen.v = d->cen.t = .707f; d->on.v = 1; d->pre.v = d->hppre.v = d->boost.v = d->post.v = 1; d->dirty = 1; d->lms = 1e-4;
   return d;
 }
@@ -208,6 +208,7 @@ void dsp_free(Dsp *d) {
   free(d->decL.b); free(d->decR.b); free(d->rL.b); free(d->rR.b); free(d->pL.b); free(d->pR.b); free(d->mid.b); free(d->sid.b); free(d);
 }
 void dsp_channels(Dsp *d, int ch) { atomic_store(&d->nch, ch); atomic_store(&d->dirty, 1); }
+void dsp_cancel(Dsp *d, float v) { d->heard = v; }
 void dsp_volume(Dsp *d, float v) { if (atomic_exchange(&d->vol, v) != v && atomic_load(&d->p[P_LOUD_ON]) > .5f) atomic_store(&d->dirty, 1); }
 void dsp_set(Dsp *d, int i, float v) {
   char nm[32]; float a, b, df; if (au_param_info(i, nm, &a, &b, &df) || !(v == v)) return;
@@ -380,7 +381,7 @@ static void block(Dsp *d, const float *const *src, int off, int nch, float *outL
   /* отменяем громкость, которую система уже применила: обработка всегда работает на полном уровне,
    * а саму громкость выставляет устройство. Всё, что выше 100 %, идёт в усилитель перед ограничителем. */
   /* Система меняет громкость скачком на границе буфера, поэтому и отмена - ровно тем же скачком: в сумме сигнал не дрогнет. */
-  float v = d->vol, inv = v < 1e-4f ? 0 : 1 / v; d->comp.t = v > 1 ? v : 1;
+  float v = d->heard, inv = v < 1e-4f ? 0 : 1 / v; d->comp.t = v > 1 ? v : 1;
   float c0 = d->comp.v * inv; d->comp.v += (d->comp.t - d->comp.v) * 0.05f; float cs = (d->comp.v * inv - c0) / n, pk[AU_MAXCH] = {0};
   for (int c = 0; c < nch; c++) { const float *s = src[c]; if (!s) { memset(in[c], 0, sizeof in[c]); continue; }
     for (int i = 0; i < n; i++) { float x = s[off + i] * (c0 + cs * i); if (!(fabsf(x) < 64)) x = 0; in[c][i] = x; pk[c] = fmaxf(pk[c], fabsf(x)); } }

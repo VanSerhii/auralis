@@ -22,6 +22,7 @@ from . import palettes  # noqa: E402
 from . import presets as P  # noqa: E402
 from .engine import PARAMS, Engine, pw_version  # noqa: E402
 from .i18n import set_lang, tr  # noqa: E402
+from .pulse import Pulse  # noqa: E402
 
 XML = f"""<node><interface name="{IFACE}">
 <method name="GetState"><arg type="s" direction="out"/></method>
@@ -125,6 +126,7 @@ class Service:
         self.known, self.hist, self.moves = None, [], {}
         self.claim, self.fights, self.quiet, self.t_start = True, deque(maxlen=6), 0, 0
         self.vol, self.mute, self.hwset, self.hwt = 0, False, None, 0
+        self.pulse, self.run, self.sent, self.run_t = Pulse(), {}, {}, 0      # run: {устройство: [сейчас, куда]}
         self.busy = self.again = False
         self._t = self._save_t = self._emit_t = 0
         self._dirty = set()
@@ -768,7 +770,8 @@ class Service:
             port = s.get("Active Port", "")
             pd = s["ports"].get(port, ("", ""))
             sinks.append({"idx": s["index"], "name": name, "desc": next((x for x in (s.get("Description"), pr.get("device.description"), pr.get("node.nick")) if x and x != "(null)"), name),
-                          "port": port, "portdesc": pd[0], "ptype": pd[1], "form": pr.get("device.form_factor", ""), "vol": s["vol"], "mute": s.get("Mute") == "yes"})
+                          "port": port, "portdesc": pd[0], "ptype": pd[1], "form": pr.get("device.form_factor", ""), "vol": s["vol"], "mute": s.get("Mute") == "yes",
+                          "ch": int((re.search(r"(\d+)ch", s.get("Sample Specification", "")) or [0, 2])[1]), "own": name.startswith("bluez") and "HW_VOLUME_CTRL" in s.get("Flags", "")})
         self.sinks = sinks
         names = [s["name"] for s in sinks]
         default = (re.search(r"^Default Sink: (.*)$", got["info"], re.M) or ["", ""])[1]
@@ -826,15 +829,16 @@ class Service:
                 self.hwset, self.hwt = self.vol, now
                 self.second_vol()
                 self.touch("volume")
-                pactl("set-sink-volume", SINK, f"{self.vol:.0f}%", cb=lambda _o: None)
+                self.run.pop(old, None)
+                self.put_vol(SINK, self.vol)
                 pactl("set-sink-mute", SINK, "1" if self.mute else "0", cb=lambda _o: None)
             if self.claim and now > self.quiet:
                 self.claim = False
                 pactl("set-default-sink", SINK, cb=lambda _o: self.kick(120))
-            elif self.hwset is not None and now - self.hwt > .5 and (abs(cur["vol"] - self.hwset) > 2.5 or cur["mute"] != self.mute):
+            elif self.hwset is not None and now - self.hwt > (2 if cur["own"] else .5) and (abs(cur["vol"] - self.hwset) > (4.5 if cur["own"] else 2.5) or cur["mute"] != self.mute):
                 # громкость изменили на самом устройстве (кнопки гарнитуры)
                 self.hwset, self.hwt = cur["vol"], now
-                pactl("set-sink-volume", SINK, f"{cur['vol']:.0f}%", cb=lambda _o: None)
+                self.put_vol(SINK, cur["vol"])
                 pactl("set-sink-mute", SINK, "1" if cur["mute"] else "0", cb=lambda _o: None)
         if not mine and cur and not self.opt["enabled"]:
             self.vol, self.mute = cur["vol"], cur["mute"]
@@ -912,6 +916,48 @@ class Service:
         self.eng.stop()
         self.sec = ""
 
+    def put_vol(self, name, v):
+        """Поставить громкость сразу. Одно соединение на всё: команды не обгоняют друг друга, как отдельные запуски pactl."""
+        s = self.sink(name)
+        if not self.pulse.volume(name, v, CHANNELS if name == SINK else s["ch"] if s else 2):
+            pactl("set-sink-volume", name, f"{v:.1f}%", cb=lambda _o: None)
+
+    def glide_vol(self, name, a, b):
+        """Громкость устройства идёт к новой мелкими шагами: один большой шаг слышен как рывок."""
+        r = self.run.get(name)
+        if r:
+            r[1] = b
+        else:
+            v, t = self.sent.get(name, (0, -9))           # список устройств обновляется не сразу: своему последнему значению веры больше
+            self.run[name] = [v if time.monotonic() - t < 1.5 else a, b]
+        if not self.run_t:
+            self.run_t = GLib.timeout_add(12, self.step_vol, priority=GLib.PRIORITY_HIGH)
+
+    def step_vol(self):
+        now = time.monotonic()
+        for name, r in list(self.run.items()):
+            s, left = self.sink(name), r[1] - r[0]
+            if s and s["own"]:                            # наушники сами ведут громкость и плохо переносят поток команд: шлём только итог, не чаще раза в 0,12 с
+                if now - self.sent.get(name, (0, -9))[1] < .12:
+                    continue
+                r[0] = r[1]
+            else:
+                d = max(.45, abs(left) / 10)
+                r[0] = r[1] if abs(left) <= d else r[0] + math.copysign(d, left)
+            self.sent[name] = (r[0], now)
+            self.put_vol(name, r[0])
+            if name == self.out:
+                self.hwt = now
+            if r[0] == r[1]:
+                del self.run[name]
+        if self.run:
+            return True
+        self.run_t = 0
+        s = self.sink(self.out)
+        if s and s["own"]:
+            GLib.timeout_add(2200, lambda: self.kick(0) or False)
+        return False
+
     def on_volume(self, fd, *_a):
         try:
             os.read(fd, 8)
@@ -922,7 +968,7 @@ class Service:
             return True
         if abs(v - self.vol) > .4 or m != self.mute:
             if abs(min(v, 100) - (self.hwset if self.hwset is not None else -1)) > .4:
-                pactl("set-sink-volume", self.out, f"{min(v, 100):.0f}%", cb=lambda _o: None)
+                self.glide_vol(self.out, self.hwset if self.hwset is not None else min(self.vol, 100), min(v, 100))
             if m != self.mute:
                 pactl("set-sink-mute", self.out, "1" if m else "0", cb=lambda _o: None)
             self.vol, self.mute = v, m
@@ -964,7 +1010,7 @@ class Service:
     def second_vol(self):
         """Громкость второго устройства идёт за основным: с той же кнопки, но со своей долей."""
         if self.opt["second_on"] and self.sink(self.opt["second"]) and self.opt["second"] != self.out:
-            pactl("set-sink-volume", self.opt["second"], f"{min(100, min(self.vol, 100) * self.opt['second_vol'] / 100):.0f}%", cb=lambda _o: None)
+            self.glide_vol(self.opt["second"], self.sink(self.opt["second"])["vol"], min(100, min(self.vol, 100) * self.opt["second_vol"] / 100))
             pactl("set-sink-mute", self.opt["second"], "1" if self.mute else "0", cb=lambda _o: None)
 
     # ───────── тише во время звонка ─────────
@@ -1241,7 +1287,7 @@ class Service:
                 self.kick(0)
         elif cmd == "volume":
             v = max(0, min(150, float(a["v"])))
-            pactl("set-sink-volume", SINK if self.opt["enabled"] else self.out, f"{v:.0f}%", cb=lambda _o: None)
+            self.put_vol(SINK if self.opt["enabled"] else self.out, v)
         elif cmd == "mute":
             pactl("set-sink-mute", SINK if self.opt["enabled"] else self.out, "1" if a["on"] else "0", cb=lambda _o: None)
         elif cmd == "app_volume":

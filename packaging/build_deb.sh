@@ -26,7 +26,7 @@ Version: $V
 Architecture: $A
 Maintainer: VanSerhii <VanSerhii@users.noreply.github.com>
 Installed-Size: $(du -sk "$R/usr" | cut -f1)
-Depends: python3 (>= 3.12), python3-gi (>= 3.50), gir1.2-gtk-4.0 (>= 4.20), gir1.2-adw-1 (>= 1.8), libpipewire-0.3-0t64 (>= 1.4), libc6 (>= 2.38), pipewire-pulse, wireplumber (>= 0.5), pulseaudio-utils, libglib2.0-bin
+Depends: python3 (>= 3.12), python3-gi (>= 3.50), gir1.2-gtk-4.0 (>= 4.20), gir1.2-adw-1 (>= 1.8), libpipewire-0.3-0t64 (>= 1.4), libc6 (>= 2.38), pipewire-pulse, wireplumber (>= 0.5), pulseaudio-utils, libpulse0, libglib2.0-bin
 Recommends: gnome-shell (>= 50~)
 Section: sound
 Priority: optional

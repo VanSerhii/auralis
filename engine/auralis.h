@@ -61,6 +61,7 @@ void  dsp_compare(Dsp *, int on);        /* звучит исходный зву
 void  dsp_fade(Dsp *, float to, float seconds);
 void  dsp_tone(Dsp *, int ear, float freq, float gain);   /* проверка слуха: тон в одно ухо (0 или 1), музыка молчит; ear < 0 - конец */
 void  dsp_volume(Dsp *, float v);        /* громкость, уже применённая к входу системой */
+void  dsp_cancel(Dsp *, float v);        /* какая громкость применена именно к этому буферу */
 void  dsp_process(Dsp *, const float *const *in, float *L, float *R, int n);
 void  dsp_meters(Dsp *, float *out);
 void  dsp_cpu(Dsp *, float load);

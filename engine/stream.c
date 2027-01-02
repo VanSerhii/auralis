@@ -18,7 +18,7 @@ typedef struct Au {
   int ch; atomic_int cs, ps, frames; _Atomic float vol; atomic_int mute; atomic_uint xr; int efd;
   struct pw_context *ctx; struct pw_core *core; struct pw_registry *reg; struct spa_hook lreg; uint32_t set[64]; int nset;
   /* второе устройство: свой поток со своими часами. Если оно отвечает позже первого, первое ждёт его (line) */
-  struct pw_stream *two; struct spa_hook ltwo; Far *far; atomic_int tws, play2, dreq, dnow; int dlast, trim; float tg, *line[2]; unsigned lw; int dcur;
+  float seen; struct pw_stream *two; struct spa_hook ltwo; Far *far; atomic_int tws, play2, dreq, dnow; int dlast, trim; float tg, *line[2]; unsigned lw; int dcur;
 } Au;
 #define LINE 32768
 #define DMAX 19200                 /* ждём не дольше 0,4 с */
@@ -45,7 +45,8 @@ static void two_process(void *u) {
 }
 static void two_state(void *u, enum pw_stream_state o, enum pw_stream_state s, const char *e) { Au *a = u; a->tws = s; a->play2 = s == PW_STREAM_STATE_STREAMING; }
 static void cap_process(void *u) {
-  Au *a = u; int r = pw_stream_trigger_process(a->play);
+  Au *a = u; a->seen = a->mute ? 0 : a->vol;          /* буфер только что получен: запоминаем громкость, с которой он пришёл */
+  int r = pw_stream_trigger_process(a->play);
   if (r < 0) { struct pw_buffer *b, *t = NULL; while ((b = pw_stream_dequeue_buffer(a->cap))) { if (t) pw_stream_queue_buffer(a->cap, t); t = b; } if (t) pw_stream_queue_buffer(a->cap, t); }
 }
 static void play_process(void *u) {
@@ -57,7 +58,7 @@ static void play_process(void *u) {
     for (uint32_t c = 0; c < ib->n_datas && c < AU_MAXCH; c++) { struct spa_data *d = &ib->datas[c]; if (!d->data) continue;
       uint32_t off = SPA_MIN(d->chunk->offset, d->maxsize), sz = SPA_MIN(d->chunk->size, d->maxsize - off); src[c] = SPA_PTROFF(d->data, off, float); n = SPA_MIN(n, sz / 4); }
     for (uint32_t c = 0; c < ob->n_datas; c++) n = SPA_MIN(n, ob->datas[c].maxsize / 4);
-    if (n != UINT32_MAX && ob->n_datas >= 2 && ob->datas[0].data && ob->datas[1].data) dsp_process(a->dsp, src, ob->datas[0].data, ob->datas[1].data, n); else n = 0;
+    if (n != UINT32_MAX && ob->n_datas >= 2 && ob->datas[0].data && ob->datas[1].data) dsp_cancel(a->dsp, a->seen), dsp_process(a->dsp, src, ob->datas[0].data, ob->datas[1].data, n); else n = 0;
     int both = atomic_load_explicit(&a->play2, memory_order_relaxed), ear = mic_wants(a->mic);
     if (n && (both || a->dcur || ear)) { int64_t t = when(a->play); float *o[2] = {ob->datas[0].data, ob->datas[1].data};
       if (both || a->dcur) {
@@ -186,7 +187,7 @@ void  au_meters(Au *a, float *o) { dsp_meters(a->dsp, o); o[M_ACTIVE] = a->cs ==
 void  au_spectrum(Au *a, float *o, int n) { dsp_spectrum(a->dsp, o, n); }
 int   au_set_ir(Au *a, const float *l, const float *r, int n, float rate) { return dsp_set_ir(a->dsp, l, r, n, rate); }
 /* для проверок без звуковой карты */
-void  au_offline(Au *a, int ch, float vol, const float *const *in, float *L, float *R, int n) { dsp_channels(a->dsp, ch); dsp_volume(a->dsp, vol); for (int o = 0; o < n; o += 512) { const float *s[8] = {0}; for (int c = 0; c < ch; c++) s[c] = in[c] + o; dsp_process(a->dsp, s, L + o, R + o, n - o < 512 ? n - o : 512); } }
+void  au_offline(Au *a, int ch, float vol, const float *const *in, float *L, float *R, int n) { dsp_channels(a->dsp, ch); dsp_volume(a->dsp, vol); dsp_cancel(a->dsp, vol); for (int o = 0; o < n; o += 512) { const float *s[8] = {0}; for (int c = 0; c < ch; c++) s[c] = in[c] + o; dsp_process(a->dsp, s, L + o, R + o, n - o < 512 ? n - o : 512); } }
 int   au_mic_start(Au *a, const char *target, const char *desc) { pw_init(NULL, NULL); return mic_start(a->mic, target, desc); }
 void  au_mic_stop(Au *a) { mic_stop(a->mic); }
 void  au_mic_info(Au *a, float *o) { mic_info(a->mic, o); }
